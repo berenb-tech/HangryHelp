@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cravo — Eat Smart, Live Easy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&family=Noto+Sans+Thai:wght@500;700&display=swap">
+<script>try{var t=JSON.parse(localStorage.getItem("esl-theme")||"{}"),r=document.documentElement;r.dataset.mode=t.mode||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.pal=t.pal||"ember";r.dataset.size=t.size||""}catch(e){}</script>
+<style>
+:root{--bg:#F5EEDF;--surface:#FFFAF0;--ink:#14213D;--muted:#56607A;--line:#E0D5BE;--pandan:#E0A526;--on-pandan:#14213D;--acc-t:#8A5F00;--chili:#B0233F;--gold:#14213D;
+--f-d:"Bricolage Grotesque","Trebuchet MS",sans-serif;--f-b:"Figtree","Noto Sans Thai",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-mode="dark"]{--bg:#0E1A33;--surface:#162645;--ink:#F4ECDC;--muted:#AAB4C8;--line:#2B3E63;--pandan:#F0B93B;--on-pandan:#14213D;--acc-t:#F0B93B;--chili:#FF8DA0;--gold:#E8CFA0;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--f-b)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+a,a:visited{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a.btn,a.btn:visited{color:var(--ink);text-decoration:none}
+a.btn.p,a.btn.p:visited{color:var(--on-pandan)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--pandan)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;min-height:56px;padding-top:8px;padding-bottom:8px}
+.logo{font:800 1.15rem var(--f-d);display:inline-flex;align-items:center;gap:8px}.logo svg{flex:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:22px 0 6px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.stepno{color:var(--muted);font-size:.9rem;margin:0}
+h1{font:800 clamp(2.2rem,7vw,4rem)/1.02 var(--f-d);letter-spacing:-.03em;margin:14px 0 8px}
+h2{font:700 1.3rem var(--f-d);margin:0 0 8px}
+.hint{color:var(--muted);margin:0 0 22px;max-width:56ch}
+.step[hidden]{display:none}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile b{font-size:1.1rem}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:16px;min-height:84px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);color:var(--ink)}
+.tile b{font:700 1.25rem var(--f-d)}
+.tile span{font:700 1.5rem "Noto Sans Thai",var(--f-d)}
+.tile[aria-pressed="true"]{background:var(--pandan);border-color:var(--pandan);color:var(--on-pandan)}
+.tile[aria-pressed="true"] small{color:inherit;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;font-weight:700;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--pandan);border-color:var(--pandan);color:var(--on-pandan)}
+input[type=text],input[type=password],input[type=number]{width:100%;font-size:1.1rem;padding:13px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--surface);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.big{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.big .tile{min-height:150px}
+.big .tile small{color:var(--muted);font-size:.95rem}
+.nav{display:flex;gap:10px;margin:28px 0 48px}
+.btn{border-radius:12px;border:2px solid var(--ink);background:var(--surface);padding:10px 18px;font-weight:700;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--pandan);border-color:var(--pandan);color:var(--on-pandan)}
+.btn.sm{padding:7px 13px;min-height:38px;font-size:.92rem}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn:active{transform:translateY(1px)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h3{font:700 1.15rem var(--f-d);margin:0 0 4px}
+.card p,.card li{color:var(--muted)}
+.card ul,.card ol{margin:8px 0 0;padding-left:20px}
+.card li{margin:3px 0;color:var(--ink)}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.summary span{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 10px;font-weight:700;font-size:.85rem}
+.thai{font:700 1.8rem "Noto Sans Thai",var(--f-d)}
+.load{padding:28px;border:2px dashed var(--line);border-radius:16px;color:var(--muted)}
+.err{padding:18px;border:2px solid var(--chili);border-radius:14px}
+.phr{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.phr div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.phr b{display:block;font:700 1.15rem "Noto Sans Thai",var(--f-d)}.phr small{color:var(--muted)}
+.tag{border:1px solid var(--gold);border-radius:6px;padding:1px 8px;font:700 .8rem var(--f-b);color:var(--muted);vertical-align:middle;margin-left:6px}
+.price{font:700 1.1rem var(--f-d);color:var(--acc-t);margin:6px 0 0}
+.cook{position:fixed;inset:0;z-index:50;background:#fff;color:#111;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 22px 40px}
+.cook[hidden]{display:none}
+.cook .l{border-top:2px solid #111;padding:14px 0}
+.cook .l .ltop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cook .l .ico{font-size:1.9rem;line-height:1.1;margin-right:10px}
+.cook .l b{display:block;font:700 clamp(1.6rem,5.5vw,2.4rem)/1.3 "Noto Sans Thai",sans-serif}
+.cook .l span{color:#444;font-size:1.05rem}
+.cook .btn{background:#fff;color:#111;border-color:#111}
+.home{color:var(--acc-t);font-weight:600}
+.hack{background:rgba(224,165,38,.12);border-left:3px solid var(--pandan);padding:8px 12px;border-radius:8px;margin-top:8px;font-size:.94rem;color:var(--ink)}
+.deliv-box{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(20,33,61,.04)}
+:root[data-mode="dark"] .deliv-box{background:rgba(255,250,240,.04)}
+.deliv-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.deliv-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.dcard{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px}
+.dcard b{display:block;font-size:.95rem}
+.dcard .dprice{font:700 1rem var(--f-d);color:var(--acc-t);margin:2px 0}
+.dcard small{display:block;color:var(--muted);font-size:.82rem}
+.dlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.plans{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);overflow:auto;padding:max(16px,env(safe-area-inset-top)) 20px 40px}
+.plans[hidden]{display:none}
+.plans .in{max-width:860px;margin:0 auto}
+.pg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:14px 0}
+.pl{border:2px solid var(--ink);border-radius:18px;padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.pl.sel{box-shadow:5px 5px 0 var(--ink);border-color:var(--pandan)}
+.pl h3{font:700 1.1rem var(--f-d);margin:0}
+.pl .amt{font:800 2.4rem/1 var(--f-d)}
+.pl .btn{margin-top:auto;justify-content:center}
+.trial{border:2px solid var(--pandan);border-radius:18px;padding:18px;background:var(--surface)}
+.lnk{background:none;border:0;padding:0;text-decoration:underline;font-weight:700;color:var(--ink)}
+.stamp{display:inline-block;border:2px solid var(--chili);color:var(--chili);border-radius:8px;padding:2px 10px;font:700 .8rem var(--f-d);letter-spacing:.06em}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--pandan)}.meter.over i{background:var(--chili)}
+.sw{margin-left:8px}
+h1 em{font-style:normal;color:var(--acc-t)}
+@media(prefers-reduced-motion:no-preference){.tile:hover{transform:rotate(-1deg)}.card{transition:transform .15s}}
+header .wrap{position:relative}
+.budget{background:var(--pandan);color:var(--on-pandan);border-radius:16px;padding:16px 18px;margin:20px 0 4px}
+.budget .bl{font:700 .8rem var(--f-d);letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.budget .bm{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px;flex-wrap:wrap}.budget .big{font:800 2.1rem/1 var(--f-d)}
+.budget .meter{background:rgba(20,33,61,.25);margin:8px 0 0}.budget .meter i{background:var(--on-pandan)}.budget .meter.over i{background:#FFF3D6}
+.budget .btn{background:var(--surface);color:var(--ink);border-color:var(--surface)}
+.budget input{max-width:220px;background:var(--surface);color:var(--ink);border:2px solid var(--surface);padding:10px 12px;font-size:1rem}
+.budget.survival{background:#B0233F;color:#FFF8F0}
+.budget.survival .meter{background:rgba(255,255,255,.28)}.budget.survival .meter i{background:#FFF8F0}
+.hctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+html[data-size="lg"]{font-size:118%}html[data-size="xl"]{font-size:136%}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 14px;font-weight:700;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media(max-width:520px){.hctl{width:100%;justify-content:space-between}}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:64px}.opt b{display:block;font-size:1.02rem}.opt small{display:block;color:var(--muted);margin-top:2px;line-height:1.35}
+.opt[aria-pressed="true"]{background:var(--pandan);border-color:var(--pandan);color:var(--on-pandan)}.opt[aria-pressed="true"] small{color:inherit;opacity:.88}
+.skip{position:absolute;left:-999px;top:8px}.skip:focus{left:12px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}
+.seg.wide{display:flex;border-radius:16px}.seg.wide button{flex:1;padding:10px 12px;line-height:1.25}
+.chip[aria-pressed="true"]::before,.opt[aria-pressed="true"] b::before,.tile[aria-pressed="true"] b::before{content:"¹3 a0"}
+h1:focus,h2:focus{outline:none}
+.note{color:var(--muted);font-size:.9rem}
+.pill-toggle{border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
+.pill-toggle[aria-pressed="true"]{background:#14213D;color:#FFFAF0;border-color:#14213D}
+.usp-box{border:1.5px dashed var(--pandan);border-radius:16px;padding:16px;background:var(--surface);margin-top:18px}
+.qr-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.qr-wrap img{border:4px solid #fff;border-radius:12px;background:#fff}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div id="sr" class="sr" aria-live="polite"></div>
+<noscript>This site needs JavaScript to build your food suggestions.</noscript>
+<header><div class="wrap"><div class="logo"><svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 72 H102 C102 96 84 110 60 110 C36 110 18 96 18 72 Z" fill="currentColor"/><path d="M44 40 C44 16 78 16 78 38 C78 50 60 50 60 56" fill="none" stroke="var(--pandan)" stroke-width="10" stroke-linecap="round"/><circle cx="60" cy="65" r="6" fill="var(--pandan)"/></svg><span>Cravo · <span style="color:var(--pandan)">Eat Smart</span></span></div><div class="hctl"><div class="seg" role="group" aria-label="Color mode"><button data-setmode="light" aria-pressed="false">Light</button><button data-setmode="dark" aria-pressed="false">Dark</button></div><button class="btn sm" data-passport>Food Passport</button><button class="btn sm" data-plans>Pricing</button></div></div></header>
+<main class="wrap" id="main">
+<div class="row" style="margin:14px 0 0"><button class="btn" id="topback" hidden>← Back</button></div>
+<div id="sharedBanner"></div>
+<div class="budget" id="strip"></div>
+<div id="locbox" style="margin-top:14px"></div>
+<div class="bar" id="bar"><i></i></div>
+<p class="stepno" id="stepno"></p>
+<p class="note" id="promo" style="margin:4px 0 0">First month free. After that, use the free plan or pay from about ฿33 a month. <button class="lnk" data-plans>See pricing</button></p>
+
+<section class="step" data-step="0">
+<h1>What are you <em>craving</em> today?</h1>
+<p class="hint">Pick as many as you like. No judgment, we’ve all had noodles for breakfast. These flavors work for any food, from Thai to American to Indian.</p>
+<div class="tiles" id="tastes">
+<button class="tile" data-c="savory" aria-pressed="false"><b>Savory</b></button>
+<button class="tile" data-c="umami" aria-pressed="false"><b>Umami</b></button>
+<button class="tile" data-c="salty" aria-pressed="false"><b>Salty</b></button>
+<button class="tile" data-c="sweet" aria-pressed="false"><b>Sweet</b></button>
+<button class="tile" data-c="spicy" aria-pressed="false"><b>Spicy</b></button>
+<button class="tile" data-c="sour" aria-pressed="false"><b>Sour</b></button>
+<button class="tile" data-c="tangy" aria-pressed="false"><b>Tangy</b></button>
+<button class="tile" data-c="creamy" aria-pressed="false"><b>Creamy and rich</b></button>
+<button class="tile" data-c="cheesy" aria-pressed="false"><b>Cheesy</b></button>
+<button class="tile" data-c="buttery" aria-pressed="false"><b>Buttery</b></button>
+<button class="tile" data-c="crispy" aria-pressed="false"><b>Crispy</b></button>
+<button class="tile" data-c="smoky" aria-pressed="false"><b>Smoky and grilled</b></button>
+<button class="tile" data-c="bbq" aria-pressed="false"><b>BBQ</b></button>
+<button class="tile" data-c="garlicky" aria-pressed="false"><b>Garlicky</b></button>
+<button class="tile" data-c="peppery" aria-pressed="false"><b>Peppery</b></button>
+<button class="tile" data-c="aromatic" aria-pressed="false"><b>Aromatic and spiced</b></button>
+<button class="tile" data-c="fresh" aria-pressed="false"><b>Fresh and light</b></button>
+<button class="tile" data-c="hearty" aria-pressed="false"><b>Hearty and filling</b></button>
+<button class="tile" data-c="any" aria-pressed="false"><b>Anything</b></button>
+</div>
+</section>
+
+<section class="step" data-step="1" hidden>
+<h1>What’s <em>calling</em> your name?</h1>
+<p class="hint">Pick a meal, dessert, drink or snack—or rescue leftover ingredients sitting in your fridge.</p>
+<h2>What kind of thing?</h2>
+<div class="chips" id="cats" style="margin-bottom:18px"></div>
+<div class="seg wide" role="group" aria-label="How do you want to choose?" style="margin-bottom:16px">
+  <button data-pickby="food" aria-pressed="true">I know what I want</button>
+  <button data-pickby="cuisine" aria-pressed="false">Pick a cuisine</button>
+  <button data-pickby="fridge" aria-pressed="false">Fridge Rescue</button>
+</div>
+<div id="byFood">
+  <input type="text" id="dish" placeholder="e.g. pasta, sushi, fried chicken" aria-label="What do you want to eat?" autocomplete="off">
+  <div class="row chips" id="ideas"></div>
+</div>
+<div id="byCui" hidden>
+  <h2>Which cuisine?</h2>
+  <p class="hint" style="margin-bottom:12px">Pick as many as you like, or skip it for a wide mix from around the world.</p>
+  <div class="chips" id="cuis"></div>
+</div>
+<div id="byFridge" hidden>
+  <div class="usp-box" style="margin-top:0">
+    <h2 style="margin-top:0">Fridge &amp; Pantry Rescue</h2>
+    <p class="hint" style="margin-bottom:12px">Type 2–6 leftover ingredients you already have. We’ll build zero-waste meals around them and only price out the missing extras.</p>
+    <input type="text" id="fridgeIn" placeholder="e.g. eggs, leftover rice, onion, soy sauce, garlic" aria-label="Ingredients you already have" autocomplete="off">
+    <div class="row chips" id="fridgeChips"></div>
+  </div>
+</div>
+<h2 style="margin-top:28px">Missing home?</h2>
+<p class="hint" style="margin-bottom:12px">Tell us where you’re from and we’ll find dishes nearby that taste closest to your home food. Optional.</p>
+<input type="text" id="home" placeholder="e.g. India, Nigeria, USA, Brazil" aria-label="Where are you from?" autocomplete="off">
+</section>
+
+<section class="step" data-step="2" hidden>
+<h1>Any <em>food rules</em>? We’ll behave.</h1>
+<p class="hint">Pick what applies to you. Each option says what it means. Halal already means no pork.</p>
+<div class="opts" id="diets"></div>
+<h2 style="margin-top:28px">Allergies?</h2>
+<div class="chips" id="algs"></div>
+<input type="text" id="algtxt" placeholder="Other allergy? Type it here, e.g. sesame, mango, mushrooms" aria-label="Type any other allergy" autocomplete="off" style="margin-top:12px">
+<h2 style="margin-top:28px">How spicy?</h2>
+<div class="chips" id="spice"></div>
+<div class="usp-box">
+  <h3 style="margin:0 0 6px;font:700 1.05rem var(--f-d)">Your Food Passport &amp; Cook Card</h3>
+  <p class="note" style="margin:0 0 10px">Your rules, allergies, and spice level automatically generate a visual + spoken <b>Show the cook</b> card and a shareable <b>Food Passport</b> link for group dinners.</p>
+  <div class="row" style="margin-top:0">
+    <button class="btn sm" data-showcook>Preview Cook Card</button>
+    <button class="btn sm p" data-passport>Share Food Passport</button>
+  </div>
+</div>
+</section>
+
+<section class="step" data-step="3" hidden>
+<h1>So, what’s the <em>plan</em>?</h1>
+<p class="hint">Choose one. You can come back and try the others.</p>
+<div class="big">
+<button class="tile" data-mode="eat" aria-pressed="false"><b>Eat out vs. Delivery</b><small>Go out or compare Grab &amp; Bolt home delivery costs, custom order hacks, and spoken cook card.</small></button>
+<button class="tile" data-mode="cook" aria-pressed="false"><b>Make it here</b><small>Recipes (including Fridge Rescue), ingredient prices, and which nearby store has each item.</small></button>
+<button class="tile" data-mode="week" aria-pressed="false"><b>Plan my week</b><small>7 days of lunches and dinners that fit your budget, with a shopping list.</small></button>
+</div>
+
+<div class="usp-box">
+  <h2 style="margin-top:0">Eating solo or splitting with friends?</h2>
+  <p class="hint" style="margin-bottom:12px">Roommate Feast mode calculates per-person savings for shared family-style dishes and bulk cooking.</p>
+  <div class="chips" id="groupChips">
+    <button class="chip" data-people="1" aria-pressed="true">Just me (1)</button>
+    <button class="chip" data-people="2" aria-pressed="false">2 people</button>
+    <button class="chip" data-people="3" aria-pressed="false">3 roommates</button>
+    <button class="chip" data-people="4" aria-pressed="false">4+ group feast</button>
+  </div>
+</div>
+
+<h2 style="margin-top:26px">Weekly food budget (for the week plan)</h2>
+<input type="text" id="budget" inputmode="numeric" placeholder="e.g. 700" aria-label="Weekly food budget" autocomplete="off">
+</section>
+
+<section class="step" data-step="4" hidden>
+<h1>Where are you, <em>hungry human</em>?</h1>
+<p class="hint">We use this to point you to the nearest branches. Your location stays in your browser and goes only to Google Maps when you tap a link.</p>
+<button class="btn p" id="loc">Use my location or choose a place</button>
+<div class="row"><input type="text" id="area" placeholder="or type a city or neighborhood" aria-label="Type your area"></div>
+<p class="note" id="locNote"></p>
+</section>
+
+<section class="step" data-step="5" hidden><div id="out"></div></section>
+
+<div class="nav" id="nav"><button class="btn" id="back">Back</button><button class="btn p" id="next">Next</button></div>
+</main>
+<div class="plans" id="locsheet" hidden role="dialog" aria-modal="true" aria-label="Choose your location"></div>
+<div class="plans" id="wallet" hidden role="dialog" aria-modal="true" aria-label="My budget and spending"></div>
+<div class="plans" id="plans" hidden role="dialog" aria-modal="true" aria-label="Pricing"></div>
+<div class="plans" id="passport" hidden role="dialog" aria-modal="true" aria-label="Shareable Food Passport"></div>
+<div class="cook" id="cook" hidden role="dialog" aria-modal="true" aria-label="Card to show the cook"></div>
+
+<script>
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CUIS=["Thai","American","Fast food (KFC, McDonald’s)","Mexican","Chinese","Japanese","Korean","Indian","Italian","Middle Eastern","Vietnamese","Western"];
+const ALG=[
+  ["peanuts","แพ้ถั่วลิสง","Peanut allergy","🥜🚫"],
+  ["shellfish","แพ้กุ้ง ปู และหอย","Shellfish allergy","🦐🚫"],
+  ["eggs","แพ้ไข่","Egg allergy","🥚🚫"],
+  ["dairy","แพ้นมและผลิตภัณฑ์จากนม","Dairy allergy","🥛🚫"],
+  ["wheat","แพ้แป้งสาลี","Wheat or gluten allergy","🌾🚫"],
+  ["fish","แพ้ปลา","Fish allergy","🐟🚫"],
+  ["soy","แพ้ถั่วเหลือง","Soy allergy","🫘🚫"]
+];
+const DT={
+  Flexitarian:["ทานมังสวิรัติเป็นหลัก ทานเนื้อสัตว์ได้นานๆ ครั้ง","Mostly vegetarian, meat or fish only sometimes","🥗"],
+  "Plant-based":["ทานอาหารจากพืช ไม่ใส่เนื้อสัตว์ นม และไข่","Plant-based: no meat, dairy or eggs","🌱"],
+  Jain:["ทานอาหารตามหลักศาสนาเชน ไม่ทานเนื้อสัตว์ ปลา ไข่ และพืชหัว เช่น หัวหอม กระเทียม มันฝรั่ง","Jain food: no meat, fish, eggs or root vegetables such as onion, garlic and potato","🕉️🚫🧄"],
+  Vegan:["ทานอาหารวีแกน ไม่ทานเนื้อสัตว์และผลิตภัณฑ์จากสัตว์ทุกชนิด","Vegan: no meat, fish, egg, dairy or other animal products","🌿🚫🥛"],
+  Pescatarian:["ไม่ทานเนื้อสัตว์ ยกเว้นปลาและอาหารทะเล","No meat, but fish and seafood are fine","🐟✅🥩🚫"],
+  Kosher:["ทานอาหารโคเชอร์เท่านั้น","Kosher food only","✡️"],
+  Halal:["ทานอาหารฮาลาลเท่านั้น ไม่ใส่หมูและไม่ใส่แอลกอฮอล์","Halal food only: no pork, no alcohol","☪️🐷🚫"],
+  Vegetarian:["ทานมังสวิรัติ ไม่ทานเนื้อสัตว์ทุกชนิด","Vegetarian: no meat of any kind","🥬🥩🚫"],
+  "No beef":["ไม่ทานเนื้อวัว","No beef","🐄🚫"]
+};
+const SP=[["Not spicy","ไม่เผ็ด","🌶️🚫"],["A little spicy","เผ็ดนิดหน่อย","🌶️"],["Any spice level","เผ็ดได้","🌶️🔥"]];
+const S={step:0,cats:new Set(),picks:new Set(),alg:new Set(),spice:-1,cuis:new Set(),tastes:new Set(),diet:new Set(["Non-vegetarian"]),mode:"",coords:null,area:"",pickBy:"food",people:1};
+const DIETS=["Non-vegetarian","Vegetarian","Vegan","Pescatarian","Flexitarian","Plant-based","Halal","Jain","Kosher","No beef"];
+const DDESC={"Non-vegetarian":"You eat meat, fish and all other foods.","Vegetarian":"No meat, poultry or fish. Eggs and dairy are fine.","Vegan":"No animal products at all: no meat, fish, eggs, dairy or honey.","Pescatarian":"No meat or poultry, but fish and seafood are fine.","Flexitarian":"Mostly plants and vegetarian meals, with meat or fish only sometimes.","Plant-based":"Built around plants: vegetables, fruit, grains, beans and nuts. Little or no animal products.","Halal":"Follows Islamic rules: no pork or alcohol, and meat prepared the halal way.","Jain":"No meat, fish or eggs, and usually no root vegetables such as onion, garlic, potato and carrot.","Kosher":"Follows Jewish dietary rules: no pork or shellfish, and meat and dairy are not mixed.","No beef":"No beef or cow products."};
+const TYPES=["Vegetarian","Vegan","Pescatarian","Flexitarian","Plant-based"];
+const POOL=["Pasta","Burger","Pizza","Noodles","Rolls and sushi","Curry","Fried rice","Salad","Sandwich","Soup","Tacos","Steak","Dumplings","Fried chicken","Rice bowl","Dessert","Breakfast","Seafood","Wraps","Ramen"];
+const POOLS={"Main meal":POOL,"Dessert":["Ice cream","Cake","Mango sticky rice","Pastry","Pudding","Churros","Brownie","Waffles","Pancakes","Fruit bowl","Mochi","Cheesecake"],"Drink":["Coffee","Bubble tea","Smoothie","Fresh juice","Tea","Milkshake","Iced coffee","Lemonade","Hot chocolate","Coconut water"],"Snack":["Fries","Fruit","Street snacks","Dumplings","Chips","Popcorn","Sandwich","Nuts","Spring rolls","Samosa","Toast"]};
+const FRIDGE_ITEMS=["Eggs","Leftover rice","Onion","Garlic","Chicken","Tofu","Tomatoes","Cheese","Bread","Noodles","Soy sauce","Canned tuna"];
+const poolNow=()=>(S.cats.size?[...S.cats]:Object.keys(POOLS)).flatMap(c=>POOLS[c]);
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let STORES={"Tops":["Fresh produce, imported items, English labels","Tops supermarket"],"Lotus’s":["Everyday groceries and ready ingredients","Lotus’s"],"CJ More":["Small shops close to campuses, good for basics","CJ More"],"Big C":["Cheap staples and a big range","Big C"],"Makro":["Bulk meat, seafood and rice","Makro"],"Villa Market":["Western items like cheese and pasta","Villa Market"]};
+const STORES0=STORES;const PROF={place:"",country:"Thailand",currency:"THB",symbol:"฿",language:"Thai",langCode:"th-TH"};
+function syncStores(){STORES=(PROF.stores&&PROF.stores.length)?Object.fromEntries(PROF.stores.map(x=>[x.name,[x.about||"",x.name]])):STORES0}
+const PH={Vegan:["เจ","Jay (vegan food)"],Halal:["ฮาลาล","Halal"],Vegetarian:["เจ / มังสวิรัติ","Jay / Mang-sa-wi-rat (vegetarian)"],"No beef":["ไม่ใส่เนื้อวัว","Mai sai nuea wua"],_:["ไม่เผ็ด","Mai phet (not spicy)"]};
+
+$("#diets").innerHTML=DIETS.map(d=>`<button class="opt" data-diet="${d}" aria-pressed="${S.diet.has(d)}"><b>${d}</b><small>${DDESC[d]}</small></button>`).join("");
+const dishText=()=>[...S.picks,...$("#dish").value.split(",").map(x=>x.trim()).filter(Boolean)].join(", ");
+const fridgeText=()=>$("#fridgeIn").value.trim();
+function ideas(){const rest=shuffle(poolNow().filter(x=>!S.picks.has(x))).slice(0,Math.max(0,8-S.picks.size));$("#ideas").innerHTML=[...S.picks,...rest].map(i=>`<button class="chip" data-idea="${i}" aria-pressed="${S.picks.has(i)}">${i}</button>`).join("")+`<button class="chip" data-surprise>Surprise me</button><button class="chip" data-shuffle>More ideas</button>`}
+$("#cats").innerHTML=Object.keys(POOLS).map(c=>`<button class="chip" data-cat="${c}" aria-pressed="false">${c}</button>`).join("");
+$("#fridgeChips").innerHTML=FRIDGE_ITEMS.map(f=>`<button class="chip" data-fitem="${f}" aria-pressed="false">+ ${f}</button>`).join("");
+ideas();
+$("#algs").innerHTML=`<button class="chip" data-alg="none" aria-pressed="true">No allergies</button>`+ALG.map(a=>`<button class="chip" data-alg="${a[0]}" aria-pressed="false">${a[2].replace(" allergy","").replace("Wheat or gluten","Wheat / gluten")}</button>`).join("");
+$("#spice").innerHTML=SP.map((x,i)=>`<button class="chip" data-spice="${i}" aria-pressed="false">${x[0]}</button>`).join("");
+$("#cuis").innerHTML=CUIS.map(c=>`<button class="chip" data-cui="${c}" aria-pressed="false">${c}</button>`).join("");
+
+function algUI(){document.querySelectorAll("[data-alg]").forEach(c=>{const a=c.dataset.alg;c.setAttribute("aria-pressed",a==="none"?(!S.alg.size&&!$("#algtxt").value.trim()):S.alg.has(a))})}
+function goBack(){if(S.step===5){if(S.view==="recipe"){showOpts();return}go(S.mode==="eat"?4:3);return}go(S.step-1)}
+function go(n){setTimeout(()=>{const h=document.querySelector(".step:not([hidden]) h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},80);S.step=n;$("#locbox").hidden=n!==0;$("#promo").hidden=n!==0;document.querySelectorAll(".step").forEach(s=>s.hidden=+s.dataset.step!==n);
+$("#bar").firstElementChild.style.width=Math.min(n,5)/5*100+"%";
+$("#stepno").textContent=n<5?"Step "+(n+1)+" of 5":"Your results";
+$("#back").disabled=n===0;$("#back").textContent="Back";$("#topback").hidden=n===0;S.view="";
+$("#next").textContent=n===5?"Start over":n===4?"Show my results":"Next";
+$("#next").disabled=(n===0&&!S.tastes.size)||(n===3&&!S.mode);
+scrollTo({top:0});if(n===5)run();}
+function sync(){$("#next").disabled=(S.step===0&&!S.tastes.size)||(S.step===3&&!S.mode)}
+
+const TH={mode:"",pal:"ember",size:""};
+try{Object.assign(TH,JSON.parse(localStorage.getItem("esl-theme")||"{}"))}catch(e){}
+function applyTheme(){const r=document.documentElement;r.dataset.mode=TH.mode||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.pal=TH.pal||"ember";r.dataset.size=TH.size||"";document.querySelectorAll("[data-size]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.size===(TH.size||"")));document.querySelectorAll("[data-setmode]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.setmode===r.dataset.mode));document.querySelectorAll("[data-setpal]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.setpal===r.dataset.pal));try{localStorage.setItem("esl-theme",JSON.stringify(TH))}catch(e){}}
+applyTheme();
+
+const K="esl1";let DB={budget:0,mealBudget:0,budgetMode:"week",survival:false,plans:[],active:null,spend:[]};
+try{const r=localStorage.getItem(K);if(r)DB=Object.assign(DB,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}updateStrip()};
+
+// === FREE BROWSER SPEECH SYNTHESIS (AUDIO PRONUNCIATION) ===
+function speakText(text,lang){
+  if(!("speechSynthesis" in window)){alert("Audio playback isn't supported in this browser.");return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=lang||(PROF.country==="Thailand"?"th-TH":"en-US");
+  u.rate=0.92;
+  window.speechSynthesis.speak(u);
+}
+
+// === SHAREABLE FOOD PASSPORT (URL ENCODED, ZERO BACKEND) ===
+function buildPassportURL(){
+  const u=new URL(location.href.split("?")[0]);
+  const d=diets();if(d.length)u.searchParams.set("diet",d.join(","));
+  const a=[...S.alg];if(a.length)u.searchParams.set("alg",a.join(","));
+  const o=$("#algtxt").value.trim();if(o)u.searchParams.set("other",o);
+  if(S.spice>=0)u.searchParams.set("spice",String(S.spice));
+  const h=$("#home").value.trim();if(h)u.searchParams.set("home",h);
+  return u.toString();
+}
+function showPassport(){
+  const url=buildPassportURL();
+  const qr="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data="+encodeURIComponent(url);
+  const rules=[...diets(),...ALG.filter(x=>S.alg.has(x[0])).map(x=>x[2]),...($("#algtxt").value.trim()?["Allergy: "+$("#algtxt").value.trim()]:[]),...(S.spice>=0?[SP[S.spice][0]]:[])];
+  $("#passport").innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;align-items:center;margin:0"><b style="font:700 1.1rem var(--f-d)">Food Passport</b><button class="btn" data-closepassport>← Back</button></div>
+  <h1>Your shareable <em>Food Passport</em></h1>
+  <p class="hint">Send this link or let friends scan the QR code before group dinners so everyone knows your food rules, allergies, and spice level.</p>
+  <div class="card"><h3>Active rules in your passport</h3>${rules.length?`<div class="summary">${rules.map(r=>`<span>${esc(r)}</span>`).join("")}</div>`:`<p class="note">No dietary restrictions or allergies set yet. Pick any in Step 2 or share as "No restrictions".</p>`}
+  <div class="qr-wrap"><img src="${esc(qr)}" width="150" height="150" alt="QR code for your Food Passport"><div style="flex:1;min-width:220px"><input type="text" id="passUrl" value="${esc(url)}" readonly aria-label="Food Passport link"><div class="row"><button class="btn p" data-copypass>Copy link</button><button class="btn" data-showcook>Open Cook Card</button></div><p class="note" id="copyNote" role="status"></p></div></div></div></div>`;
+  $("#passport").hidden=false;scrollTo({top:0});
+}
+
+// Load Food Passport from URL if opened via shared link
+(()=>{try{
+  const u=new URL(location.href);
+  const d=u.searchParams.get("diet"),a=u.searchParams.get("alg"),o=u.searchParams.get("other"),sp=u.searchParams.get("spice"),hm=u.searchParams.get("home");
+  if(d||a||o||sp!==null||hm){
+    if(d){S.diet=new Set(d.split(",").filter(x=>DIETS.includes(x)));if(!S.diet.size)S.diet.add("Non-vegetarian");document.querySelectorAll("#diets .opt").forEach(c=>c.setAttribute("aria-pressed",S.diet.has(c.dataset.diet)))}
+    if(a){S.alg=new Set(a.split(",").filter(Boolean))}
+    if(o){$("#algtxt").value=o}
+    algUI();
+    if(sp!==null&&SP[+sp]){S.spice=+sp;document.querySelectorAll("[data-spice]").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.spice===S.spice))}
+    if(hm){$("#home").value=hm}
+    const items=[...diets(),...ALG.filter(x=>S.alg.has(x[0])).map(x=>x[2]),...(o?["Allergy: "+o]:[]),...(S.spice>=0?[SP[S.spice][0]]:[])];
+    $("#sharedBanner").innerHTML=`<div class="card" style="border-color:var(--pandan);margin-top:14px"><h3>Loaded shared Food Passport</h3><p class="note" style="margin-bottom:8px">Dietary rules and allergies from the shared link are active for this session.</p><div class="summary" style="margin-bottom:0">${(items.length?items:["No restrictions"]).map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`;
+  }
+}catch(e){}})();
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if("size" in b.dataset){TH.size=b.dataset.size;applyTheme()}
+else if(b.dataset.setmode){TH.mode=b.dataset.setmode;applyTheme()}
+else if(b.dataset.setpal){TH.pal=b.dataset.setpal;applyTheme()}
+else if(b.dataset.c){const c=b.dataset.c;if(c==="any"){S.tastes=new Set(S.tastes.has("any")?[]:["any"])}else{S.tastes.delete("any");S.tastes.has(c)?S.tastes.delete(c):S.tastes.add(c)}
+document.querySelectorAll("#tastes .tile").forEach(t=>t.setAttribute("aria-pressed",S.tastes.has(t.dataset.c)));sync()}
+else if("savekey" in b.dataset){const v=($("#apikey").value||"").trim();if(v){try{localStorage.setItem("esl-key",v)}catch(e){}if(S.last)S.last()}}
+else if(b.dataset.switch)switchMode(b.dataset.switch)
+else if(b.dataset.pickby){
+  const v=b.dataset.pickby;S.pickBy=v;
+  if(v!=="cuisine"){S.cuis.clear();document.querySelectorAll("#cuis .chip").forEach(c=>c.setAttribute("aria-pressed","false"))}
+  if(v!=="food"){S.picks.clear();$("#dish").value="";ideas()}
+  if(v!=="fridge"){$("#fridgeIn").value="";document.querySelectorAll("[data-fitem]").forEach(c=>c.setAttribute("aria-pressed","false"))}
+  $("#byFood").hidden=v!=="food";$("#byCui").hidden=v!=="cuisine";$("#byFridge").hidden=v!=="fridge";
+  document.querySelectorAll("[data-pickby]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.pickby===v));
+}
+else if(b.dataset.fitem){
+  const item=b.dataset.fitem;
+  const cur=$("#fridgeIn").value.split(",").map(x=>x.trim()).filter(Boolean);
+  const idx=cur.findIndex(x=>x.toLowerCase()===item.toLowerCase());
+  if(idx>=0){cur.splice(idx,1);b.setAttribute("aria-pressed","false")}
+  else{cur.push(item);b.setAttribute("aria-pressed","true")}
+  $("#fridgeIn").value=cur.join(", ");
+}
+else if(b.dataset.people){
+  S.people=+b.dataset.people||1;
+  document.querySelectorAll("[data-people]").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.people===S.people));
+}
+else if("survival" in b.dataset){
+  DB.survival=!DB.survival;
+  if(DB.survival&&!DB.mealBudget){DB.budgetMode="meal";DB.mealBudget=60}
+  save();
+}
+else if("passport" in b.dataset)showPassport()
+else if("closepassport" in b.dataset)$("#passport").hidden=true
+else if("copypass" in b.dataset){
+  const inp=$("#passUrl");if(inp){inp.select();navigator.clipboard?.writeText(inp.value);$("#copyNote").textContent="Copied! Paste it into your group chat."}
+}
+else if(b.dataset.speak){speakText(b.dataset.speak,b.dataset.lang)}
+else if(b.dataset.cui){const c=b.dataset.cui;S.cuis.has(c)?S.cuis.delete(c):S.cuis.add(c);b.setAttribute("aria-pressed",S.cuis.has(c))}
+else if(b.dataset.alg){const a=b.dataset.alg;if(a==="none"){S.alg.clear();$("#algtxt").value=""}else{S.alg.has(a)?S.alg.delete(a):S.alg.add(a)}algUI()}
+else if(b.dataset.spice){S.spice=S.spice===+b.dataset.spice?-1:+b.dataset.spice;document.querySelectorAll("[data-spice]").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.spice===S.spice))}
+else if("quickbudget" in b.dataset){const v=+($("#sb").value.replace(/\D/g,""))||0;if(DB.budgetMode==="meal")DB.mealBudget=v;else{DB.budget=v;$("#budget").value=v||""}save()}
+else if(b.dataset.bmode){DB.budgetMode=b.dataset.bmode;save()}
+else if("useloc" in b.dataset)openLoc(()=>{const n=$("#locStatus");if(n)n.textContent="Location updated."})
+else if("gps" in b.dataset)gps()
+else if("iploc" in b.dataset)ipLoc()
+else if(b.dataset.pickplace)pickPlace(b.dataset.pickplace)
+else if("closeloc" in b.dataset)$("#locsheet").hidden=true
+else if("setloc" in b.dataset){const v=$("#locin").value.trim();if(v){S.place=v;S.area=v;$("#locStatus").textContent="Working out where you are…";resolveProfile(v)}}
+else if("wallet" in b.dataset)showWallet()
+else if("closewallet" in b.dataset)$("#wallet").hidden=true
+else if("setbudget" in b.dataset){DB.budget=+($("#wbudget").value.replace(/\D/g,""))||0;$("#budget").value=DB.budget||"";save();showWallet()}
+else if("addspend" in b.dataset){const a=+($("#wamt").value.replace(/\D/g,""));if(a){DB.spend.push({t:Date.now(),amt:a,note:$("#wnote").value.trim()});save()}showWallet()}
+else if(b.dataset.delspend){DB.spend.splice(+b.dataset.delspend,1);save();showWallet()}
+else if(b.dataset.viewplan){const pl=DB.plans.find(x=>x.id==b.dataset.viewplan);if(pl){S.wp={days:pl.days,tips:pl.tips||[],b:pl.b};S.mode="week";S.keep=true;$("#wallet").hidden=true;go(5)}}
+else if(b.dataset.useplan){DB.active=+b.dataset.useplan;save();showWallet()}
+else if(b.dataset.delplan){DB.plans=DB.plans.filter(x=>x.id!=b.dataset.delplan);if(DB.active==b.dataset.delplan)DB.active=null;save();showWallet()}
+else if("saveplan" in b.dataset)savePlan()
+else if(b.dataset.swap){const [di,k]=b.dataset.swap.split(":");swap(+di,k,b)}
+else if("plans" in b.dataset)showPlans()
+else if("closeplans" in b.dataset)$("#plans").hidden=true
+else if(b.dataset.plan)startCheckout(b.dataset.plan)
+else if(b.dataset.confirmpay)confirmPay(b.dataset.confirmpay)
+else if("storeloc" in b.dataset)openLoc(renderStores)
+else if("stores" in b.dataset){S.area=$("#area2").value.trim();renderStores()}
+else if("storeagain" in b.dataset)storePrompt()
+else if("showcook" in b.dataset)showCook()
+else if("closecook" in b.dataset){if("speechSynthesis" in window)window.speechSynthesis.cancel();$("#cook").hidden=true}
+else if(b.dataset.cat){const c=b.dataset.cat;S.cats.has(c)?S.cats.delete(c):S.cats.add(c);b.setAttribute("aria-pressed",S.cats.has(c));ideas()}
+else if(b.dataset.idea){const i=b.dataset.idea;S.picks.has(i)?S.picks.delete(i):S.picks.add(i);b.setAttribute("aria-pressed",S.picks.has(i))}
+else if("surprise" in b.dataset){const r=shuffle(poolNow().filter(x=>!S.picks.has(x)))[0];if(r)S.picks.add(r);ideas()}
+else if("shuffle" in b.dataset)ideas()
+else if(b.dataset.pick){recipe(+b.dataset.pick)}
+else if("opts" in b.dataset)showOpts()
+else if(b.dataset.diet){const d=b.dataset.diet;if(d==="Non-vegetarian")S.diet=new Set(["Non-vegetarian"]);else{S.diet.delete("Non-vegetarian");if(S.diet.has(d))S.diet.delete(d);else{if(TYPES.includes(d))TYPES.forEach(x=>S.diet.delete(x));S.diet.add(d)}if(!S.diet.size)S.diet.add("Non-vegetarian")}
+document.querySelectorAll("#diets .opt").forEach(c=>c.setAttribute("aria-pressed",S.diet.has(c.dataset.diet)))}
+else if(b.dataset.mode){S.mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(t=>t.setAttribute("aria-pressed",t===b));go(S.mode==="eat"?4:5)}
+else if(b.id==="loc")openLoc(()=>{$("#locNote").textContent="Location set. Tap “Show my results”."});
+else if(b.id==="back"||b.id==="topback")goBack();
+else if(b.id==="next"){if(S.step===5){location.reload()}else{if(S.step===4)S.area=$("#area").value.trim()||S.area;if(S.step===4&&S.area&&!DB.prof)resolveProfile(S.area);go(S.step+1)}}
+else if(b.id==="retry")S.last()});
+
+const maps=q=>S.coords?`https://www.google.com/maps/search/${encodeURIComponent(q)}/@${S.coords[0]},${S.coords[1]},14z`:`https://www.google.com/maps/search/${encodeURIComponent(q+(S.area?" near "+S.area+", "+PROF.country:" near me"))}`;
+const link=(q,t,c="btn")=>`<a class="${c}" href="${esc(maps(q))}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const tastes=()=>[...S.tastes].filter(t=>t!=="any");
+const diets=()=>[...S.diet].filter(d=>d!=="Non-vegetarian");
+
+// === UPGRADED SHOW THE COOK CARD (VISUAL ICONS + SPOKEN AUDIO) ===
+function renderCook(L,h=["รบกวนช่วยทำตามนี้ด้วยนะ","Please prepare my food like this","🙏"],t=["ขอบคุณ","Thank you","💛"]){
+  const lang=PROF.country==="Thailand"?"th-TH":"en-US";
+  const allSpoken=[h[0],...L.map(x=>x[0]),t[0]].join(". ");
+  const rowHTML=(item,isThai)=>`<div class="l"><div class="ltop"><div>${item[2]?`<span class="ico" aria-hidden="true">${esc(item[2])}</span>`:""}<div style="display:inline-block;vertical-align:top"><b${isThai?' lang="th"':""}>${esc(item[0])}</b><span>${esc(item[1])}</span></div></div><button class="btn sm" data-speak="${esc(item[0])}" data-lang="${esc(lang)}" aria-label="Play audio">🔊 Speak</button></div></div>`;
+  $("#cook").innerHTML=`<div class="row" style="justify-content:space-between;margin:0"><button class="btn" data-closecook>← Back</button><button class="btn p" data-speak="${esc(allSpoken)}" data-lang="${esc(lang)}">🔊 Read full card aloud</button></div>`+
+  rowHTML(h,PROF.country==="Thailand")+
+  L.map(l=>rowHTML(l,PROF.country==="Thailand")).join("")+
+  rowHTML(t,PROF.country==="Thailand")+
+  `<p class="note">Tap 🔊 Speak on any line in noisy markets or canteens. For a serious allergy, also ask staff to confirm.</p>`;
+  $("#cook").hidden=false;scrollTo({top:0});
+}
+
+async function showCook(){const other=$("#algtxt").value.trim();
+if(PROF.country!=="Thailand"){const E=[];diets().forEach(d=>{if(DT[d])E.push([DT[d][1],DT[d][2]||"🍽️"])});ALG.filter(a=>S.alg.has(a[0])).forEach(a=>E.push([a[2],a[3]||"⚠️"]));if(other)E.push(["Allergy: "+other,"⚠️"]);if(S.spice>=0)E.push([SP[S.spice][0],SP[S.spice][2]||"🌶️"]);if(!E.length)E.push(["No special requests","✅"]);
+const H="Please prepare my food like this",T="Thank you";renderCook(E.map(x=>[x[0],x[0],x[1]]),[H,H,"🙏"],[T,T,"💛"]);
+try{const en=[...E.map(x=>x[0]),H,T],r=await ask(`Reply with ONLY JSON like {"lines":["..."]}. Translate each English sentence into natural ${PROF.language}, same order, exactly ${en.length} items: ${JSON.stringify(en)}`);
+if(r&&r.lines&&r.lines.length===en.length)renderCook(E.map((x,i)=>[r.lines[i],x[0],x[1]]),[r.lines[E.length],H,"🙏"],[r.lines[E.length+1],T,"💛"])}catch(e){}return}
+const L=[];
+diets().forEach(d=>{if(DT[d])L.push([DT[d][0],DT[d][1],DT[d][2]||"🍽️"])});
+ALG.filter(a=>S.alg.has(a[0])).forEach(a=>L.push([a[1],a[2],a[3]||"⚠️"]));
+let oi=-1;
+if(other){oi=L.length;L.push(["แพ้: "+other,"Allergy: "+other,"⚠️"])}
+if(S.spice>=0)L.push([SP[S.spice][1],SP[S.spice][0],SP[S.spice][2]||"🌶️"]);
+if(!L.length)L.push(["ไม่มีข้อจำกัดพิเศษ","No special requests","✅"]);
+renderCook(L);
+if(other){try{const t=await ask(`Reply with ONLY JSON like {"thai":"..."}. Translate into natural Thai, in Thai script only, the sentence "I am allergic to ${other.replace(/["{}]/g,"")}".`);if(t&&t.thai){L[oi]=[t.thai,"Allergy: "+other,"⚠️"];renderCook(L)}}catch(e){}}}
+
+// === PRICING & CHECKOUT ===
+const PLANS=[["Free","฿0","forever","20 searches and 1 week plan a month"],["Monthly","฿50","per month","Unlimited searches and week plans. Cancel any time"],["Semester","฿150","for 4 months","About ฿38 a month. Made for a term"],["Yearly","฿400","for 12 months","Cheapest per month: about ฿33"],["Friends pack","฿120","per month for 4 people","Just ฿30 each. Share with roommates"]];
+const PAY_LINKS={"Monthly":"","Semester":"","Yearly":"","Friends pack":""};
+const MONTHS={"Monthly":1,"Semester":4,"Yearly":12,"Friends pack":1};
+const hasRealCheckout=()=>Object.values(PAY_LINKS).some(Boolean);
+function planNow(){const x=DB.sub;return!x||(x.until&&Date.now()>x.until)?"Free":x.plan}
+function useQuota(k){if(planNow()!=="Free")return true;const m=new Date().toISOString().slice(0,7);if(!DB.usage||DB.usage.m!==m)DB.usage={m,s:0,w:0};if(DB.usage[k]>=(k==="s"?20:1))return false;DB.usage[k]++;save();return true}
+function showUpgrade(msg){S.last=null;$("#out").innerHTML=head()+`<div class="card"><h3>${esc(msg)}</h3><p>Upgrade for unlimited searches and week plans, or start your free month.</p><div class="row"><button class="btn p" data-plans>See plans</button></div></div>`}
+function startCheckout(plan){
+if(plan==="Free trial"){if(DB.trialUsed)return showPlans("You’ve already used the free trial on this device.");DB.trialUsed=true;DB.sub={plan:"Free trial",start:Date.now(),until:Date.now()+30*864e5};save();return showPlans("Your 1-month free trial has started. Everything is unlocked.")}
+if(plan==="Free"){DB.sub=null;save();return showPlans("You’re on the free plan.")}
+if(PAY_LINKS[plan]){location.href=PAY_LINKS[plan];return}
+const P=PLANS.find(x=>x[0]===plan);if(!P)return;
+$("#plans").innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;align-items:center;margin:0"><span class="stamp">FREE DEMO MODE</span><button class="btn" data-plans>Back</button></div><h1>Activate ${esc(plan)}</h1><div class="card"><h3>${esc(plan)}</h3><div class="price">${P[1]} ${esc(P[2])}</div><p class="note">${esc(P[3])}</p></div><p class="note">Free sample mode: no card is needed and ₹0 / ฿0 is charged. Confirming unlocks this tier on your device.</p><button class="btn p" data-confirmpay="${esc(plan)}">Activate sample plan</button></div>`;$("#plans").hidden=false;scrollTo({top:0})}
+function confirmPay(plan){const n=Date.now();DB.sub={plan,start:n,until:n+(MONTHS[plan]||1)*30*864e5};save();showPlans("Your "+plan+" plan is active until "+new Date(DB.sub.until).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+".")}
+function showPlans(msg){const live=hasRealCheckout();$("#plans").innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;align-items:center;margin:0">${live?"":`<span class="stamp">FREE DEMO MODE</span>`}<button class="btn" data-closeplans>← Back</button></div><h1>Try it free for 1 month</h1><p class="note">Your plan: <b>${planNow()}</b>${DB.sub&&DB.sub.until&&planNow()!=="Free"?" until "+new Date(DB.sub.until).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):""}</p><p class="hint">The free plan lets you try it. Paid plans unlock unlimited searches and week plans. You get everything on the site: unlimited food options from any cuisine, week-long meal plans, Fridge Rescue recipes, Taste of home and the spoken Cook Card.</p><div class="trial"><h3 style="font:700 1.2rem var(--f-d);margin:0">1 month free trial</h3><div class="price">฿0 today</div><p class="note">Try everything first. Choose a plan after the month if you like it.</p><button class="btn p" data-plan="Free trial">Start free trial</button></div><h2 style="margin-top:24px">Then choose a plan</h2><div class="pg">${PLANS.map(p=>`<div class="pl${planNow()===p[0]?" sel":""}"><h3>${p[0]}</h3><div class="amt">${p[1]}</div><span class="note">${p[2]}</span><span>${p[3]}</span><button class="btn p" data-plan="${p[0]}">${p[0]==="Free"?"Use free plan":"Choose "+p[0].toLowerCase()}</button></div>`).join("")}</div><p class="note" role="status">${msg||(live?"Secure checkout opens when you choose a paid plan.":"Sample pricing shown in Thai baht. No real payment is taken in demo mode.")}</p></div>`;$("#plans").hidden=false;scrollTo({top:0})}
+(()=>{try{const u=new URL(location.href),paid=u.searchParams.get("paid");if(paid&&MONTHS[paid]){u.searchParams.delete("paid");history.replaceState(null,"",u.pathname+u.search+u.hash);confirmPay(paid)}}catch(e){}})();
+
+const FUN=["Asking the noodles for advice…","Tasting the sauce, for science…","Sharpening the chopsticks…","Bribing the chef with a smile…","Checking what’s sizzling nearby…","Consulting a very wise rice cooker…"];
+const fun=()=>FUN[Math.floor(Math.random()*FUN.length)];
+const fitTag=(lo,hi)=>{const B=DB.budgetMode==="meal"?DB.mealBudget:(DB.survival?60:0);if(!B)return"";const t=hi<=B?"Within budget":lo<=B?"Could fit":"Over budget";return` <span class="tag" style="border-color:${hi<=B||lo<=B?"var(--ink)":"var(--chili)"}">${t}</span>`};
+const baht=n=>(PROF.symbol||PROF.currency||"")+Math.round(+n||0).toLocaleString("en-US");
+const rng=o=>baht(o.priceLow)+"–"+baht(o.priceHigh);
+
+const ctx=dish=>{
+  const fr=S.pickBy==="fridge"&&fridgeText()?`FRIDGE RESCUE MODE: The user ALREADY HAS these ingredients at home: "${fridgeText()}". Build dishes and recipes that use mostly these leftover ingredients so they spend as little extra money as possible! `:"";
+  const surv=DB.survival?`END-OF-MONTH SURVIVAL MODE IS ON: Keep every meal ultra-cheap (around 40–65 ${PROF.currency} per person), filling, high-protein street staples, convenience-store combos, or multi-day batch meals. `:"";
+  const grp=S.people>1?`ROOMMATE FEAST MODE (${S.people} people sharing): Suggest family-style / shareable dishes when eating out or bulk-cook batches at home where splitting lowers the per-person cost. `:"";
+  const hack=diets().length?`For every Eat Out dish, include a "customHack" field: one practical sentence telling the user how to safely customize that local dish for their dietary rules (${JSON.stringify(diets())}), e.g. swapping meat for tofu or omitting fish/oyster sauce. `:"";
+  return`${fr}${surv}${grp}${hack}The person wants: food="${dish||"(blank: you choose varied options that fit)"}"; tastes=${JSON.stringify(tastes())}; food rules=${JSON.stringify(diets())}; cuisines=${JSON.stringify([...S.cuis])}; mealTypes=${S.mode==="week"?"[]":JSON.stringify([...S.cats])}; homeCountry="${($("#home")&&$("#home").value.trim())||""}"; allergies=${JSON.stringify([...S.alg,...($("#algtxt").value.trim()?[$("#algtxt").value.trim()]:[])])}; area="${S.area||PROF.place||PROF.country}". ${S.mode!=="week"&&DB.budgetMode==="meal"&&DB.mealBudget?" Budget for this one meal: "+DB.mealBudget+" "+PROF.currency+" per person. Most options and restaurants must cost no more than this (priceHigh at most this amount).":""} Never include foods containing the listed allergens. Obey food rules strictly. Prices are realistic estimates in ${PROF.currency} for ${PROF.place||PROF.country}.`;
+};
+
+const P1=dish=>`You help people choose food in ${PROF.place||PROF.country}. Reply with ONLY valid JSON, no markdown. ${ctx(dish)}
+Give 4 or 5 different options. If mealTypes lists dessert, drink or snack, every option must be that kind of item (cover each chosen type), and cooking recipes are for making that item; if mealTypes is empty, any food or drink is fine. Treat the tastes as flavor profiles from any cuisine. If cuisines are chosen, every option must come from those cuisines. If none are chosen, mix cuisines widely from around the world and do not let any one cuisine dominate. If homeCountry is not empty, at least 2 options must be the closest matches available in ${PROF.country} to popular home food from that country, and each of those gets a "homeNote" field: one sentence on how it is like home food.
+Shape: {"options":[{"name":"","cuisine":"","thaiName":"Thai script only for Thai dishes, else empty","about":"one plain sentence","priceLow":0,"priceHigh":0,"homeCost":0,"homeNote":"","customHack":""`+(S.mode==="eat"?`,"tip":"one short ordering tip","grabFee":0,"boltFee":0,"appMarkupPct":15`:"")+`}]`+(S.mode==="eat"?`,"restaurants":[{"name":"a real well-known restaurant or chain in ${PROF.country}","serves":"which dish there to order","price":"price range per person with the currency symbol","grabEst":"estimated home delivery total via GrabFood with currency symbol","boltEst":"estimated home delivery total via Bolt Food with currency symbol","why":"one short reason"}]`:"")+`}
+priceLow and priceHigh are ${PROF.currency} per person dining in / going out; homeCost is ${PROF.currency} per serving cooked at home (only counting extra ingredients needed if Fridge Rescue is active). For Eat Out options, grabFee and boltFee are realistic delivery/service fees in ${PROF.currency} to deliver to a home/dorm nearby, and appMarkupPct is typical menu markup (e.g. 10 to 25).`+(S.mode==="eat"?" Give exactly 3 restaurants that serve the options, covering different cuisines or price levels.":"");
+const P2=o=>`Reply with ONLY valid JSON, no markdown. ${ctx(dishText())} Write a home recipe for "${o.name}" (${o.cuisine}) for ${Math.max(2,S.people)} servings, simple equipment. If Fridge Rescue ingredients were listed, mark items the user already has with "have":true and price 0, and only price the missing items to buy. Shape: {"time":"e.g. 25 min","ingredients":[{"item":"","qty":"","price":0,"have":false,"store":"exactly one of ${Object.keys(STORES).join(", ")}"}],"steps":["6 to 8 short steps"]}. price is ${PROF.currency} for that amount.`;
+
+function parseJSON(t){t=String(t||"").replace(/^```(?:json)?\s*|\s*```$/g,"").trim();try{return JSON.parse(t)}catch(e){const a=t.indexOf("{"),b=t.lastIndexOf("}");return JSON.parse(t.slice(a,b+1))}}
+async function ask(p){let k="";try{k=localStorage.getItem("esl-key")||""}catch(e){}
+if(!k){try{const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:p})});if(r.ok){const d=await r.json();return parseJSON(d.text)}if(r.status===429)throw{code:"rate"}}catch(e){if(e&&e.code==="rate")throw e}throw{code:"nokey"}}
+const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-haiku-4-5-20251001",max_tokens:3000,messages:[{role:"user",content:p}]})});
+if(!r.ok)throw{code:r.status===401?"badkey":"fail"};const d=await r.json();return parseJSON((d.content||[]).filter(x=>x.type==="text").map(x=>x.text).join(""))}
+const errBox=e=>e&&(e.code==="nokey"||e.code==="badkey")?`<div class="err" role="alert"><p style="margin:0 0 8px"><b>${e.code==="badkey"?"That key didn’t work.":"One step to turn on the AI."}</b> Paste a Claude API key from console.anthropic.com. It stays in this browser only and is never sent anywhere except to Claude.</p><div class="row" style="margin:0"><input type="password" id="apikey" placeholder="Paste your API key" aria-label="Claude API key" autocomplete="off" style="max-width:320px"><button class="btn p" data-savekey>Save and try again</button></div></div>`:`<div class="err" role="alert">${e&&e.code==="rate"?"Lots of people are using this right now. Please wait a moment and try again.":"We couldn’t load suggestions right now."} <button class="btn" id="retry">Try again</button></div>`
+
+function head(){
+  const dish=S.pickBy==="fridge"&&fridgeText()?"Fridge: "+fridgeText():dishText();
+  return`<h1>${S.mode==="eat"?"Eat out or deliver to home":S.mode==="week"?"Your week of food":"What you can make"}</h1><div class="summary">${[
+    ...tastes().map(t=>t[0].toUpperCase()+t.slice(1)),
+    ...S.diet,
+    ...(DB.survival?["Survival Mode"]:[]),
+    ...(S.people>1?[S.people+" people sharing"]:[]),
+    ...S.cuis,
+    ...S.cats,
+    ...(($("#home").value.trim())?["From "+$("#home").value.trim()]:[]),
+    ...(S.mode==="week"?[]:[dish||"Surprise me"]),
+    S.area||(S.coords?"Using your location":(S.mode==="eat"?"Near me":""))
+  ].filter(Boolean).map(x=>"<span>"+esc(x)+"</span>").join("")}</div>${modeBar()}`;
+}
+function modeBar(){const M=[["eat","Eat out"],["cook","Make it here"],["week","Plan my week"]];return`<div class="seg wide" role="group" aria-label="Switch what you want to do" style="margin:0 0 18px">${M.map(m=>`<button data-switch="${m[0]}" aria-pressed="${S.mode===m[0]}">${m[1]}</button>`).join("")}</div>`}
+function switchMode(m){if(m===S.mode)return;S.mode=m;S.keep=false;document.querySelectorAll("[data-mode]").forEach(t=>t.setAttribute("aria-pressed",t.dataset.mode===m));go(m==="eat"&&!S.area&&!S.coords&&!DB.prof?4:5)}
+const DQ={Jain:"jain",Kosher:"kosher","Plant-based":"plant-based",Flexitarian:"vegetarian",Halal:"halal",Vegetarian:"vegetarian",Vegan:"vegan","Pescatarian":"seafood"};
+const dq=()=>diets().map(d=>DQ[d]).filter(Boolean).join(" ");
+
+async function run(){if(S.profP)await S.profP;if(S.mode==="week"){if(S.keep){S.keep=false;return renderWeek()}return weekPlan()}if(!useQuota("s"))return showUpgrade("You’ve used your 20 free searches this month.");S.last=run;const out=$("#out");out.innerHTML=head()+`<div class="load" role="status">${fun()}</div>`;
+try{const d=await ask(P1(dishText()));S.opts=(d&&d.options)||[];S.rests=(d&&d.restaurants)||[];if(!S.opts.length)throw{};showOpts()}
+catch(e){out.innerHTML=head()+errBox(e)+`<br><div class="card"><h3>Search on the map instead</h3><div class="row">${link((dq()+" "+(dishText()||"restaurant")).trim(),"Open Google Maps","btn p")}</div></div>`}}
+
+function showOpts(){S.last=showOpts;S.view="opts";const dish=dishText();let h=head()+`<p class="note">All prices are estimates in ${esc(PROF.currency)} (${esc(PROF.symbol)}). Real prices vary by shop.</p>`;
+if(S.mode==="eat"){h+=`<div id="realPlaces"></div><div class="card"><h3>Ordering in another language?</h3><p>Show or play audio for the cook with your food rules, allergies, and visual icons.</p><div class="row"><button class="btn p" data-showcook>Show the cook (with audio)</button><button class="btn" data-passport>Share Food Passport</button></div></div>`;if((S.rests||[]).length)h+=`<h2>Restaurants to try (Go out vs. Deliver home)</h2>`+S.rests.map(r=>`<div class="card"><h3>${esc(r.name)}</h3><p>Order: ${esc(r.serves)}</p><div class="price">Go out: ${esc(r.price)}</div>${(r.grabEst||r.boltEst)?`<p class="note"><b>Home delivery est.:</b> ${r.grabEst?`GrabFood ~${esc(r.grabEst)}`:""}${r.grabEst&&r.boltEst?" · ":""}${r.boltEst?`Bolt Food ~${esc(r.boltEst)}`:""}</p>`:""}<p class="note">${esc(r.why)}</p><div class="row">${link(r.name,"Find nearest branch")}<a class="btn sm" href="${esc("https://food.grab.com/th/en/restaurants?search="+encodeURIComponent(r.name+" "+r.serves))}" target="_blank" rel="noopener">GrabFood</a><a class="btn sm" href="${esc("https://www.google.com/search?q="+encodeURIComponent("Bolt Food "+r.name+" "+r.serves+(S.area||PROF.place?" "+(S.area||PROF.place):"")))}" target="_blank" rel="noopener">Bolt Food</a></div></div>`).join("");h+=`<div class="card"><h3>Want more choices?</h3><p>Google Maps lists every restaurant near you in ${esc(PROF.country)}, with reviews and opening hours.</p><div class="row">${link((dq()+" "+(dish||"restaurant")).trim(),"Search Google Maps")}</div></div><h2>Dish ideas</h2>`}
+const delivEst=(o,app)=>{
+  const ppl=Math.max(1,S.people||1);
+  const markup=1+Math.min(35,Math.max(0,+o.appMarkupPct||15))/100;
+  const baseLo=(+o.priceLow||0)*ppl*markup;
+  const baseHi=(+o.priceHigh||+o.priceLow||0)*ppl*markup;
+  const defaultFee=app==="grab"?18:12;
+  const rawFee=app==="grab"?o.grabFee:o.boltFee;
+  const fee=Math.max(0,+(rawFee!==undefined&&rawFee!==""?rawFee:defaultFee)||defaultFee);
+  return {lo:baseLo+fee,hi:baseHi+fee,fee};
+};
+h+=S.opts.map((o,i)=>{
+  const ppl=Math.max(1,S.people||1);
+  const g=delivEst(o,"grab"),b=delivEst(o,"bolt");
+  const gUrl="https://food.grab.com/th/en/restaurants?search="+encodeURIComponent(o.name);
+  const bUrl="https://www.google.com/search?q="+encodeURIComponent("Bolt Food "+o.name+(S.area||PROF.place?" "+(S.area||PROF.place):""));
+  const delivHTML=S.mode==="eat"?`<div class="deliv-box"><div class="deliv-top"><b>Deliver to your house instead (${ppl} ${ppl>1?"people":"person"})</b><span class="note">Includes est. delivery fee &amp; menu markup</span></div><div class="deliv-grid"><div class="dcard"><b>GrabFood</b><div class="dprice">${baht(g.lo)}–${baht(g.hi)}</div><small>Est. fee ~${baht(g.fee)}</small></div><div class="dcard"><b>Bolt Food</b><div class="dprice">${baht(b.lo)}–${baht(b.hi)}</div><small>Est. fee ~${baht(b.fee)}</small></div></div><div class="dlinks"><a class="btn sm" href="${esc(gUrl)}" target="_blank" rel="noopener">Check on GrabFood</a><a class="btn sm" href="${esc(bUrl)}" target="_blank" rel="noopener">Check on Bolt Food</a></div></div>`:"";
+  return `<div class="card"><h3>${esc(o.name)}<span class="tag">${esc(o.cuisine)}</span></h3>${o.thaiName?`<div class="thai">${esc(o.thaiName)}</div>`:""}<p>${esc(o.about)}</p>${o.homeNote?`<p class="home">Taste of home: ${esc(o.homeNote)}</p>`:""}${o.customHack?`<div class="hack"><b>Custom order hack:</b> ${esc(o.customHack)}</div>`:""}`+
+  (S.mode==="eat"?`<div class="price">Go out: ${rng(o)} per person${S.people>1?` (${baht((o.priceLow+o.priceHigh)/2*S.people)} total for ${S.people})`:""}${fitTag(o.priceLow,o.priceHigh)}</div>${delivHTML}${o.tip?`<p class="note">Tip: ${esc(o.tip)}</p>`:""}<div class="row">${link((dq()+" "+o.name+" restaurant").trim(),"Search “"+o.name+"” on Maps")}</div>`
+  :`<div class="price">About ${baht(o.homeCost)} per serving at home${S.people>1?` (${baht(o.homeCost*S.people)} for ${S.people})`:""}${fitTag(o.homeCost,o.homeCost)}</div><p class="note">Eating out: ${rng(o)} per person</p><div class="row"><button class="btn p" data-pick="${i}">Make this</button></div>`)+`</div>`;
+}).join("");
+if(S.mode==="eat"&&PROF.country==="Thailand"){const ph=diets().map(d=>PH[d]).filter(Boolean);ph.push(PH._);h+=`<h2>Say this when you order</h2><div class="phr">${ph.map(p=>`<div><b>${esc(p[0])}</b><small>${esc(p[1])}</small> <button class="lnk" style="font-size:.82rem;margin-top:4px" data-speak="${esc(p[0])}" data-lang="th-TH">🔊 Play</button></div>`).join("")}</div><p class="note">Halal and vegetarian claims change from shop to shop. Ask before you order.</p>`}
+$("#out").innerHTML=h;if(S.mode==="eat")loadPlaces()}
+async function loadPlaces(){const el=$("#realPlaces");if(!el)return;try{const r=await fetch("/api/places",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:(dq()+" "+(dishText()||"restaurant")).trim(),lat:S.coords&&S.coords[0],lng:S.coords&&S.coords[1],area:S.area||PROF.place||""})});if(!r.ok)return;const d=await r.json();if(!(d.places||[]).length)return;el.innerHTML=`<h2>Real places near you</h2>`+d.places.map(x=>`<div class="card"><h3>${esc(x.name)}</h3><p class="note">${esc(x.address||"")}</p>${x.rating?`<div class="price">${esc(x.rating)} stars <span class="note">(${esc(x.count||0)} reviews)</span></div>`:""}<div class="row"><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>`).join("")}catch(e){}}
+
+const P3=b=>`You plan a week of food for a student in ${PROF.place||PROF.country}. Reply with ONLY valid JSON, no markdown. ${ctx(dishText())} Weekly budget: ${b?b+" "+PROF.currency:"not given, choose a modest student budget for the area"}.
+Plan Monday to Sunday, lunch and dinner. Mix cooking at home (cheap, simple, with ingredients reused across days to avoid waste) and eating out so the total fits the budget. Vary the cuisines, follow the tastes, cuisines and food rules, and if homeCountry is given include a couple of meals that taste like home. Keep each name short.
+Shape: {"days":[{"day":"Mon","lunch":{"name":"","cuisine":"","how":"Cook or Eat out","cost":0,"ingredients":[]},"dinner":{"name":"","cuisine":"","how":"Cook or Eat out","cost":0,"ingredients":[]}}],"tips":["2 or 3 short money-saving tips"]}. cost is ${PROF.currency} per person. For Cook meals list ingredients as short strings with amounts; use an empty array for Eat out meals.`;
+const P4=(di,k)=>{const w=S.wp,m=w.days[di][k],names=w.days.flatMap(x=>[x.lunch,x.dinner]).filter(Boolean).map(x=>x.name).join(", ");return`Reply with ONLY valid JSON, no markdown. ${ctx(dishText())} Replace one meal in a student's week plan: ${w.days[di].day} ${k}, currently "${m.name}" (${m.how}, about ${m.cost} ${PROF.currency}). Choose a different dish with a similar cost and the same Cook or Eat out type. Do not use any of these already planned meals: ${names}. Shape: {"name":"","cuisine":"","how":"Cook or Eat out","cost":0,"ingredients":[]}. List ingredients with amounts for Cook meals, an empty array for Eat out.`};
+function renderWeek(note){const w=S.wp,days=w.days,b=w.b;let tot=0;days.forEach(x=>["lunch","dinner"].forEach(k=>tot+=+(x[k]&&x[k].cost)||0));w.tot=tot;
+const meal=(di,l,k)=>{const m=days[di][k];return m?`<li><b>${l}:</b> ${esc(m.name)} <span class="tag">${esc(m.cuisine)}</span> <span class="note">${esc(m.how)} · ${baht(m.cost)}</span><button class="lnk sw" data-swap="${di}:${k}">Swap</button></li>`:""};
+const seen=new Set(),shop=[];days.forEach(x=>["lunch","dinner"].forEach(k=>{const m=x[k];if(m&&/cook/i.test(m.how))(m.ingredients||[]).forEach(t=>{const key=String(t).toLowerCase();if(!seen.has(key)){seen.add(key);shop.push(t)}})}));
+let h=head()+`<div class="card"><h3>Your week</h3><div class="price">About ${baht(tot)} for the week</div><p class="note">${b?"Your budget: "+baht(b)+(tot<=b?". You’re within it.":". This plan is "+baht(tot-b)+" over, so try cooking more."):"Set a weekly budget under My budget to fit the plan to it."} Prices are estimates. Tap Swap on any meal to change it without redoing the week.</p><div class="row"><button class="btn p" data-saveplan>Save this plan</button></div><p class="note" role="status">${esc(note||"")}</p></div>`;
+h+=days.map((x,di)=>`<div class="card"><h3>${esc(x.day)}</h3><ul>${meal(di,"Lunch","lunch")}${meal(di,"Dinner","dinner")}</ul></div>`).join("");
+if(shop.length)h+=`<h2>Shopping list for the meals you cook</h2><div class="card"><ul>${shop.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p class="note">Find a store near you:</p><div class="row">${Object.keys(STORES).map(st=>link(STORES[st][1],st)).join("")}</div></div>`;
+if((w.tips||[]).length)h+=`<div class="card"><h3>Tips</h3><ul>${w.tips.map(t=>"<li>"+esc(t)+"</li>").join("")}</ul></div>`;
+$("#out").innerHTML=h}
+async function weekPlan(){if(S.profP)await S.profP;S.last=weekPlan;if(!useQuota("w"))return showUpgrade("Your free plan includes 1 week plan a month, and you’ve used it.");const out=$("#out"),b=+($("#budget").value.replace(/\D/g,""))||0;
+out.innerHTML=head()+`<div class="load" role="status">${fun()}</div>`;
+let d;try{d=await ask(P3(b))}catch(e){out.innerHTML=head()+errBox(e);return}
+S.wp={days:d.days||[],tips:d.tips||[],b};renderWeek();scrollTo({top:0})}
+async function swap(di,k,btn){btn.textContent="Swapping…";btn.disabled=true;
+try{const n=await ask(P4(di,k));if(!n||!n.name)throw 0;S.wp.days[di][k]=n;renderWeek()}catch(e){btn.textContent="Couldn’t swap, tap to retry";btn.disabled=false}}
+function savePlan(){const w=S.wp,id=Date.now();DB.plans.unshift({id,name:"Week of "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"}),days:w.days,tips:w.tips,tot:w.tot,b:w.b});DB.plans=DB.plans.slice(0,10);DB.active=id;save();renderWeek("Saved on this device. It’s now your current plan. Find it under My budget.")}
+
+function updateStrip(){const m=DB.budgetMode==="meal";const d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-((d0.getDay()+6)%7));const ws=d0.getTime(),spent=DB.spend.filter(x=>x.t>=ws).reduce((a,x)=>a+x.amt,0),b=DB.budget;
+const stripEl=$("#strip");stripEl.classList.toggle("survival",!!DB.survival);
+const top=`<div class="row" style="margin:0 0 10px;justify-content:space-between;align-items:center"><div class="bl">${DB.survival?"🔥 End-of-Month Survival Mode":(m?"Budget for one meal":"Weekly food budget")}</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="pill-toggle" data-survival aria-pressed="${!!DB.survival}">${DB.survival?"Survival ON":"Survival mode"}</button><div class="seg" role="group" aria-label="Budget type"><button data-bmode="meal" aria-pressed="${m}">One meal</button><button data-bmode="week" aria-pressed="${!m}">Whole week</button></div></div></div>`;
+let body;
+if(m)body=`<p style="margin:0 0 12px">${DB.mealBudget?"Your options will fit "+baht(DB.mealBudget)+" per person"+(DB.survival?" (ultra-low budget street & convenience picks).":"."):"Planning just one meal? Set what you want to spend and every option will fit it."}</p><div class="row" style="margin:0"><input type="text" id="sb" inputmode="numeric" placeholder="e.g. 60" value="${DB.mealBudget||""}" aria-label="Budget for one meal"><button class="btn" data-quickbudget>${DB.mealBudget?"Update":"Set budget"}</button></div>`;
+else body=b?`<div class="bm"><span class="big">${baht(Math.max(0,b-spent))}</span><span>left of ${baht(b)} this week</span></div><div class="meter${spent>b?" over":""}"><i style="width:${Math.min(100,spent/b*100)}%"></i></div><div class="row" style="margin-top:12px"><button class="btn" data-wallet>Add spending</button><button class="btn" data-wallet>Edit budget and plans</button></div>`:`<p style="margin:0 0 12px">Set how much you want to spend on food each week. Your meal plans will fit it.</p><div class="row" style="margin:0"><input type="text" id="sb" inputmode="numeric" placeholder="e.g. 700" aria-label="Weekly food budget"><button class="btn" data-quickbudget>Set budget</button></div>`;
+stripEl.innerHTML=top+body}
+updateStrip();
+$("#strip").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="sb")e.target.closest(".budget").querySelector("[data-quickbudget]").click()});
+if(DB.budget)$("#budget").value=DB.budget;
+if(DB.prof){Object.assign(PROF,DB.prof);syncStores()}
+
+// === LIVE LOCATION + FREE REVERSE GEOCODING ===
+function locBox(){$("#locbox").innerHTML=`<div class="card"><h3>Where are you?</h3><p class="note" role="status">${S.locMsg?esc(S.locMsg):DB.prof?"Showing prices in "+esc(PROF.currency)+" and stores in "+esc(PROF.place)+".":"Tell us where you are so prices and stores match your country. It works anywhere in the world."}</p><div class="row"><button class="btn p" data-useloc>Use my current location or choose a place</button></div><div class="row"><input type="text" id="locin" placeholder="or type a city or country, e.g. Lisbon, Portugal" aria-label="Type a city or country" value="${esc(S.place||"")}"><button class="btn" data-setloc>Set</button></div><p class="note" id="locStatus" role="status"></p></div>`}
+const PLACES=["Bangkok, Thailand","Chiang Mai, Thailand","Phuket, Thailand","Singapore","Kuala Lumpur, Malaysia","Jakarta, Indonesia","Manila, Philippines","Hanoi, Vietnam","Ho Chi Minh City, Vietnam","Tokyo, Japan","Seoul, South Korea","Beijing, China","Shanghai, China","Hong Kong","Mumbai, India","Delhi, India","Dhaka, Bangladesh","Karachi, Pakistan","Dubai, UAE","Istanbul, Turkey","Cairo, Egypt","Lagos, Nigeria","Nairobi, Kenya","Johannesburg, South Africa","London, UK","Paris, France","Berlin, Germany","Madrid, Spain","Rome, Italy","Amsterdam, Netherlands","Lisbon, Portugal","Sydney, Australia","Melbourne, Australia","Auckland, New Zealand","New York, USA","Los Angeles, USA","Chicago, USA","Toronto, Canada","Vancouver, Canada","Mexico City, Mexico","São Paulo, Brazil","Buenos Aires, Argentina","Bogotá, Colombia"];
+let locNext=null;
+const HELP=`<div class="card"><h3>How to allow your location</h3><ul><li><b>Chrome on a computer:</b> click the lock icon next to the address bar, open Site settings, set Location to Allow, then reload.</li><li><b>iPhone (Safari):</b> Settings, Privacy and Security, Location Services, Safari Websites, While Using the App. Then tap aA in the address bar, Website Settings, Location, Allow.</li><li><b>Android (Chrome):</b> tap the lock icon in the address bar, Permissions, Location, Allow.</li><li><b>Inside a preview or another app:</b> these often block location. Open the page in its own browser tab first.</li></ul><div class="row">${/^https?:/.test(location.href)?`<a class="btn" href="${esc(location.href)}" target="_blank" rel="noopener">Open this page in its own tab</a>`:""}<button class="btn p" data-gps>Try again</button></div><p class="note">Another way: in Google Maps, press and hold your spot, copy the numbers that appear, and paste them into the box below.</p></div>`;
+function openLoc(cb){S.gpsHelp=false;locNext=cb||null;renderSheet("");$("#locsheet").hidden=false;scrollTo({top:0})}
+function renderSheet(f,msg){const q=(f||"").toLowerCase().trim(),list=PLACES.filter(x=>x.toLowerCase().includes(q));
+$("#locsheet").innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;align-items:center;margin:0"><b style="font:700 1.1rem var(--f-d)">Choose your location</b><button class="btn" data-closeloc>← Back</button></div><h1 style="font-size:2rem">Where are you?</h1><div class="row" style="margin:0"><button class="btn p" data-gps>Share my current location</button><button class="btn" data-iploc>Use approximate location</button></div><p class="note" style="margin:8px 0 0">Approximate location uses your internet connection, needs no permission, and is usually right to your city.</p>${(()=>{let f=true;try{f=window.top!==window.self}catch(e){}return f&&/^https?:/.test(location.href)?`<p class="note" style="margin:10px 0 0">Viewing this inside a frame or preview? Location sharing works best when the page is open in its own tab.</p><div class="row"><a class="btn" href="${esc(location.href)}" target="_blank" rel="noopener">Open in its own tab</a></div>`:""})()}<p class="note" id="gpsNote" role="status">${esc(msg||"Tap the button and your browser will ask you to Allow or Block. Choose Allow (or “Allow this time” if you see it). We only use it to find stores and restaurants near you. If you choose Block, you can still pick a place below.")}</p>${S.gpsHelp?HELP:""}<h2 style="margin-top:22px">Or choose a place</h2><input type="text" id="placeq" placeholder="Search, type a city, or paste coordinates" aria-label="Search or type a place" value="${esc(f||"")}" autocomplete="off"><div class="chips" style="margin-top:12px">${list.map(x=>`<button class="chip" data-pickplace="${esc(x)}">${esc(x)}</button>`).join("")}</div>${q?`<div class="row"><button class="btn p" data-pickplace="${esc((f||"").trim())}">Use “${esc((f||"").trim())}”</button></div>`:""}</div>`}
+function gpsFail(m){S.gpsHelp=true;const q=$("#placeq");renderSheet(q?q.value:"",m)}
+
+async function reverseGeo(lat,lng){
+  try{
+    const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&localityLanguage=en`);
+    if(!r.ok)return null;
+    const d=await r.json();
+    const city=d.city||d.locality||d.principalSubdivision||"";
+    const country=d.countryName||"";
+    if(!country)return null;
+    return city?`${city}, ${country}`:country;
+  }catch(e){return null}
+}
+
+async function applyCoords(lat,lng){
+  S.coords=[lat,lng];
+  const label=await reverseGeo(lat,lng);
+  if(label){
+    S.place=label;
+    S.area=label;
+    await resolveProfile(label);
+  }else{
+    S.place="";
+    await resolveProfile([lat,lng]);
+  }
+  locBox();updateStrip();
+  if(locNext)locNext();
+}
+
+function gps(){if(!navigator.geolocation){gpsFail("This browser can’t share your location here.");return}
+if(!window.isSecureContext){gpsFail("Live GPS requires HTTPS (a hosted site). Use Approximate location or pick a city below while testing locally.");return}
+$("#gpsNote").textContent="Finding you…";
+navigator.geolocation.getCurrentPosition(async p=>{
+  $("#locsheet").hidden=true;
+  S.locMsg="Pinpointing your neighborhood and local currency…";
+  locBox();
+  await applyCoords(p.coords.latitude,p.coords.longitude);
+},err=>{gpsFail(err&&err.code===1?"Location is blocked for this page. Here is how to allow it, or choose a place below.":"We couldn’t read your location. Try again, or choose a place below.")},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
+
+async function ipLoc(){const n=$("#gpsNote");n.textContent="Finding your approximate location…";
+try{const r=await fetch("https://ipwho.is/");const d=await r.json();if(!d||d.success===false||!d.country)throw 0;
+const label=(d.city?d.city+", ":"")+d.country;
+S.coords=[d.latitude,d.longitude];S.place=label;S.area=label;$("#locsheet").hidden=true;
+await resolveProfile(label);locBox();updateStrip();if(locNext)locNext()}catch(e){n.textContent="Couldn’t find your approximate location here. Please choose a place below."}}
+
+function pickPlace(v){if(!v)return;const m=v.match(/^\s*(-?\d{1,3}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);if(m){$("#locsheet").hidden=true;applyCoords(+m[1],+m[2]);return}S.coords=null;S.place=v;S.area=v;$("#locsheet").hidden=true;resolveProfile(v);if(locNext)locNext()}
+document.addEventListener("input",e=>{if(e.target.id==="placeq"){const v=e.target.value;renderSheet(v);const i=$("#placeq");i.focus();i.setSelectionRange(v.length,v.length)}});
+
+const FB=[["thailand|bangkok|phuket|chiang mai|pattaya|abac|bang ?na|bang ?bo|hua ?mak|samut prakan","Thailand","THB","฿","Thai","Tops,Lotus’s,CJ More,Big C,Makro,Villa Market"],
+["singapore","Singapore","SGD","S$","English","FairPrice,Cold Storage,Sheng Siong,Giant"],
+["malaysia|kuala lumpur|penang|johor","Malaysia","MYR","RM ","Malay","Lotus’s,Giant,AEON,Mydin"],
+["indonesia|jakarta|bali|surabaya","Indonesia","IDR","Rp ","Indonesian","Indomaret,Alfamart,Hypermart,Superindo"],
+["philippines|manila|cebu","Philippines","PHP","₱","Filipino","SM Supermarket,Puregold,Robinsons,7-Eleven"],
+["vietnam|hanoi|ho chi minh|saigon","Vietnam","VND","₫","Vietnamese","WinMart,Co.opmart,Big C,Lotte Mart"],
+["japan|tokyo|osaka|kyoto","Japan","JPY","¥","Japanese","Aeon,Seiyu,Life,7-Eleven"],
+["korea|seoul|busan","South Korea","KRW","₩","Korean","Emart,Lotte Mart,Homeplus,GS25"],
+["china|beijing|shanghai|shenzhen|hong kong","China","CNY","¥","Chinese","Hema,RT-Mart,Walmart,Carrefour"],
+["india|mumbai|delhi|bangalore|chennai","India","INR","₹","Hindi","Reliance Smart,BigBasket,DMart,More"],
+["pakistan|karachi|lahore","Pakistan","PKR","Rs ","Urdu","Imtiaz,Carrefour,Metro,Naheed"],
+["bangladesh|dhaka","Bangladesh","BDT","৳","Bengali","Shwapno,Agora,Meena Bazar,Prince Bazar"],
+["uae|dubai|abu dhabi|emirates","UAE","AED","AED ","Arabic","Carrefour,Lulu Hypermarket,Spinneys,Waitrose"],
+["turkey|istanbul|ankara","Turkey","TRY","₺","Turkish","Migros,BIM,A101,Carrefour"],
+["egypt|cairo","Egypt","EGP","E£","Arabic","Carrefour,Spinneys,Hyper One,Metro"],
+["nigeria|lagos|abuja","Nigeria","NGN","₦","English","Shoprite,Spar,Justrite,Ebeano"],
+["kenya|nairobi","Kenya","KES","KSh ","Swahili","Naivas,Carrefour,Quickmart,Chandarana"],
+["south africa|johannesburg|cape town","South Africa","ZAR","R","English","Checkers,Pick n Pay,Shoprite,Woolworths"],
+["uk|united kingdom|england|london|scotland|wales|manchester","United Kingdom","GBP","£","English","Tesco,Sainsbury’s,Asda,Lidl"],
+["france|paris","France","EUR","€","French","Carrefour,Leclerc,Auchan,Monoprix"],
+["germany|berlin|munich","Germany","EUR","€","German","Aldi,Lidl,Rewe,Edeka"],
+["spain|madrid|barcelona","Spain","EUR","€","Spanish","Mercadona,Carrefour,Lidl,Dia"],
+["italy|rome|milan","Italy","EUR","€","Italian","Coop,Conad,Esselunga,Lidl"],
+["portugal|lisbon|porto","Portugal","EUR","€","Portuguese","Pingo Doce,Continente,Lidl,Auchan"],
+["netherlands|amsterdam","Netherlands","EUR","€","Dutch","Albert Heijn,Jumbo,Lidl,Aldi"],
+["australia|sydney|melbourne|brisbane","Australia","AUD","A$","English","Woolworths,Coles,Aldi,IGA"],
+["new zealand|auckland|wellington","New Zealand","NZD","NZ$","English","Countdown,New World,Pak’nSave,Four Square"],
+["canada|toronto|vancouver|montreal","Canada","CAD","C$","English","Loblaws,Metro,Walmart,Costco"],
+["usa|united states|america|new york|los angeles|chicago|texas|california","United States","USD","$","English","Walmart,Kroger,Target,Whole Foods"],
+["mexico","Mexico","MXN","MX$","Spanish","Walmart,Soriana,Chedraui,OXXO"],
+["brazil|são paulo|sao paulo|rio","Brazil","BRL","R$","Portuguese","Carrefour,Pão de Açúcar,Assaí,Extra"],
+["argentina|buenos aires","Argentina","ARS","AR$","Spanish","Coto,Carrefour,Jumbo,Disco"]];
+
+function fallbackProfile(t){const low=t.toLowerCase();for(const x of FB)if(new RegExp("\b("+x[0]+")\b","i").test(low))return{place:t,country:x[1],currency:x[2],symbol:x[3],language:x[4],stores:x[5].split(",").map(n=>({name:n,about:"Grocery store"}))};return null}
+function applyProf(d){PROF.place=d.place||d.country;PROF.country=d.country;PROF.currency=d.currency;PROF.symbol=d.symbol||d.currency+" ";PROF.language=d.language||"English";PROF.stores=(d.stores||[]).filter(x=>x&&x.name).slice(0,6);syncStores();DB.prof=Object.assign({},PROF);S.locMsg="Using prices in "+PROF.currency+" and stores near "+PROF.place+".";save()}
+function resolveProfile(src){const txt=!Array.isArray(src);S.locMsg="";
+if(txt){const f=fallbackProfile(String(src));if(f){applyProf(f);locBox();updateStrip();return Promise.resolve()}}
+const q=txt?'"'+String(src).replace(/["{}]/g,"")+'"':"coordinates "+src[0].toFixed(3)+", "+src[1].toFixed(3);
+const pr=(async()=>{try{const d=await ask(`Reply with ONLY valid JSON. The person is at ${q}. Give {"place":"City, Country","country":"English country name","currency":"ISO code","symbol":"short currency symbol","language":"main local language","stores":[{"name":"real well-known grocery chain there","about":"short description"}]} with 6 grocery chains common in that country or city. If you cannot tell, use Thailand and THB.`);
+if(d&&d.country&&d.currency)applyProf(d);else throw 0}catch(e){S.locMsg=txt?"Saved “"+String(src).slice(0,40)+"” for your map links. Showing prices in "+PROF.currency+".":"Live GPS position saved ("+src[0].toFixed(4)+", "+src[1].toFixed(4)+"). Map links will open right around you."}})();
+S.profP=pr;pr.then(()=>{if(S.profP===pr)S.profP=null;locBox();updateStrip()});return pr}
+locBox();
+
+new MutationObserver(()=>{$("#sr").textContent=$("#out .load")?"Loading your results":"Results ready: "+(($("#out h1")||{}).textContent||"")}).observe($("#out"),{childList:true});
+const OVS=["plans","wallet","locsheet","cook","passport"];let lastFocus=null;
+const anyOv=()=>OVS.some(i=>!$("#"+i).hidden);
+OVS.forEach(i=>new MutationObserver(()=>{const el=$("#"+i),open=anyOv();document.querySelector("header").inert=open;document.querySelector("main").inert=open;
+if(!el.hidden){if(!lastFocus)lastFocus=document.activeElement;setTimeout(()=>{const f=el.querySelector("button,input,a");if(f)f.focus()},40)}else if(!open&&lastFocus){try{lastFocus.focus()}catch(e){}lastFocus=null}}).observe($("#"+i),{attributes:true,attributeFilter:["hidden"]}));
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="locin"){const v=e.target.value.trim();if(v){S.place=v;S.area=v;resolveProfile(v)}}else if(e.key==="Enter"&&e.target.id==="placeq"){pickPlace(e.target.value.trim())}if(e.key==="Escape"){if("speechSynthesis" in window)window.speechSynthesis.cancel();OVS.forEach(i=>{$("#"+i).hidden=true})}});
+$("#budget").addEventListener("change",e=>{DB.budget=+(e.target.value.replace(/\D/g,""))||0;save()});
+$("#algtxt").addEventListener("input",algUI);
+
+function showWallet(){const d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-((d0.getDay()+6)%7));const ws=d0.getTime();
+const sp=DB.spend.map((x,i)=>({...x,i})).filter(x=>x.t>=ws),spent=sp.reduce((a,x)=>a+x.amt,0),b=DB.budget,left=b-spent,act=DB.plans.find(p=>p.id===DB.active);
+$("#wallet").innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;align-items:center;margin:0"><b style="font:700 1.1rem var(--f-d)">My budget</b><button class="btn" data-closewallet>← Back</button></div>
+<h1>Your week in money</h1><p class="hint">Saved on this device only. It resets each Monday.</p>
+<div class="card"><h3>Weekly food budget</h3><div class="row"><input type="text" id="wbudget" inputmode="numeric" placeholder="e.g. 700" value="${b||""}" aria-label="Weekly budget" style="max-width:220px"><button class="btn p" data-setbudget>Save budget</button></div></div>
+<div class="card"><h3>This week</h3><div class="price">${baht(spent)} spent${b?" of "+baht(b):""}</div><div class="meter${b&&spent>b?" over":""}"><i style="width:${b?Math.min(100,spent/b*100):0}%"></i></div><p class="note">${b?(left>=0?baht(left)+" left this week.":"You’re "+baht(-left)+" over budget this week."):"Set a budget above to see how much is left."}${act?" Your current plan costs about "+baht(act.tot)+".":""}</p></div>
+<div class="card"><h3>Add spending</h3><div class="row"><input type="text" id="wamt" inputmode="numeric" placeholder="Amount" aria-label="Amount spent" style="max-width:170px"><input type="text" id="wnote" placeholder="What was it? (optional)" aria-label="What was it" style="max-width:260px"><button class="btn p" data-addspend>Add</button></div>${sp.length?`<ul>${sp.map(x=>`<li>${baht(x.amt)} ${esc(x.note)} <span class="note">${new Date(x.t).toLocaleDateString("en-GB",{weekday:"short"})}</span> <button class="lnk sw" data-delspend="${x.i}">Remove</button></li>`).join("")}</ul>`:`<p class="note">Nothing added yet this week.</p>`}</div>
+<div class="card"><h3>Saved plans</h3>${DB.plans.length?`<ul>${DB.plans.map(p=>`<li><b>${esc(p.name)}</b> <span class="note">about ${baht(p.tot)}${p.id===DB.active?" · current":""}</span><br><button class="lnk" data-viewplan="${p.id}">View</button>${p.id===DB.active?"":` <button class="lnk sw" data-useplan="${p.id}">Make current</button>`} <button class="lnk sw" data-delplan="${p.id}">Delete</button></li>`).join("")}</ul>`:`<p class="note">No saved plans yet. Make a week plan and tap “Save this plan”.</p>`}</div></div>`;
+$("#wallet").hidden=false;scrollTo({top:0})}
+
+async function recipe(i){S.view="recipe";const o=S.opts[i];S.last=()=>recipe(i);const out=$("#out");out.innerHTML=head()+`<div class="load" role="status">${fun()}</div>`;
+let d;try{d=await ask(P2(o))}catch(e){out.innerHTML=head()+errBox(e)+`<div class="row"><button class="btn" data-opts>Other options</button></div>`;return}
+const ing=d.ingredients||[];let tot=0;ing.forEach(x=>{if(!x.have)tot+=+x.price||0});S.rec={o,d,ing,tot};
+const srv=Math.max(2,S.people);
+let h=head()+`<div class="row" style="margin:0 0 14px"><button class="btn" data-opts>← Other options</button></div><div class="card"><h3>${esc(o.name)}<span class="tag">${esc(o.cuisine)}</span></h3><p>Serves ${srv} · ${esc(d.time||"")}</p><div class="price">About ${baht(tot)} to buy, ${baht(tot/srv)} per person</div><p class="note">Eating out: ${rng(o)} per person. Prices are estimates.</p></div>`;
+h+=`<h2>Ingredients</h2><div class="card"><ul>${ing.map(x=>`<li>${esc(x.item)}${x.qty?" <span class='note'>("+esc(x.qty)+")</span>":""} ${x.have?`<span class="tag">Already in fridge</span>`:`<span class="note">${baht(x.price)}</span>`}</li>`).join("")}</ul></div>`;
+if(d.steps)h+=`<h2>Recipe</h2><div class="card"><ol>${d.steps.map(t=>"<li>"+esc(t)+"</li>").join("")}</ol></div>`;
+h+=`<div id="storeBox"></div>`;
+out.innerHTML=h;storePrompt();scrollTo({top:0})}
+
+function storePrompt(){$("#storeBox").innerHTML=`<div class="card"><h3>Need to buy these ingredients?</h3><p>Tell us where you are and we’ll show which nearby grocery stores have each one.</p><div class="row"><button class="btn p" data-storeloc>Use my location or choose a place</button></div><div class="row"><input type="text" id="area2" placeholder="or type a city or neighborhood" aria-label="Type your area" value="${esc(S.area)}"></div><div class="row"><button class="btn" data-stores>Show stores</button></div><p class="note" id="locNote2" role="status"></p></div>`}
+function renderStores(){const by={};S.rec.ing.filter(x=>!x.have).forEach(x=>{const st=STORES[x.store]?x.store:Object.keys(STORES)[0];(by[st]=by[st]||[]).push(x)});
+let h=`<h2>Where to buy</h2>`+Object.keys(by).map(st=>{const sub=by[st].reduce((a,x)=>a+(+x.price||0),0);return`<div class="card"><h3>${esc(st)}<span class="tag">${baht(sub)}</span></h3><p>${esc(STORES[st][0])}</p><ul>${by[st].map(x=>`<li>${esc(x.item)}${x.qty?" <span class='note'>("+esc(x.qty)+")</span>":""}</li>`).join("")}</ul><div class="row">${link(STORES[st][1],"Find nearest "+st)}</div></div>`}).join("");
+if(!Object.keys(by).length)h+=`<div class="card"><p>You already have all the ingredients in your fridge!</p></div>`;
+h+=`<h2>Other grocery stores</h2><div class="row">${Object.keys(STORES).map(st=>link(STORES[st][1],st)).join("")}</div><div class="row"><button class="btn" data-storeagain>Change location</button></div><p class="note">The links open Google Maps so you can see the nearest store and its opening hours.</p>`;
+$("#storeBox").innerHTML=h}
+go(0);
+</script>
+</body>
+</html>
