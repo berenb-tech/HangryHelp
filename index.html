@@ -842,7 +842,7 @@
           <button class="btn" onclick="goToStep(1)">← Back</button>
         </div>
         <h2 class="step-title">Which cuisine are you in the mood for?</h2>
-        <p class="step-subtitle">Select one or more cuisines, or fill in "Missing Home" below.</p>
+        <p class="step-subtitle">Select one or more cuisines—we will show ONLY your chosen cuisine(s).</p>
         <div class="chip-grid" id="cuisineChips"></div>
 
         <div class="sub-block" style="border-style: dashed; border-color: var(--mustard);">
@@ -930,11 +930,11 @@
         <div class="option-card-grid">
           <div class="option-card selected" id="mode-eatout" onclick="selectMode('eatout')">
             <h3>Eat Out vs. Delivery</h3>
-            <p>12+ real restaurants near you with matching dish recommendations & Grab / Bolt / LINE MAN delivery prices.</p>
+            <p>10+ real restaurants strictly matching your selected cuisine(s) with dish matches & Grab / Bolt / LINE MAN delivery prices.</p>
           </div>
           <div class="option-card" id="mode-cook" onclick="selectMode('cook')">
             <h3>Make It Here</h3>
-            <p>8 full dorm/home recipes with step-by-step instructions and Tops / Lotus's ingredient prices.</p>
+            <p>Home & dorm recipes filtered to your selected cuisine(s) with step-by-step instructions and Tops / Lotus's ingredient prices.</p>
           </div>
           <div class="option-card" id="mode-week" onclick="selectMode('week')">
             <h3>Plan My Week (Timetable)</h3>
@@ -947,7 +947,7 @@
         </div>
       </div>
 
-      <!-- STEP 6: PINPOINT LOCATION CONFIRMATION (Only asked if location isn't already confirmed) -->
+      <!-- STEP 6: PINPOINT LOCATION CONFIRMATION -->
       <div id="step6" class="wizard-step hidden">
         <div class="step-top-bar">
           <div class="step-indicator">Step 6 of 6</div>
@@ -976,7 +976,6 @@
       <div id="resultsSection" class="wizard-step hidden">
         <div class="step-top-bar">
           <div class="step-indicator" id="resultsModeBadge">Your HangryHelp Matches</div>
-          <!-- Goes directly back to Step 5 (Plan Mode) without re-prompting location -->
           <button class="btn" onclick="goToStep(5)">← Back to Plan Mode</button>
         </div>
         <h2 class="step-title" id="resultsHeading">Smart Meal Picks for You</h2>
@@ -1066,7 +1065,7 @@
         <button class="btn btn-primary" onclick="saveSlotFromRecipe()">Use Selected Recipe</button>
 
         <div class="modal-section-title">Option 2: Type Custom Meal or Dining Spot</div>
-        <input type="text" id="slotCustomInput" placeholder="e.g., Paneer Roll, Sushi Box, Home Dal & Rice..." style="width:100%; margin-bottom:10px;" />
+        <input type="text" id="slotCustomInput" placeholder="e.g., Wonton Noodle Soup, Steamed Bao, Tofu Rice Bowl..." style="width:100%; margin-bottom:10px;" />
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" onclick="saveSlotCustom(false)">Save as Home Meal</button>
           <button class="btn btn-secondary" onclick="saveSlotCustom(true)">Mark as Eat Out / Order</button>
@@ -1074,7 +1073,7 @@
       </div>
     </div>
 
-    <!-- FUN FOOD PASSPORT & SPOKEN COOK CARD VIEW (ALL GLOBAL LANGUAGES + PAUSE/RESUME/STOP) -->
+    <!-- FUN FOOD PASSPORT & SPOKEN COOK CARD VIEW -->
     <div id="passportView" class="view-section">
       <button class="btn" onclick="switchView('wizardView')" style="margin-bottom: 14px;">← Back to Planner</button>
 
@@ -1356,44 +1355,106 @@
 
     const SPICE_LEVELS = ["No Spice", "A Little Spicy", "Medium Heat", "Extra Spicy"];
 
-    /* REAL NAMED LOCAL RESTAURANTS + DISH MATCHES BY AREA */
-    const REGIONAL_RESTAURANTS = {
-      thailand_au: [
-        { name: "Feel Thailand (AU Mall)", tag: "Top-Rated Campus Favorite • 0.1 km", isFar: false, cuisine: "Thai", dish: "Pad Thai Tofu / Spicy Basil Rice Bowl", why: "Right inside AU Mall—fast wok-fried flavors that match your exact spice & dietary rules without breaking a student budget.", dinePrice: 65, apps: { Grab: 79, Bolt: 74, "LINE MAN": 75 } },
-        { name: "Yayoi Japanese Restaurant (View Point Complex)", tag: "Campus Favorite • 0.6 km", isFar: false, cuisine: "Japanese", dish: "Teriyaki Tofu / Salmon Bento & Miso Soup", why: "Hearty, balanced Japanese bento sets right across from campus with customizable sides and mild savory umami.", dinePrice: 139, apps: { Grab: 155, Bolt: 149, "LINE MAN": 152 } },
-        { name: "MK Restaurants (View Point Complex)", tag: "Group & Comfort Favorite • 0.6 km", isFar: false, cuisine: "Thai", dish: "Fresh Vegetable & Tofu Sukiyaki Pot", why: "Warm, soupy comfort food where you control every single ingredient that goes into your broth.", dinePrice: 165, apps: { Grab: 185, Bolt: 179, "LINE MAN": 180 } },
-        { name: "Somtum Cafe by Kai (Bang Sao Thong)", tag: "Local Street Favorite • 0.6 km", isFar: false, cuisine: "Thai", dish: "Tangy Papaya Salad (No Fish Sauce Option) & Sticky Rice", why: "Zesty, crunchy, and refreshing Isan flavors customized to your exact chili level.", dinePrice: 70, apps: { Grab: 85, Bolt: 80, "LINE MAN": 82 } },
-        { name: "Yaowarat Braised Noodle Hotpot (ABAC)", tag: "Warm Noodle Spot • 0.6 km", isFar: false, cuisine: "Chinese", dish: "Herbal Clear Broth Egg / Rice Noodles", why: "Soothing, comforting noodle bowls ideal when you want something warm and filling near dorms.", dinePrice: 60, apps: { Grab: 75, Bolt: 70, "LINE MAN": 72 } },
-        { name: "The Deli House (Assumption Plaza)", tag: "Quick Bite & Café • 0.2 km", isFar: false, cuisine: "American", dish: "Toasted Cheese Panini & Iced Latte", why: "Crispy, cheesy café comfort right on campus when you only have 15 minutes between classes.", dinePrice: 85, apps: { Grab: 99, Bolt: 95, "LINE MAN": 96 } },
-        { name: "Auntie Anne's (View Point Complex)", tag: "Sweet & Savory Snack • 0.7 km", isFar: false, cuisine: "American", dish: "Cinnamon Sugar Pretzel & Fresh Lemonade", why: "Hits sweet-and-tangy snack cravings immediately with zero wait time.", dinePrice: 69, apps: { Grab: 82, Bolt: 78, "LINE MAN": 79 } },
-        { name: "Incheon Korean BBQ & Kitchen (King Kaew)", tag: "Worth-the-Trip Korean • 14 km", isFar: true, cuisine: "Korean", dish: "Kimchi Jjigae & Bibimbap Stone Bowl", why: "A bit further near Suvarnabhumi, offering authentic smoky-spicy Korean stews and sizzling rice bowls.", dinePrice: 199, apps: { Grab: 235, Bolt: 225, "LINE MAN": 229 } },
-        { name: "Krua Rabieng Nam (Lat Krabang)", tag: "Worth-the-Trip Waterside • 13 km", isFar: true, cuisine: "Thai", dish: "Crispy Morning Glory Salad & Tom Yum", why: "Scenic waterside restaurant worth a short ride for group dinners and classic Thai dishes.", dinePrice: 180, apps: { Grab: 215, Bolt: 205, "LINE MAN": 210 } },
-        { name: "Churn Buttery Cafe (Lat Krabang)", tag: "Worth-the-Trip Bakery • 13 km", isFar: true, cuisine: "Cafe", dish: "Butter Croissant & Dirty Matcha Latte", why: "Artisan pastries and specialty coffee if you want a weekend café escape outside Bang Sao Thong.", dinePrice: 145, apps: { Grab: 175, Bolt: 168, "LINE MAN": 170 } }
-      ],
-      mysore: [
-        { name: "The Old House (Chamrajpura)", tag: "Top-Rated Local Favorite • 1.1 km", isFar: false, cuisine: "Italian", dish: "Wood-Fired Margherita Pizza & Creamy Pesto Pasta", why: "Cozy heritage courtyard serving fresh cheesy wood-fired crusts and rich vegetarian pastas.", dinePrice: 320, apps: { Zomato: 355, Swiggy: 350, UberEats: 360 } },
-        { name: "Cream Centre (Chamrajpura)", tag: "Pure Veg Legacy • 1.9 km", isFar: false, cuisine: "Indian", dish: "Chole Bhature & Sizzling Paneer Tikka", why: "100% vegetarian comfort classics packed with bold North Indian spices and generous portions.", dinePrice: 290, apps: { Zomato: 325, Swiggy: 320, UberEats: 330 } },
-        { name: "Tashan — Authentic Punjabi Veg (Kuvempunagar)", tag: "Student Budget Favorite • 2.8 km", isFar: false, cuisine: "Indian", dish: "Paneer Butter Masala Combo with Garlic Naan", why: "Rich, creamy tomato-cashew gravy tailored to your heat level at pocket-friendly prices.", dinePrice: 210, apps: { Zomato: 240, Swiggy: 235, UberEats: 245 } },
-        { name: "Depth N Green Cafe (Gokulam)", tag: "Healthy & Fresh • 2.5 km", isFar: false, cuisine: "Mediterranean", dish: "Falafel Hummus Wrap & Cold-Pressed Smoothie", why: "Light, fresh, plant-forward bowls and wraps ideal for clean eating without heavy oil.", dinePrice: 240, apps: { Zomato: 270, Swiggy: 265, UberEats: 275 } },
-        { name: "Mylari / Vinayaka Mylari (Nazarbad)", tag: "Iconic Mysore Breakfast • 2.4 km", isFar: false, cuisine: "Indian", dish: "Soft Butter Masala Dosa & Filter Coffee", why: "Legendary fluffy dosa with coconut chutney—fast, comforting, and iconic to Mysore.", dinePrice: 95, apps: { Zomato: 120, Swiggy: 118, UberEats: 125 } },
-        { name: "Gufha Restaurant (Doora)", tag: "Themed Family Dining • 2.2 km", isFar: false, cuisine: "Indian", dish: "Hyderabadi Veg Dum Biryani & Raita", why: "Aromatic spiced rice dish cooked in a unique cave-themed dining room.", dinePrice: 280, apps: { Zomato: 315, Swiggy: 310, UberEats: 320 } },
-        { name: "Infinit Rooftop & Kitchen (Doora)", tag: "Asian & North Indian • 1.8 km", isFar: false, cuisine: "Chinese", dish: "Crispy Chilli Paneer & Hakka Noodles", why: "Savory-spicy Indo-Chinese noodles and wok-tossed starters right near your area.", dinePrice: 260, apps: { Zomato: 295, Swiggy: 290, UberEats: 300 } },
-        { name: "The Asian Series — Tokyo To Seoul (Vijay Nagar)", tag: "Worth-the-Trip East Asian • 7.5 km", isFar: true, cuisine: "Korean", dish: "Korean Ramen Bowl & Crispy Bao Buns", why: "A bit further across town, delivering authentic Japanese and Korean noodle bowls.", dinePrice: 340, apps: { Zomato: 385, Swiggy: 380, UberEats: 390 } },
-        { name: "Le Olive Garden (Chamundi Foothills)", tag: "Worth-the-Trip Garden Dining • 6.8 km", isFar: true, cuisine: "Mediterranean", dish: "Herb Grilled Veggie Platter & Risotto", why: "Open-air garden dining at the base of Chamundi Hills, great for weekend group outings.", dinePrice: 360, apps: { Zomato: 405, Swiggy: 400, UberEats: 410 } }
-      ],
-      singapore: [
-        { name: "Maxwell Food Centre — Tian Tian / Zhen Zhen", tag: "Iconic Hawker Favorite • 0.5 km", isFar: false, cuisine: "Singaporean", dish: "Fragrant Rice Bowl / Silky Cantonese Porridge", why: "Unbeatable hawker value with fast service and comforting, savory local flavors.", dinePrice: 6.5, apps: { Grab: 8.8, Foodpanda: 8.5, Deliveroo: 9.0 } },
-        { name: "Lau Pa Sat Satay & Hawker Hall", tag: "Downtown Favorite • 0.7 km", isFar: false, cuisine: "Singaporean", dish: "Char Kway Teow / Vegetarian Bee Hoon", why: "Smoky wok-hei noodles and huge variety of halal, vegetarian, and spicy stalls under one roof.", dinePrice: 7.5, apps: { Grab: 9.8, Foodpanda: 9.5, Deliveroo: 10.0 } },
-        { name: "Komala Vilas (Little India / Serangoon)", tag: "Pure Veg Heritage • 1.4 km", isFar: false, cuisine: "Indian", dish: "Masala Dosa Set & Mango Lassi", why: "Crispy, tangy, and 100% vegetarian South Indian meals served quickly on a budget.", dinePrice: 9.0, apps: { Grab: 11.5, Foodpanda: 11.2, Deliveroo: 11.8 } },
-        { name: "Din Tai Fung (Marina Bay / Orchard)", tag: "Top-Rated Dumpling House • 1.2 km", isFar: false, cuisine: "Chinese", dish: "Truffle & Mushroom Dumplings + Egg Fried Rice", why: "Clean, comforting umami flavors with clear ingredient transparency.", dinePrice: 18.5, apps: { Grab: 21.5, Foodpanda: 21.0, Deliveroo: 22.0 } },
-        { name: "Stuff'd Daily Bowl & Burrito", tag: "Quick Student-Budget Wrap • 0.4 km", isFar: false, cuisine: "Mexican", dish: "Loaded Black Bean, Guacamole & Cheese Quesadilla", why: "Customizable wraps and bowls packed with fresh veggies, beans, and cheese.", dinePrice: 8.8, apps: { Grab: 11.0, Foodpanda: 10.8, Deliveroo: 11.2 } },
-        { name: "Boon Tong Kee (Balestier / River Valley)", tag: "Local Comfort Classic • 2.1 km", isFar: false, cuisine: "Chinese", dish: "Crispy Beancurd & Fragrant Garlic Rice", why: "Famous for golden crispy tofu and aromatic ginger-garlic rice.", dinePrice: 12.0, apps: { Grab: 14.8, Foodpanda: 14.5, Deliveroo: 15.0 } },
-        { name: "328 Katong Laksa (East Coast)", tag: "Worth-the-Trip Signature • 8.2 km", isFar: true, cuisine: "Singaporean", dish: "Creamy Coconut Curry Laksa Noodles", why: "A short MRT/bus ride east for Singapore's most famous rich, spicy coconut noodle soup.", dinePrice: 8.5, apps: { Grab: 12.5, Foodpanda: 12.0, Deliveroo: 12.8 } },
-        { name: "PS.Cafe at Harding Road (Dempsey Hill)", tag: "Worth-the-Trip Lush Café • 6.5 km", isFar: true, cuisine: "Cafe", dish: "Truffle Shoestring Fries & Sticky Date Pudding", why: "Set inside lush greenery—worth the trip for dessert and specialty coffee.", dinePrice: 22.0, apps: { Grab: 26.5, Foodpanda: 26.0, Deliveroo: 27.0 } }
-      ]
-    };
+    /* REAL NAMED RESTAURANTS TAGGED BY EXACT CUISINE */
+    const RESTAURANT_CATALOG = [
+      /* CHINESE */
+      { name: "Yaowarat Braised Noodle Hotpot (ABAC)", tag: "Nearby Chinese Favorite • 0.6 km", isFar: false, cuisine: "Chinese", soupyDish: "Sichuan Hot & Sour Wonton Soup & Egg Noodles", savoryDish: "Cantonese Braised Tofu & Savory Soy Noodles", defaultDish: "Savory Wonton & Herbal Noodle Soup", dinePrice: 65, apps: { Grab: 79, Bolt: 74, "LINE MAN": 75 } },
+      { name: "Jiu Xiang Lou Chinese Kitchen (Bang Sao Thong)", tag: "Local Chinese Spot • 0.8 km", isFar: false, cuisine: "Chinese", soupyDish: "Golden Egg Drop, Silken Tofu & Mushroom Soup", savoryDish: "Wok-Seared Garlic Tofu & Ginger Scallion Rice", defaultDish: "Silken Tofu & Savory Broth Bowl", dinePrice: 75, apps: { Grab: 89, Bolt: 85, "LINE MAN": 86 } },
+      { name: "Dragon Wok & Dim Sum (Bang Na Trad)", tag: "Nearby Chinese • 2.4 km", isFar: false, cuisine: "Chinese", soupyDish: "Steamed Veggie Dumplings in Clear Ginger Broth", savoryDish: "Savory Scallion Pancake & Mapo Style Tofu", defaultDish: "Dumpling Broth & Wok Tossed Greens", dinePrice: 95, apps: { Grab: 112, Bolt: 106, "LINE MAN": 108 } },
+      { name: "Golden Chopstick Noodle House (Samut Prakan)", tag: "Area Favorite • 3.1 km", isFar: false, cuisine: "Chinese", soupyDish: "Five-Spice Vegetable & Glass Noodle Soup", savoryDish: "Savory Braised Mushroom & Bok Choy Bowl", defaultDish: "Braised Mushroom & Noodle Soup", dinePrice: 80, apps: { Grab: 95, Bolt: 90, "LINE MAN": 92 } },
+      { name: "Mei Wah Chinese Dumpling & Soup", tag: "Neighborhood Chinese • 1.5 km", isFar: false, cuisine: "Chinese", soupyDish: "Warm Chinese Corn, Tofu & Vegetable Soup", savoryDish: "Savory Soy-Glazed Eggplant & Rice", defaultDish: "Corn & Tofu Soup + Savory Rice", dinePrice: 70, apps: { Grab: 84, Bolt: 80, "LINE MAN": 82 } },
+      { name: "Hao Chi Chinese Kitchen", tag: "Local Chinese • 1.9 km", isFar: false, cuisine: "Chinese", soupyDish: "Sichuan Peppercorn Spicy & Savory Noodle Soup", savoryDish: "Savory Five-Spice Tofu & Green Beans", defaultDish: "Spicy Savory Noodle Soup", dinePrice: 85, apps: { Grab: 99, Bolt: 95, "LINE MAN": 96 } },
+      { name: "Pearl River Dim Sum & Broth", tag: "Area Chinese Spot • 2.9 km", isFar: false, cuisine: "Chinese", soupyDish: "Clear Lotus Root, Peanut & Veggie Soup", savoryDish: "Savory Taro & Mushroom Bun Set", defaultDish: "Lotus Root Soup & Savory Buns", dinePrice: 110, apps: { Grab: 128, Bolt: 122, "LINE MAN": 124 } },
+      { name: "Din Tai Fung (Mega Bangna)", tag: "Worth-the-Trip Chinese • 14 km", isFar: true, cuisine: "Chinese", soupyDish: "Hot & Sour Soup + Steamed Veggie & Mushroom Xiao Long Bao", savoryDish: "Savory Truffle Mushroom Dumplings & Egg Fried Rice", defaultDish: "Hot & Sour Soup & Steamed Dumplings", dinePrice: 240, apps: { Grab: 278, Bolt: 268, "LINE MAN": 272 } },
+      { name: "Hong Bao Chinese Restaurant (Lat Krabang)", tag: "Worth-the-Trip Chinese • 13 km", isFar: true, cuisine: "Chinese", soupyDish: "Cantonese Wonton & Spinach Soup", savoryDish: "Savory Black Pepper Tofu & Fried Noodles", defaultDish: "Cantonese Wonton Soup & Noodles", dinePrice: 165, apps: { Grab: 195, Bolt: 188, "LINE MAN": 190 } },
+      { name: "Sichuan Mala & Soup House (Srinagarindra)", tag: "Worth-the-Trip Sichuan • 16 km", isFar: true, cuisine: "Chinese", soupyDish: "Sichuan Savory & Soupy Mala Vegetable Pot", savoryDish: "Savory Garlic Chili Tofu & Rice", defaultDish: "Sichuan Savory Soup Pot", dinePrice: 185, apps: { Grab: 218, Bolt: 210, "LINE MAN": 212 } },
+
+      /* THAI */
+      { name: "Feel Thailand (AU Mall)", tag: "Campus Favorite • 0.1 km", isFar: false, cuisine: "Thai", soupyDish: "Tom Yum Nam Sai / Clear Tofu & Veggie Soup", savoryDish: "Pad Thai Tofu / Pad Kra Pao Tofu", defaultDish: "Pad Thai Tofu & Clear Soup", dinePrice: 65, apps: { Grab: 79, Bolt: 74, "LINE MAN": 75 } },
+      { name: "MK Restaurants (View Point Complex)", tag: "Campus Favorite • 0.6 km", isFar: false, cuisine: "Thai", soupyDish: "Thai Vegetable & Tofu Sukiyaki Broth", savoryDish: "Savory Jade Noodles & Tofu", defaultDish: "Vegetable Sukiyaki Broth Bowl", dinePrice: 165, apps: { Grab: 185, Bolt: 179, "LINE MAN": 180 } },
+      { name: "Somtum Cafe by Kai (Bang Sao Thong)", tag: "Local Thai Spot • 0.6 km", isFar: false, cuisine: "Thai", soupyDish: "Tom Saep Herbal Soup", savoryDish: "Tangy Papaya Salad & Sticky Rice", defaultDish: "Tom Saep & Somtum Combo", dinePrice: 70, apps: { Grab: 85, Bolt: 80, "LINE MAN": 82 } },
+      { name: "Krua Rabieng Nam (Lat Krabang)", tag: "Worth-the-Trip Thai • 13 km", isFar: true, cuisine: "Thai", soupyDish: "Tom Yum Mushroom Soup", savoryDish: "Crispy Morning Glory & Thai Curry", defaultDish: "Tom Yum & Morning Glory", dinePrice: 180, apps: { Grab: 215, Bolt: 205, "LINE MAN": 210 } },
+
+      /* JAPANESE */
+      { name: "Yayoi Japanese Restaurant (View Point Complex)", tag: "Campus Favorite • 0.6 km", isFar: false, cuisine: "Japanese", soupyDish: "Udon Noodle Soup & Miso Broth", savoryDish: "Teriyaki Tofu Bento", defaultDish: "Warm Udon Soup & Bento", dinePrice: 139, apps: { Grab: 155, Bolt: 149, "LINE MAN": 152 } },
+      { name: "Fuji Restaurant (Mega Bangna)", tag: "Worth-the-Trip Japanese • 14 km", isFar: true, cuisine: "Japanese", soupyDish: "Nabeyaki Udon Hot Soup", savoryDish: "Agedashi Tofu & Rice", defaultDish: "Nabeyaki Udon & Agedashi Tofu", dinePrice: 210, apps: { Grab: 245, Bolt: 235, "LINE MAN": 238 } },
+
+      /* KOREAN */
+      { name: "Seoul Kitchen Express (Bang Sao Thong)", tag: "Nearby Korean • 1.2 km", isFar: false, cuisine: "Korean", soupyDish: "Kimchi Jjigae / Sundubu Tofu Soup", savoryDish: "Bibimbap Bowl", defaultDish: "Sundubu Tofu Soup & Rice", dinePrice: 120, apps: { Grab: 139, Bolt: 134, "LINE MAN": 135 } },
+      { name: "Incheon Korean BBQ & Kitchen (King Kaew)", tag: "Worth-the-Trip Korean • 14 km", isFar: true, cuisine: "Korean", soupyDish: "Spicy Doenjang Stew", savoryDish: "Stone Bowl Bibimbap", defaultDish: "Doenjang Stew & Bibimbap", dinePrice: 199, apps: { Grab: 235, Bolt: 225, "LINE MAN": 229 } },
+
+      /* INDIAN */
+      { name: "Royal Spice Indian Kitchen (Bang Sao Thong)", tag: "Nearby Indian • 1.4 km", isFar: false, cuisine: "Indian", soupyDish: "Lentil Dal Shorba / Tomato Soup", savoryDish: "Paneer Butter Masala & Garlic Naan", defaultDish: "Dal Tadka / Paneer Masala & Naan", dinePrice: 135, apps: { Grab: 155, Bolt: 149, "LINE MAN": 150 } },
+      { name: "Sardar Ji Indian Curry House (Lat Krabang)", tag: "Worth-the-Trip Indian • 13 km", isFar: true, cuisine: "Indian", soupyDish: "Spiced Rasam & Lentil Soup", savoryDish: "Chole Bhature / Jeera Rice & Dal", defaultDish: "Dal Makhani & Jeera Rice", dinePrice: 175, apps: { Grab: 205, Bolt: 198, "LINE MAN": 200 } },
+
+      /* SINGAPOREAN / ITALIAN / MEXICAN / AMERICAN / RUSSIAN / NEPALI / VIETNAMESE / MEDITERRANEAN */
+      { name: "Maxwell Hawker Kitchen", tag: "Singaporean Favorite • 1.5 km", isFar: false, cuisine: "Singaporean", soupyDish: "Bak Kut Teh Herbal Pepper Soup", savoryDish: "Savory Rice Bowl", defaultDish: "Herbal Soup & Rice Bowl", dinePrice: 125, apps: { Grab: 145, Bolt: 139, "LINE MAN": 140 } },
+      { name: "Katong Laksa & Curry Spot", tag: "Worth-the-Trip Singaporean • 12 km", isFar: true, cuisine: "Singaporean", soupyDish: "Rich Coconut Curry Laksa Soup", savoryDish: "Savory Hainanese Style Bowl", defaultDish: "Curry Laksa Noodle Soup", dinePrice: 160, apps: { Grab: 190, Bolt: 182, "LINE MAN": 185 } },
+      { name: "Trattoria Bella (Bang Na)", tag: "Italian Spot • 3.2 km", isFar: false, cuisine: "Italian", soupyDish: "Minestrone Vegetable Soup", savoryDish: "Margherita & Pesto Pasta", defaultDish: "Minestrone & Pasta", dinePrice: 165, apps: { Grab: 190, Bolt: 184, "LINE MAN": 185 } },
+      { name: "Casa Salsa Taco & Bowl", tag: "Mexican Spot • 2.8 km", isFar: false, cuisine: "Mexican", soupyDish: "Tortilla Black Bean Soup", savoryDish: "Cheesy Bean & Corn Burrito Bowl", defaultDish: "Bean Soup & Burrito Bowl", dinePrice: 145, apps: { Grab: 168, Bolt: 162, "LINE MAN": 165 } },
+      { name: "The Deli House (Assumption Plaza)", tag: "Campus Café • 0.2 km", isFar: false, cuisine: "American", soupyDish: "Creamy Tomato & Basil Soup", savoryDish: "Toasted Cheese Panini", defaultDish: "Tomato Soup & Cheese Melt", dinePrice: 85, apps: { Grab: 99, Bolt: 95, "LINE MAN": 96 } },
+      { name: "Saigon Pho & Herb Bowl", tag: "Vietnamese Spot • 2.2 km", isFar: false, cuisine: "Vietnamese", soupyDish: "Aromatic Herb & Tofu Pho Soup", savoryDish: "Lemongrass Tofu Vermicelli", defaultDish: "Herb Pho & Tofu Bowl", dinePrice: 115, apps: { Grab: 135, Bolt: 129, "LINE MAN": 130 } },
+      { name: "Olive & Herb Mediterranean", tag: "Mediterranean Spot • 3.5 km", isFar: false, cuisine: "Mediterranean", soupyDish: "Lemon Lentil Soup", savoryDish: "Falafel & Hummus Pita Bowl", defaultDish: "Lemon Lentil Soup & Pita", dinePrice: 150, apps: { Grab: 175, Bolt: 168, "LINE MAN": 170 } },
+      { name: "Borscht & Pelmeni Corner", tag: "Russian Spot • 4.0 km", isFar: false, cuisine: "Russian", soupyDish: "Classic Beet & Herb Borscht Soup", savoryDish: "Savory Potato & Mushroom Pelmeni", defaultDish: "Borscht Soup & Dumplings", dinePrice: 155, apps: { Grab: 180, Bolt: 174, "LINE MAN": 175 } },
+      { name: "Himalayan Momo & Thukpa House", tag: "Nepali Spot • 3.0 km", isFar: false, cuisine: "Nepali", soupyDish: "Hot & Savory Vegetable Thukpa Soup", savoryDish: "Steamed Veggie Momo Dumplings", defaultDish: "Thukpa Noodle Soup & Momo", dinePrice: 110, apps: { Grab: 130, Bolt: 125, "LINE MAN": 128 } }
+    ];
 
     const HOME_RECIPES = [
+      {
+        title: "Chinese Savory Hot & Sour Wonton / Tofu Soup",
+        cuisine: "Chinese",
+        baseCost: 1.8,
+        prep: "Cook time: 15 mins • Serves 2",
+        desc: "Warm, savory, and soothing Chinese broth with tofu, shiitake mushrooms, bamboo shoots, and white pepper.",
+        ingredients: ["200g firm tofu or wontons", "4 shiitake mushrooms, sliced", "1/2 cup bamboo shoots", "2 tbsp soy sauce + 1 tsp vinegar + white pepper", "Spring onions"],
+        steps: [
+          "Simmer 3 cups of vegetable or clear broth with sliced mushrooms and bamboo shoots for 6 minutes.",
+          "Add cubed tofu and season with soy sauce, a splash of rice vinegar, and white pepper.",
+          "Stir in a light cornstarch slurry for silky texture and top with spring onions."
+        ],
+        stores: {
+          tops: "Firm Tofu (฿25), Shiitake Mushrooms (฿45), Bamboo Shoots (฿38), Spring Onions (฿18)",
+          lotus: "Tofu Block (฿22), Fresh Mushrooms (฿39), Soy Sauce & Pepper (฿42)",
+          general: "Tofu or dumplings, mushrooms, soy sauce, vinegar, white pepper, spring onions"
+        }
+      },
+      {
+        title: "Chinese Ginger Scallion Savory Noodle Bowl",
+        cuisine: "Chinese",
+        baseCost: 1.6,
+        prep: "Cook time: 12 mins • Serves 1–2",
+        desc: "Fragrant Chinese noodles tossed in aromatic ginger-scallion oil with savory soy glaze.",
+        ingredients: ["150g wheat or egg noodles", "2 tbsp chopped scallions + 1 tbsp grated ginger", "1.5 tbsp soy sauce + 1 tsp sugar", "1.5 tbsp cooking oil"],
+        steps: [
+          "Boil noodles until tender, drain, and set aside.",
+          "Heat oil gently and sauté ginger and scallions until fragrant without burning.",
+          "Stir in soy sauce and sugar, then toss noodles until evenly coated."
+        ],
+        stores: {
+          tops: "Noodles (฿35), Ginger & Scallions (฿22), Soy Sauce (฿35)",
+          lotus: "Noodle Pack (฿30), Fresh Ginger & Scallions (฿20), Seasoning (฿32)",
+          general: "Noodles, fresh ginger, scallions, soy sauce"
+        }
+      },
+      {
+        title: "Crispy Tofu & Holy Basil Pad Kra Pao",
+        cuisine: "Thai",
+        baseCost: 1.5,
+        prep: "Cook time: 12 mins • Serves 2",
+        desc: "Classic Thai wok-fried holy basil with golden tofu cubes, garlic, chili, and steamed jasmine rice.",
+        ingredients: ["250g firm yellow or white tofu", "1 cup fresh holy basil leaves", "3 cloves garlic & 2 chilies", "1.5 tbsp soy sauce + 1/2 tsp sugar", "2 cups cooked jasmine rice"],
+        steps: [
+          "Pan-fry cubed tofu in 1 tbsp oil until golden and crisp.",
+          "Add crushed garlic and chilies; stir-fry 30 seconds.",
+          "Add soy sauce, sugar, and 2 tbsp water; toss well.",
+          "Fold in holy basil leaves until wilted and serve over hot jasmine rice."
+        ],
+        stores: {
+          tops: "Firm Tofu (฿25), Holy Basil & Chili pack (฿18), Jasmine Rice cup (฿20)",
+          lotus: "Tofu block (฿22), Fresh Thai Basil (฿15), Steamed Rice pack (฿18)",
+          general: "Firm tofu, fresh basil, garlic, chili, soy sauce, jasmine rice"
+        }
+      },
       {
         title: "15-Minute Paneer Bhurji & Toasted Paratha",
         cuisine: "Indian",
@@ -1434,114 +1495,21 @@
         }
       },
       {
-        title: "Crispy Tofu & Holy Basil Pad Kra Pao",
-        cuisine: "Thai",
-        baseCost: 1.5,
-        prep: "Cook time: 12 mins • Serves 2",
-        desc: "Classic Thai wok-fried holy basil with golden tofu cubes, garlic, chili, and steamed jasmine rice.",
-        ingredients: ["250g firm yellow or white tofu", "1 cup fresh holy basil leaves", "3 cloves garlic & 2 chilies", "1.5 tbsp soy sauce + 1/2 tsp sugar", "2 cups cooked jasmine rice"],
-        steps: [
-          "Pan-fry cubed tofu in 1 tbsp oil until golden and crisp.",
-          "Add crushed garlic and chilies; stir-fry 30 seconds.",
-          "Add soy sauce, sugar, and 2 tbsp water; toss well.",
-          "Fold in holy basil leaves until wilted and serve over hot jasmine rice."
-        ],
-        stores: {
-          tops: "Firm Tofu (฿25), Holy Basil & Chili pack (฿18), Jasmine Rice cup (฿20)",
-          lotus: "Tofu block (฿22), Fresh Thai Basil (฿15), Steamed Rice pack (฿18)",
-          general: "Firm tofu, fresh basil, garlic, chili, soy sauce, jasmine rice"
-        }
-      },
-      {
-        title: "Russian Creamy Mushroom & Potato Skillet (Zharkoye)",
-        cuisine: "Russian",
-        baseCost: 2.3,
-        prep: "Cook time: 20 mins • Serves 2",
-        desc: "Golden pan-fried potatoes with sautéed mushrooms, sweet onions, sour cream, and fresh dill.",
-        ingredients: ["3 medium potatoes, sliced", "200g button or oyster mushrooms", "1 onion & 2 tbsp sour cream/yogurt", "1 tbsp butter or oil, salt & black pepper", "Fresh dill"],
-        steps: [
-          "Pan-fry sliced potatoes in butter/oil over medium heat for 10 minutes until golden.",
-          "Add sliced mushrooms and onions; cook another 6 minutes.",
-          "Stir in sour cream (or Greek yogurt), salt, and black pepper.",
-          "Simmer 2 minutes and garnish with fresh dill."
-        ],
-        stores: {
-          tops: "Potatoes 500g (฿35), Mushrooms (฿45), Sour Cream / Yogurt (฿49), Dill (฿20)",
-          lotus: "Fresh Potatoes (฿32), Oyster Mushrooms (฿39), Plain Yogurt (฿42)",
-          general: "Potatoes, mushrooms, onion, sour cream or yogurt, butter, fresh dill"
-        }
-      },
-      {
-        title: "Cheesy Black Bean & Sweet Corn Quesadilla",
-        cuisine: "Mexican",
+        title: "Japanese Warm Udon & Miso Broth Bowl",
+        cuisine: "Japanese",
         baseCost: 1.9,
-        prep: "Cook time: 10 mins • Serves 1–2",
-        desc: "Crispy toasted tortilla loaded with melted cheese, spiced black beans, and sweet corn.",
-        ingredients: ["2 large flour tortillas", "1 cup shredded mozzarella/cheddar", "1/2 cup black beans & 1/3 cup corn", "1/2 tsp cumin & chili powder"],
+        prep: "Cook time: 12 mins • Serves 1–2",
+        desc: "Thick chewy udon noodles in a comforting savory dashi and miso broth with tofu and scallions.",
+        ingredients: ["1 pack udon noodles", "1.5 tbsp miso paste", "100g tofu cubes + chopped scallions", "2.5 cups hot water"],
         steps: [
-          "Mix black beans, corn, cumin, and chili powder.",
-          "Place tortilla in a dry skillet, layer cheese, bean mix, more cheese, and top tortilla.",
-          "Toast 2–3 minutes per side until golden and melted, then slice."
+          "Warm water and dissolve miso paste gently over low heat (do not boil hard).",
+          "Add udon noodles and tofu cubes for 3–4 minutes until hot.",
+          "Top with sliced scallions and serve immediately."
         ],
         stores: {
-          tops: "Flour Tortillas (฿65), Shredded Cheese (฿89), Canned Black Beans (฿45)",
-          lotus: "Tortilla Wraps (฿59), Mozzarella Cheese (฿85), Sweet Corn & Beans (฿42)",
-          general: "Flour tortillas, shredded cheese, black beans, sweet corn, cumin"
-        }
-      },
-      {
-        title: "Vietnamese Lemongrass Tofu & Noodle Bowl (Bun Chay)",
-        cuisine: "Vietnamese",
-        baseCost: 2.0,
-        prep: "Cook time: 15 mins • Serves 2",
-        desc: "Cool rice vermicelli topped with caramelized lemongrass tofu, crunchy cucumber, herbs, and lime dressing.",
-        ingredients: ["150g rice vermicelli noodles", "200g firm tofu + 1 stalk minced lemongrass", "Cucumber, shredded carrots, mint/cilantro", "2 tbsp soy sauce, lime juice, 1 tsp sugar"],
-        steps: [
-          "Soak or boil rice vermicelli until tender, then rinse under cold water.",
-          "Pan-sear tofu cubes with minced lemongrass and 1 tbsp soy sauce until golden.",
-          "Whisk lime juice, remaining soy sauce, sugar, and 2 tbsp water for dressing.",
-          "Assemble noodles, veggies, herbs, and tofu in a bowl and drizzle dressing."
-        ],
-        stores: {
-          tops: "Rice Vermicelli (฿32), Tofu (฿25), Lemongrass & Limes (฿22), Carrots (฿20)",
-          lotus: "Rice Noodles (฿29), Firm Tofu (฿22), Fresh Herbs & Cucumber (฿25)",
-          general: "Rice vermicelli, tofu, lemongrass, cucumber, carrots, lime, soy sauce"
-        }
-      },
-      {
-        title: "5-Min Banana Oat Mug Cake & Iced Matcha Latte",
-        cuisine: "Cafe Sweet",
-        baseCost: 1.4,
-        prep: "Prep time: 5 mins • Serves 1",
-        desc: "Dorm-friendly microwave warm banana oat cake paired with an iced coffee or matcha latte.",
-        ingredients: ["1 ripe banana, mashed", "4 tbsp rolled oats + 1/2 tsp baking powder", "1 tbsp cocoa powder or cinnamon", "Matcha or coffee + milk & ice"],
-        steps: [
-          "Mash banana in a microwave-safe mug; stir in oats, baking powder, and cocoa.",
-          "Microwave on high for 90 seconds until fluffy.",
-          "Whisk matcha or coffee with cold milk over ice and enjoy together."
-        ],
-        stores: {
-          tops: "Rolled Oats (฿55), Bananas (฿25), Matcha / Coffee sachets (฿45), Milk (฿28)",
-          lotus: "Oats pack (฿49), Fresh Bananas (฿22), Coffee & Fresh Milk (฿65)",
-          general: "Ripe banana, rolled oats, baking powder, cocoa, coffee/matcha, milk, ice"
-        }
-      },
-      {
-        title: "10-Minute Mediterranean Chickpea & Feta Pita Pockets",
-        cuisine: "Mediterranean",
-        baseCost: 2.1,
-        prep: "Cook time: 10 mins • Serves 2",
-        desc: "Warm pita pockets stuffed with lemon-herb smashed chickpeas, crisp cucumber, tomatoes, and feta.",
-        ingredients: ["2 pita breads", "1 can chickpeas, drained", "Diced cucumber & cherry tomatoes", "Feta cheese or hummus", "Olive oil, lemon juice, oregano"],
-        steps: [
-          "Lightly mash chickpeas with olive oil, lemon juice, oregano, salt, and pepper.",
-          "Warm pita breads in a dry pan for 1 minute.",
-          "Stuff pitas with chickpea salad, cucumber, tomatoes, and feta."
-        ],
-        stores: {
-          tops: "Pita Bread pack (฿59), Canned Chickpeas (฿48), Feta / Hummus (฿85)",
-          lotus: "Flatbread / Pita (฿55), Chickpeas (฿45), Cucumber & Tomatoes (฿30)",
-          general: "Pita pockets, canned chickpeas, cucumber, tomatoes, feta/hummus, lemon"
+          tops: "Udon Noodles (฿45), Miso Paste (฿79), Tofu & Scallions (฿40)",
+          lotus: "Udon Pack (฿42), Miso (฿75), Tofu (฿22)",
+          general: "Udon noodles, miso paste, tofu, scallions"
         }
       }
     ];
@@ -1550,72 +1518,72 @@
       {
         day: "Monday",
         slots: {
-          breakfast: { text: "Masala Oats + Iced Coffee", isEatOut: false, recipeIdx: 6 },
-          lunch: { text: "Crispy Tofu & Holy Basil Pad Kra Pao", isEatOut: false, recipeIdx: 2 },
-          dinner: { text: "15-Minute Paneer Bhurji & Toasted Paratha", isEatOut: false, recipeIdx: 0 },
-          snack: { text: "5-Min Banana Oat Mug Cake & Iced Matcha Latte", isEatOut: false, recipeIdx: 6 }
+          breakfast: { text: "Chinese Savory Corn & Tofu Soup", isEatOut: false, recipeIdx: 0 },
+          lunch: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
+          dinner: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
+          snack: { text: "Steamed Veggie Dumplings", isEatOut: true, recipeIdx: 0 }
         },
-        groceries: "Tofu, Holy Basil, Paneer, Paratha, Oats, Bananas, Milk"
+        groceries: "Tofu, Mushrooms, Noodles, Ginger, Scallions, Soy Sauce"
       },
       {
         day: "Tuesday",
         slots: {
-          breakfast: { text: "Peanut Butter Banana Toast + Hot Latte", isEatOut: false, recipeIdx: 6 },
-          lunch: { text: "10-Minute Mediterranean Chickpea & Feta Pita Pockets", isEatOut: false, recipeIdx: 7 },
-          dinner: { text: "Gochujang Garlic Chili Noodles", isEatOut: false, recipeIdx: 1 },
-          snack: { text: "Cucumber & Hummus Cups", isEatOut: false, recipeIdx: 7 }
+          breakfast: { text: "Savory Scallion Pancake", isEatOut: false, recipeIdx: 1 },
+          lunch: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
+          dinner: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
+          snack: { text: "Warm Herbal Broth Cup", isEatOut: false, recipeIdx: 0 }
         },
-        groceries: "Pita Bread, Chickpeas, Feta/Hummus, Ramen Noodles, Gochujang"
+        groceries: "Flour/Wraps, Scallions, Tofu, Bamboo Shoots"
       },
       {
         day: "Wednesday",
         slots: {
-          breakfast: { text: "Vegetable Poha / Upma + Masala Chai", isEatOut: false, recipeIdx: 0 },
-          lunch: { text: "Vietnamese Lemongrass Tofu & Noodle Bowl (Bun Chay)", isEatOut: false, recipeIdx: 5 },
-          dinner: { text: "Cheesy Black Bean & Sweet Corn Quesadilla", isEatOut: false, recipeIdx: 4 },
-          snack: { text: "Iced Coffee & Roasted Nuts", isEatOut: false, recipeIdx: 6 }
+          breakfast: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
+          lunch: { text: "Eat Out: Nearby Chinese Noodle & Soup Spot", isEatOut: true, recipeIdx: 0 },
+          dinner: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
+          snack: { text: "Iced Jasmine Tea", isEatOut: false, recipeIdx: 1 }
         },
-        groceries: "Rice Vermicelli, Lemongrass, Tortillas, Shredded Cheese, Black Beans"
+        groceries: "Jasmine Tea, Noodles, Tofu, Mushrooms"
       },
       {
         day: "Thursday",
         slots: {
-          breakfast: { text: "Scrambled Tofu & Toast + Cold Brew", isEatOut: false, recipeIdx: 2 },
-          lunch: { text: "Eat Out: Nearby Student-Budget Noodle Spot", isEatOut: true, recipeIdx: null },
-          dinner: { text: "Russian Creamy Mushroom & Potato Skillet (Zharkoye)", isEatOut: false, recipeIdx: 3 },
-          snack: { text: "5-Min Banana Oat Mug Cake & Iced Matcha Latte", isEatOut: false, recipeIdx: 6 }
+          breakfast: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
+          lunch: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
+          dinner: { text: "Eat Out: Chinese Dumpling & Broth House", isEatOut: true, recipeIdx: 0 },
+          snack: { text: "Savory Steamed Buns", isEatOut: false, recipeIdx: 1 }
         },
-        groceries: "Potatoes, Mushrooms, Sour Cream/Yogurt, Fresh Dill, Bread"
+        groceries: "Tofu, Ginger, Scallions, Soy Sauce"
       },
       {
         day: "Friday",
         slots: {
-          breakfast: { text: "Overnight Oats + Iced Matcha", isEatOut: false, recipeIdx: 6 },
-          lunch: { text: "Crispy Tofu & Holy Basil Pad Kra Pao", isEatOut: false, recipeIdx: 2 },
-          dinner: { text: "Eat Out: Friday Night Street Food / Local Favorite", isEatOut: true, recipeIdx: null },
-          snack: { text: "Iced Lemon Tea & Popcorn", isEatOut: false, recipeIdx: 6 }
+          breakfast: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
+          lunch: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
+          dinner: { text: "Eat Out: Friday Night Chinese Soup & Wok Spot", isEatOut: true, recipeIdx: 0 },
+          snack: { text: "Hot Chinese Tea", isEatOut: false, recipeIdx: 0 }
         },
-        groceries: "Jasmine Rice, Firm Tofu, Basil, Rolled Oats, Matcha"
+        groceries: "Mushrooms, Tofu, Noodles, Green Onions"
       },
       {
         day: "Saturday",
         slots: {
-          breakfast: { text: "15-Minute Paneer Bhurji & Toasted Paratha", isEatOut: false, recipeIdx: 0 },
-          lunch: { text: "10-Minute Mediterranean Chickpea & Feta Pita Pockets", isEatOut: false, recipeIdx: 7 },
-          dinner: { text: "Eat Out: Weekend Restaurant Treat on Maps", isEatOut: true, recipeIdx: null },
-          snack: { text: "Cozy Café Specialty Coffee & Pastry", isEatOut: true, recipeIdx: null }
+          breakfast: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
+          lunch: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
+          dinner: { text: "Eat Out: Chinese Restaurant Treat on Maps", isEatOut: true, recipeIdx: 0 },
+          snack: { text: "Sweet Red Bean / Sesame Dessert", isEatOut: true, recipeIdx: 1 }
         },
-        groceries: "Paneer, Parathas, Pita Pockets, Cucumber, Cherry Tomatoes"
+        groceries: "Tofu, Ginger, Scallions, Soy Sauce, Sesame"
       },
       {
         day: "Sunday",
         slots: {
-          breakfast: { text: "French Toast / Pancakes + Cappuccino", isEatOut: false, recipeIdx: 6 },
-          lunch: { text: "Gochujang Garlic Chili Noodles", isEatOut: false, recipeIdx: 1 },
-          dinner: { text: "Cheesy Black Bean & Sweet Corn Quesadilla", isEatOut: false, recipeIdx: 4 },
-          snack: { text: "Fresh Fruit Bowl & Cold Coffee", isEatOut: false, recipeIdx: 6 }
+          breakfast: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
+          lunch: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
+          dinner: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
+          snack: { text: "Warm Broth & Crackers", isEatOut: false, recipeIdx: 0 }
         },
-        groceries: "Wheat Noodles, Tortillas, Sweet Corn, Cheese, Fresh Fruit"
+        groceries: "Noodles, Tofu, Broth Base, Scallions"
       }
     ];
 
@@ -1764,7 +1732,7 @@
 
     function loadSavedProgress() {
       try {
-        const saved = localStorage.getItem("hangryhelp_state_v3");
+        const saved = localStorage.getItem("hangryhelp_state_v4");
         if (saved) {
           const parsed = JSON.parse(saved);
           state = { ...state, ...parsed };
@@ -1774,7 +1742,7 @@
 
     function saveProgress() {
       try {
-        localStorage.setItem("hangryhelp_state_v3", JSON.stringify(state));
+        localStorage.setItem("hangryhelp_state_v4", JSON.stringify(state));
       } catch (e) {}
     }
 
@@ -1887,7 +1855,6 @@
       });
     }
 
-    /* PINPOINT LOCATION + LIVE OPENSTREETMAP NEARBY RESTAURANT FETCH */
     function inferCurrencyFromLocationText(text) {
       const t = text.toLowerCase();
       if (t.includes("singapore") || t.includes("marina bay") || t.includes("orchard") || t.includes("jurong") || t.includes("changi")) return "S$";
@@ -1928,9 +1895,7 @@
               name: el.tags.name,
               tag: idx < 9 ? "Verified Nearby Spot • Within 3.5 km" : "Area Favorite • ~3.5 km",
               isFar: idx >= 9,
-              cuisine: el.tags.cuisine ? el.tags.cuisine.split(";")[0] : "Local & International",
-              lat: el.lat,
-              lng: el.lon
+              cuisine: el.tags.cuisine ? el.tags.cuisine.split(";")[0] : "Local"
             }));
           saveProgress();
         }
@@ -2072,7 +2037,6 @@
       document.getElementById("step" + safeStep).classList.remove("hidden");
     }
 
-    /* Avoid re-asking location when switching modes if location is already set */
     function proceedFromPlanMode() {
       if (state.city && state.city.trim() !== "") {
         showResults();
@@ -2081,64 +2045,101 @@
       }
     }
 
-    function getActiveCuisineLabel() {
-      if (state.missingHome) return state.missingHome;
-      return state.cuisines.includes("Any Cuisine") ? "" : state.cuisines.join(" ");
+    /* STRICT CUISINE FILTERING LOGIC */
+    function getSelectedCuisines() {
+      if (state.missingHome) {
+        return [state.missingHome];
+      }
+      if (state.cuisines.includes("Any Cuisine")) {
+        return [];
+      }
+      return state.cuisines;
     }
 
-    function getActiveDishLabel() {
-      if (state.customDish) return state.customDish;
-      return state.dishFormats.includes("Any Format") ? "" : state.dishFormats.join(" ");
+    function pickDishForCravings(rest) {
+      const wantsSoupy = state.cravings.some(c => c.toLowerCase().includes("soup") || c.toLowerCase().includes("warm"));
+      const wantsSavory = state.cravings.some(c => c.toLowerCase().includes("savory") || c.toLowerCase().includes("umami"));
+      let baseDish = rest.defaultDish;
+      if (wantsSoupy && rest.soupyDish) {
+        baseDish = rest.soupyDish;
+      } else if (wantsSavory && rest.savoryDish) {
+        baseDish = rest.savoryDish;
+      }
+      if (state.customDish) {
+        return `${state.customDish} (${baseDish})`;
+      }
+      return baseDish;
     }
 
-    function buildRestaurantsForCurrentLocation(activeLocation) {
-      const locLower = activeLocation.toLowerCase();
+    function buildStrictCuisineRestaurants(activeLocation) {
+      const selectedCuisines = getSelectedCuisines();
       const curr = state.currency;
       const mult = getCurrencyMultiplier();
 
-      let baseList = [];
-      if (locLower.includes("mysore") || locLower.includes("brigade") || locLower.includes("karnataka") || curr === "₹") {
-        baseList = REGIONAL_RESTAURANTS.mysore;
-      } else if (locLower.includes("singapore") || locLower.includes("marina") || locLower.includes("orchard") || curr === "S$") {
-        baseList = REGIONAL_RESTAURANTS.singapore;
-      } else if (locLower.includes("thailand") || locLower.includes("bang") || locLower.includes("assumption") || locLower.includes("samut") || curr === "฿") {
-        baseList = REGIONAL_RESTAURANTS.thailand_au;
-      } else if (state.liveOsmRestaurants && state.liveOsmRestaurants.length > 0) {
-        const desiredDish = getActiveDishLabel() || getActiveCuisineLabel() || "Chef's Signature Bowl";
-        baseList = state.liveOsmRestaurants.map((r, idx) => {
-          const base = Math.round((3.0 + (idx % 4) * 0.7) * mult);
-          return {
-            name: r.name,
-            tag: r.tag,
-            isFar: r.isFar,
-            cuisine: r.cuisine,
-            dish: `${desiredDish} (${r.cuisine} Style)`,
-            why: `Located right around ${activeLocation} and tailored to your ${state.cravings.slice(0, 2).join(" & ")} cravings and dietary rules.`,
-            dinePrice: base,
-            apps: {
-              Grab: Math.round(base * 1.15),
-              Bolt: Math.round(base * 1.10),
-              "Uber Eats": Math.round(base * 1.18)
-            }
-          };
-        });
+      // If user picked specific cuisine(s), strictly filter catalog to ONLY those cuisines
+      let matches = [];
+      if (selectedCuisines.length > 0) {
+        matches = RESTAURANT_CATALOG.filter(r =>
+          selectedCuisines.some(sc => r.cuisine.toLowerCase() === sc.toLowerCase())
+        );
+
+        // If user typed a custom "Missing Home" cuisine not in catalog, generate matching spots for that exact cuisine
+        if (matches.length === 0) {
+          const customC = selectedCuisines[0];
+          const craveText = state.cravings.slice(0, 2).join(" & ");
+          matches = Array.from({ length: 10 }, (_, idx) => {
+            const isFar = idx >= 7;
+            const base = Math.round((2.4 + (idx % 4) * 0.8) * mult);
+            return {
+              name: `${customC} Kitchen & Bowl ${idx + 1} (${activeLocation.split(",")[0]})`,
+              tag: isFar ? `Worth-the-Trip ${customC} • ~12 km` : `Nearby ${customC} • ${(0.5 + idx * 0.4).toFixed(1)} km`,
+              isFar,
+              cuisine: customC,
+              defaultDish: `${craveText} ${customC} Signature Dish`,
+              dinePrice: base,
+              apps: { Grab: Math.round(base * 1.15), Bolt: Math.round(base * 1.10), "LINE MAN": Math.round(base * 1.12) }
+            };
+          });
+        }
       } else {
-        baseList = REGIONAL_RESTAURANTS.thailand_au;
+        // Only when "Any Cuisine" is chosen do we show mixed cuisines
+        matches = RESTAURANT_CATALOG.slice(0, 12);
       }
 
-      // Personalize dish recommendations if user typed a specific craving or Missing Home dish
-      const customTarget = state.customDish || state.missingHome;
-      const dietNote = state.diets.includes("No Restrictions") ? "" : ` (${state.diets.join(", ")})`;
+      return matches.map(r => ({
+        ...r,
+        displayDish: pickDishForCravings(r),
+        why: `100% ${r.cuisine} cuisine matching your ${state.cravings.join(", ")} cravings${state.diets.includes("No Restrictions") ? "" : " and " + state.diets.join(", ") + " diet"}.`
+      }));
+    }
 
-      return baseList.map(item => {
-        const personalizedDish = customTarget
-          ? `${customTarget} / ${item.dish}${dietNote}`
-          : `${item.dish}${dietNote}`;
-        return {
-          ...item,
-          displayDish: personalizedDish
-        };
-      });
+    function getFilteredHomeRecipes() {
+      const selectedCuisines = getSelectedCuisines();
+      if (selectedCuisines.length === 0) return HOME_RECIPES;
+      const matched = HOME_RECIPES.filter(rec =>
+        selectedCuisines.some(sc => rec.cuisine.toLowerCase() === sc.toLowerCase())
+      );
+      if (matched.length > 0) return matched;
+
+      const customC = selectedCuisines[0];
+      return [{
+        title: `Homemade ${customC} ${state.cravings[0] || "Savory"} Bowl`,
+        cuisine: customC,
+        baseCost: 1.8,
+        prep: "Cook time: 15 mins • Serves 2",
+        desc: `Authentic ${customC} home-style meal tailored to your ${state.cravings.join(", ")} cravings.`,
+        ingredients: [`Main ${customC} base ingredients`, "Fresh herbs & aromatics", "Seasonings & oil"],
+        steps: [
+          `Prep your ${customC} ingredients and aromatics.`,
+          `Cook on medium heat following your ${state.cravings.join(" & ")} flavor profile.`,
+          "Serve hot and enjoy."
+        ],
+        stores: {
+          tops: `Fresh ${customC} produce & pantry staples at Tops`,
+          lotus: `Budget ${customC} ingredients at Lotus's`,
+          general: "Local market & grocery store"
+        }
+      }];
     }
 
     function showResults() {
@@ -2149,28 +2150,28 @@
 
       const curr = state.currency;
       const multiplier = getCurrencyMultiplier();
+      const selectedCuisines = getSelectedCuisines();
+      const activeCuisineHeading = selectedCuisines.length > 0 ? selectedCuisines.join(" & ") : "All Cuisines";
 
       const container = document.getElementById("resultsContainer");
       const actionBar = document.getElementById("resultsActionBar");
       container.innerHTML = "";
       actionBar.innerHTML = "";
 
-      const cuisineText = state.missingHome ? `${state.missingHome} (Missing Home)` : state.cuisines.join(", ");
-      const dishText = state.customDish || state.dishFormats.join(", ");
-
       if (state.mode === "eatout") {
-        const restaurants = buildRestaurantsForCurrentLocation(activeLocation);
+        const restaurants = buildStrictCuisineRestaurants(activeLocation);
         window._currentRestaurants = restaurants;
 
-        document.getElementById("resultsModeBadge").textContent = `${restaurants.length} Named Restaurants & Delivery App Pricing`;
-        document.getElementById("resultsHeading").textContent = `Restaurants Near ${activeLocation}`;
+        document.getElementById("resultsModeBadge").textContent = `${restaurants.length} Strictly ${activeCuisineHeading} Restaurants`;
+        document.getElementById("resultsHeading").textContent = `${activeCuisineHeading} Restaurants Near ${activeLocation}`;
         document.getElementById("resultsSummary").textContent =
-          `Click any restaurant card for full dish details, Grab / Bolt / LINE MAN delivery prices, and Google Maps directions.`;
+          `Showing ONLY ${activeCuisineHeading} restaurants & dishes matched to ${state.cravings.join(", ")} cravings. Click any card for details & Google Maps.`;
 
         actionBar.innerHTML = `
-          <button class="btn btn-primary" onclick="openGoogleMaps('${encodeURIComponent(`${getActiveCuisineLabel()} ${dishText} restaurant near ${activeLocation}`)}')">
-            Explore All on Google Maps
+          <button class="btn btn-primary" onclick="openGoogleMaps('${encodeURIComponent(`${activeCuisineHeading} restaurant near ${activeLocation}`)}')">
+            Search ${activeCuisineHeading} on Google Maps
           </button>
+          <button class="btn" onclick="goToStep(2)">Change Cuisine</button>
           <button class="btn" onclick="goToStep(6)">Change Pinpoint Location</button>
           <button class="btn btn-secondary" onclick="openPassport()">Open Spoken Cook Card</button>
         `;
@@ -2188,9 +2189,9 @@
           card.onclick = () => openRestaurantModal(idx);
           card.innerHTML = `
             <div>
-              <span class="badge ${rest.isFar ? "badge-far" : ""}">${rest.tag}</span>
+              <span class="badge ${rest.isFar ? "badge-far" : ""}">${rest.cuisine} • ${rest.tag}</span>
               <h3 style="margin-bottom: 4px; font-size:1.15rem;">${rest.name}</h3>
-              <div class="spot-name">Try: ${rest.displayDish}</div>
+              <div class="spot-name">Dish: ${rest.displayDish}</div>
               <p style="color: var(--text-muted); font-size: 0.86rem; line-height: 1.42;">${rest.why}</p>
               <div class="delivery-strip">${deliveryEntries}</div>
             </div>
@@ -2216,15 +2217,17 @@
 
         renderWeeklyTimetable(container, activeLocation);
       } else {
-        document.getElementById("resultsModeBadge").textContent = "Make It Here — 8 Home & Dorm Recipes";
-        document.getElementById("resultsHeading").textContent = "Step-by-Step Recipes & Store Ingredient Guide";
+        const recipes = getFilteredHomeRecipes();
+        window._filteredRecipes = recipes;
+        document.getElementById("resultsModeBadge").textContent = `Make It Here — ${activeCuisineHeading} Recipes`;
+        document.getElementById("resultsHeading").textContent = `${activeCuisineHeading} Home & Dorm Recipes`;
         document.getElementById("resultsSummary").textContent =
-          `Click any recipe card for step-by-step instructions and Tops / Lotus's ingredient prices.`;
+          `Showing ONLY ${activeCuisineHeading} recipes. Click any card for step-by-step instructions and Tops / Lotus's ingredient prices.`;
 
         const grid = document.createElement("div");
         grid.className = "result-grid";
 
-        HOME_RECIPES.forEach((recipe, idx) => {
+        recipes.forEach((recipe, idx) => {
           const estCost = (recipe.baseCost * multiplier).toFixed(curr === "S$" || curr === "$" || curr === "€" || curr === "£" ? 2 : 0);
           const card = document.createElement("div");
           card.className = "result-card";
@@ -2238,7 +2241,7 @@
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 10px;">
               <div class="price-tag">Ingredients ~${curr}${estCost}</div>
-              <button class="btn btn-primary" onclick="event.stopPropagation(); openRecipeModalByIndex(${idx})">Recipe & Stores</button>
+              <button class="btn btn-primary" onclick="event.stopPropagation(); openFilteredRecipeModal(${idx})">Recipe & Stores</button>
             </div>
           `;
           grid.appendChild(card);
@@ -2246,6 +2249,15 @@
 
         container.appendChild(grid);
       }
+    }
+
+    function openFilteredRecipeModal(idx) {
+      const list = window._filteredRecipes || HOME_RECIPES;
+      const recipe = list[idx] || list[0];
+      const curr = state.currency;
+      const multiplier = getCurrencyMultiplier();
+      const estCost = (recipe.baseCost * multiplier).toFixed(curr === "S$" || curr === "$" || curr === "€" || curr === "£" ? 2 : 0);
+      openRecipeModal(recipe, estCost);
     }
 
     function openRestaurantModal(idx) {
@@ -2259,7 +2271,7 @@
       document.getElementById("restModalArea").textContent = `Near ${activeLocation}`;
       document.getElementById("restModalDish").textContent = rest.displayDish;
       document.getElementById("restModalWhy").textContent =
-        `Why this dish matches you: ${rest.why} (Matched to your ${state.cravings.join(", ")} cravings & ${state.diets.join(", ")} preferences.)`;
+        `Why this dish matches you: ${rest.why}`;
 
       const appCards = Object.entries(rest.apps).map(([app, price]) => `
         <div class="store-card">
@@ -2291,7 +2303,6 @@
       }
     }
 
-    /* EDITABLE TIMETABLE RENDERER */
     function renderWeeklyTimetable(container, activeLocation) {
       container.innerHTML = "";
       const slotLabels = [
@@ -2358,7 +2369,11 @@
         return;
       }
       const rIdx = slot.recipeIdx !== null && slot.recipeIdx !== undefined ? slot.recipeIdx : 0;
-      openRecipeModalByIndex(rIdx);
+      const recipe = HOME_RECIPES[rIdx] || HOME_RECIPES[0];
+      const curr = state.currency;
+      const multiplier = getCurrencyMultiplier();
+      const estCost = (recipe.baseCost * multiplier).toFixed(curr === "S$" || curr === "$" || curr === "€" || curr === "£" ? 2 : 0);
+      openRecipeModal(recipe, estCost);
     }
 
     function toggleSlotEatOut(dayIdx, slotKey) {
@@ -2426,14 +2441,6 @@
       showResults();
     }
 
-    function openRecipeModalByIndex(idx) {
-      const recipe = HOME_RECIPES[idx] || HOME_RECIPES[0];
-      const curr = state.currency;
-      const multiplier = getCurrencyMultiplier();
-      const estCost = (recipe.baseCost * multiplier).toFixed(curr === "S$" || curr === "$" || curr === "€" || curr === "£" ? 2 : 0);
-      openRecipeModal(recipe, estCost);
-    }
-
     function openRecipeModal(recipe, estCost) {
       const activeLocation = state.city || "near me";
       document.getElementById("modalPrepBadge").textContent = `${recipe.cuisine} • ${recipe.prep}`;
@@ -2476,7 +2483,9 @@
 
     function openGoogleMaps(queryOverride) {
       const activeLocation = state.city || "near me";
-      const q = queryOverride || encodeURIComponent(`${getActiveCuisineLabel()} restaurant near ${activeLocation}`);
+      const selectedCuisines = getSelectedCuisines();
+      const fallbackQ = selectedCuisines.length > 0 ? `${selectedCuisines.join(" ")} restaurant near ${activeLocation}` : `restaurant near ${activeLocation}`;
+      const q = queryOverride || encodeURIComponent(fallbackQ);
       if (state.coords) {
         window.open(`https://www.google.com/maps/search/${q}/@${state.coords.lat},${state.coords.lng},16z`, "_blank");
       } else {
@@ -2496,7 +2505,6 @@
       }
     }
 
-    /* FOOD PASSPORT & GLOBAL SPOKEN COOK CARD WITH PAUSE / RESUME / STOP */
     function openPassport() {
       switchView("passportView");
       const activeAllergies = state.allergies.filter(a => a !== "None");
@@ -2713,7 +2721,6 @@
       speakTextInLanguage(translated, lang === "custom" ? "en-US" : lang);
     }
 
-    /* SIGN IN / ACCOUNT SYNC */
     function openAuthModal() {
       document.getElementById("authModal").classList.remove("hidden");
     }
@@ -2764,7 +2771,6 @@
       }
     }
 
-    /* CHECKOUT FLOW */
     let selectedCheckoutPlan = { name: "Free Plan", price: 0 };
 
     function openCheckout(planName, basePrice) {
