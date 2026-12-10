@@ -1627,7 +1627,7 @@
       });
       const details = `${summaryLines.join(" | ")} | Checklist: ${dayObj.groceries.join(", ")}`;
       const title = `HangryHelp ${dayObj.day} Meals & Checklist`;
-      window.open(`[https://calendar.google.com/calendar/render?action=TEMPLATE&text=$](https://calendar.google.com/calendar/render?action=TEMPLATE&text=$){encodeURIComponent(title)}&details=${encodeURIComponent(details)}`, "_blank");
+     window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}`, "_blank");
     }
 
     function handleSlotClick(dayIdx, slotKey) {
@@ -1744,7 +1744,7 @@
     function openGoogleMaps(queryOverride) {
       const activeLocation = state.city || "near me";
       const q = queryOverride || encodeURIComponent(`restaurant near ${activeLocation}`);
-      window.open(`[https://www.google.com/maps/search/?api=1&query=$](https://www.google.com/maps/search/?api=1&query=$){q}`, "_blank");
+      window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, "_blank");
     }
 
     function switchView(viewId) {
@@ -1767,7 +1767,7 @@
 
       document.getElementById("passportRulesText").textContent = summaryParts.join(" • ");
       const shareUrl = window.location.href;
-      document.getElementById("qrImage").src = `[https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=$](https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=$){encodeURIComponent(shareUrl)}`;
+    document.getElementById("qrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(shareUrl)}`;
       renderCookCard();
     }
 
