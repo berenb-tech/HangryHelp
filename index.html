@@ -13,13 +13,13 @@
       --mustard: #f2b705;
       --mustard-hover: #dca500;
       --mint: #2ec4b6;
-      --coral: #ff7b6b;
+      --coral: #ff5c4d;
       --text-light: #fdf8ee;
       --text-muted: #c2cfe8;
       --border: rgba(253, 248, 238, 0.18);
-      --glow-1: rgba(242, 183, 5, 0.18);
-      --glow-2: rgba(46, 196, 182, 0.14);
-      --pattern-color: rgba(253, 248, 238, 0.05);
+      --glow-1: rgba(242, 183, 5, 0.2);
+      --glow-2: rgba(46, 196, 182, 0.16);
+      --pattern-color: rgba(253, 248, 238, 0.055);
     }
 
     body.light-mode {
@@ -30,8 +30,8 @@
       --text-muted: #495975;
       --border: rgba(11, 21, 40, 0.15);
       --glow-1: rgba(242, 183, 5, 0.24);
-      --glow-2: rgba(46, 196, 182, 0.14);
-      --pattern-color: rgba(11, 21, 40, 0.05);
+      --glow-2: rgba(46, 196, 182, 0.15);
+      --pattern-color: rgba(11, 21, 40, 0.055);
     }
 
     * {
@@ -44,8 +44,8 @@
     body {
       background-color: var(--navy);
       background-image:
-        radial-gradient(circle at 12% 10%, var(--glow-1), transparent 40%),
-        radial-gradient(circle at 88% 16%, var(--glow-2), transparent 42%),
+        radial-gradient(circle at 12% 10%, var(--glow-1), transparent 42%),
+        radial-gradient(circle at 88% 16%, var(--glow-2), transparent 44%),
         radial-gradient(var(--pattern-color) 1.5px, transparent 1.5px);
       background-size: 100% 100%, 100% 100%, 26px 26px;
       color: var(--text-light);
@@ -57,16 +57,20 @@
     }
 
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(-10deg); }
-      50% { transform: translateY(-14px) rotate(-4deg); }
+      0%, 100% { transform: translateY(0px) rotate(-8deg); }
+      50% { transform: translateY(-12px) rotate(-2deg); }
     }
     @keyframes floatReverse {
-      0%, 100% { transform: translateY(0px) rotate(10deg); }
-      50% { transform: translateY(12px) rotate(16deg); }
+      0%, 100% { transform: translateY(0px) rotate(8deg); }
+      50% { transform: translateY(10px) rotate(14deg); }
     }
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(242, 183, 5, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(242, 183, 5, 0); }
     }
 
     .bg-decor {
@@ -74,7 +78,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.09;
+      opacity: 0.1;
     }
 
     .bg-decor svg.float-a {
@@ -129,6 +133,7 @@
       justify-content: center;
       flex-shrink: 0;
       transition: transform 0.25s;
+      animation: pulseGlow 3.2s infinite;
     }
 
     .brand:hover .logo-svg-wrap {
@@ -166,6 +171,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
     }
 
     .btn:hover {
@@ -185,49 +191,110 @@
     }
 
     .btn-secondary {
-      background: rgba(46, 196, 182, 0.18);
+      background: rgba(46, 196, 182, 0.2);
       border-color: var(--mint);
       color: var(--text-light);
     }
 
-    .btn-danger {
-      background: rgba(255, 123, 107, 0.2);
-      border-color: var(--coral);
-      color: var(--text-light);
+    /* High-visibility Stop button */
+    .btn-stop {
+      background: #d92d20;
+      color: #ffffff;
+      border: 2px solid #ff8a80;
+      font-weight: 800;
+    }
+
+    .btn-stop:hover {
+      background: #b42318;
+      border-color: #ffffff;
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 22px 20px;
+      padding: 20px;
     }
 
-    .hero-banner {
-      background: linear-gradient(125deg, rgba(242, 183, 5, 0.22), var(--navy-card) 48%, rgba(46, 196, 182, 0.16));
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+      background: linear-gradient(125deg, rgba(242, 183, 5, 0.2), var(--navy-card) 52%, rgba(46, 196, 182, 0.16));
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px 24px;
+      border-radius: 22px;
+      padding: 22px 24px;
       margin-bottom: 18px;
-      text-align: center;
       animation: fadeSlideUp 0.4s ease;
     }
 
-    .hero-banner h2 {
-      font-size: 1.65rem;
-      margin-bottom: 6px;
-      color: var(--mustard);
+    @media (max-width: 820px) {
+      .hero-showcase {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .hero-banner p {
+    .hero-showcase h2 {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+      color: var(--mustard);
+      line-height: 1.25;
+    }
+
+    .hero-showcase p {
       color: var(--text-muted);
       font-size: 0.96rem;
-      max-width: 660px;
-      margin: 0 auto;
-      line-height: 1.45;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .hero-media-frame {
+      border-radius: 16px;
       overflow: hidden;
+      border: 2px solid rgba(242, 183, 5, 0.45);
+      background: var(--navy-light);
+    }
+
+    .hero-media-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .home-perk-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .perk-tile {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .perk-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--mustard);
+    }
+
+    .perk-tile strong {
+      display: block;
+      color: var(--mustard);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .perk-tile span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: block;
     }
 
     .budget-card {
@@ -339,7 +406,7 @@
     }
 
     .chip {
-      padding: 12px 12px;
+      padding: 12px;
       border-radius: 12px;
       background: var(--navy-card);
       border: 1px solid var(--border);
@@ -366,7 +433,7 @@
 
     .chip.allergy-selected {
       background: var(--coral);
-      color: #0b1528;
+      color: #ffffff;
       border-color: var(--coral);
       font-weight: 800;
     }
@@ -419,7 +486,7 @@
 
     .result-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
       margin-top: 16px;
     }
@@ -454,12 +521,12 @@
     }
 
     .badge-far {
-      background: rgba(255, 123, 107, 0.2);
-      color: var(--coral);
+      background: rgba(255, 92, 77, 0.22);
+      color: #ff8a80;
     }
 
     .spot-name {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--mint);
       margin-bottom: 4px;
@@ -483,15 +550,51 @@
     }
 
     .price-tag {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--mustard);
     }
 
-    /* TIMETABLE LAYOUT FOR PLAN MY WEEK */
+    /* Comparison Bar */
+    .compare-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .compare-box {
+      background: rgba(11, 21, 40, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    body.light-mode .compare-box {
+      background: rgba(242, 231, 209, 0.55);
+    }
+
+    .compare-box small {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .compare-box strong {
+      font-size: 1.25rem;
+      color: var(--mustard);
+    }
+
+    /* Timetable Layout */
     .timetable-row {
       display: grid;
-      grid-template-columns: 2.2fr 1fr;
+      grid-template-columns: 2.15fr 1fr;
       gap: 14px;
       background: var(--navy-card);
       border: 1px solid var(--border);
@@ -500,7 +603,7 @@
       margin-bottom: 14px;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 820px) {
       .timetable-row {
         grid-template-columns: 1fr;
       }
@@ -513,6 +616,8 @@
       margin-bottom: 10px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .timetable-day-title h3 {
@@ -522,7 +627,7 @@
 
     .timetable-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 8px;
     }
 
@@ -544,7 +649,7 @@
 
     .tt-cell.eatout-mode {
       border-color: var(--mint);
-      background: rgba(46, 196, 182, 0.12);
+      background: rgba(46, 196, 182, 0.14);
     }
 
     .tt-cell-label {
@@ -560,6 +665,13 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: underline dotted rgba(242, 183, 5, 0.6);
+      line-height: 1.35;
+    }
+
+    .tt-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
 
     .tt-cell-actions {
@@ -570,8 +682,8 @@
     }
 
     .mini-btn {
-      padding: 4px 7px;
-      font-size: 0.72rem;
+      padding: 4px 8px;
+      font-size: 0.74rem;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--navy-light);
@@ -593,50 +705,104 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .day-grocery-side h4 {
       color: var(--mint);
-      font-size: 0.88rem;
-      margin-bottom: 4px;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
     }
 
-    /* Modals */
+    .checklist-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .checklist-item label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      line-height: 1.35;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      accent-color: var(--mint);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .checklist-item.checked-item span {
+      text-decoration: line-through;
+      opacity: 0.58;
+    }
+
+    .weekly-verdict-card {
+      background: linear-gradient(120deg, rgba(46, 196, 182, 0.16), var(--navy-card) 55%, rgba(242, 183, 5, 0.18));
+      border: 2px solid var(--mustard);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .weekly-verdict-card h3 {
+      font-size: 1.3rem;
+      color: var(--mustard);
+      margin-bottom: 6px;
+    }
+
+    /* Modals — framed with generous top/bottom margin so headings and content never clip */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(7, 13, 26, 0.85);
+      background: rgba(7, 13, 26, 0.86);
       backdrop-filter: blur(6px);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 18px;
+      padding: 36px 16px 28px;
       z-index: 100;
+      overflow-y: auto;
     }
 
     .modal-card {
       background: var(--navy-light);
       border: 2px solid var(--mustard);
       border-radius: 20px;
-      max-width: 640px;
+      max-width: 660px;
       width: 100%;
-      max-height: 90vh;
+      max-height: calc(100vh - 64px);
       overflow-y: auto;
-      padding: 24px;
+      padding: 22px 24px 26px;
       color: var(--text-light);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
       animation: fadeSlideUp 0.25s ease;
     }
 
+    .modal-header-sticky {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
     .modal-card h3 {
-      font-size: 1.4rem;
+      font-size: 1.32rem;
       color: var(--mustard);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      line-height: 1.25;
     }
 
     .modal-section-title {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--mint);
@@ -685,8 +851,21 @@
       border-radius: 20px;
       padding: 22px;
       margin-bottom: 18px;
-      position: relative;
       color: #fdf8ee;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .passport-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .passport-stamp {
@@ -704,10 +883,9 @@
 
     .qr-box {
       background: #ffffff;
-      padding: 14px;
+      padding: 12px;
       border-radius: 14px;
       display: inline-block;
-      margin: 12px 0;
     }
 
     .cook-card-box {
@@ -725,7 +903,7 @@
       border-radius: 10px;
       margin-bottom: 10px;
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
 
     .payment-tabs {
@@ -748,11 +926,11 @@
 <body>
 
   <div class="bg-decor" aria-hidden="true">
-    <svg class="float-a" width="150" height="150" viewBox="0 0 64 64" style="top: 12%; left: 3%;">
+    <svg class="float-a" width="150" height="150" viewBox="0 0 64 64" style="top: 14%; left: 3%;">
       <circle cx="32" cy="32" r="24" stroke-width="2"/>
       <path d="M24 16V48M20 16V24M28 16V24M40 16V48" stroke-width="2"/>
     </svg>
-    <svg class="float-b" width="180" height="180" viewBox="0 0 64 64" style="top: 48%; right: 2%;">
+    <svg class="float-b" width="180" height="180" viewBox="0 0 64 64" style="top: 52%; right: 2%;">
       <path d="M12 32H52C52 44 43 52 32 52C21 52 12 44 12 32Z" stroke-width="2"/>
       <path d="M22 22C22 18 25 18 25 14M32 22C32 18 35 18 35 14M42 22C42 18 45 18 45 14" stroke-width="2"/>
     </svg>
@@ -780,2048 +958,22 @@
       <button class="btn" onclick="toggleTheme()" id="themeBtn">Light Mode</button>
       <button class="btn" onclick="openPassport()">Food Passport</button>
       <button class="btn" onclick="openAuthModal()" id="authNavBtn">Sign In</button>
-      <button class="btn btn-primary" onclick="switchView('pricingView')">Plans & Pricing</button>
+      <button class="btn btn-primary" onclick="switchView('pricingView')">Plans &amp; Pricing</button>
     </div>
   </header>
 
   <div class="container">
 
-    <!-- 3-Line Hero (Shown ONLY on initial front page, hides once user starts choosing) -->
-    <div class="hero-banner" id="heroBanner">
-      <h2>Staring at food apps like it's a final exam?</h2>
-      <p>Tell us your cravings, diet rules, allergies, and budget—whether you miss food from home or only have a rice cooker in your dorm. We'll match real nearby restaurants with delivery app prices or fast recipes in seconds.</p>
-    </div>
-
-    <!-- Compact Budget & Location Bar -->
-    <div class="budget-card" id="plannerStatusBar">
-      <div class="budget-info">
-        <small>Weekly Food Budget (<span id="activePlanLabel">Free Plan</span>) • <span id="userGreeting">Guest Mode</span></small>
-        <div class="budget-amount"><span id="currencySymbol">฿</span><span id="budgetDisplay">500</span></div>
-        <small id="locationDisplay" style="margin-top:4px; color: var(--mint); font-weight:700;">Pinpoint Location: Not set yet</small>
-      </div>
-      <div class="budget-controls">
-        <select id="currencySelect" onchange="manualCurrencyChange()" style="font-weight: 700;">
-          <option value="฿">THB (฿)</option>
-          <option value="S$">SGD (S$)</option>
-          <option value="₹">INR (₹)</option>
-          <option value="$">USD ($)</option>
-          <option value="€">EUR (€)</option>
-          <option value="£">GBP (£)</option>
-          <option value="¥">JPY (¥)</option>
-          <option value="₩">KRW (₩)</option>
-          <option value="₨">NPR (₨)</option>
-          <option value="₫">VND (₫)</option>
-        </select>
-        <input type="number" id="budgetInput" placeholder="e.g. 500" style="width: 105px;" />
-        <button class="btn btn-primary" onclick="updateBudget()">Set Budget</button>
-      </div>
-    </div>
-
-    <!-- MAIN WIZARD VIEW -->
-    <div id="wizardView" class="view-section active">
-
-      <!-- STEP 1: CRAVINGS -->
-      <div id="step1" class="wizard-step">
-        <div class="step-top-bar">
-          <div class="step-indicator">Step 1 of 6</div>
-          <button class="btn" onclick="resetChoices()">Reset</button>
-        </div>
-        <h2 class="step-title">What are you craving right now?</h2>
-        <p class="step-subtitle">Tap all the flavors and textures calling your stomach.</p>
-        <div class="chip-grid" id="cravingChips"></div>
-        <div class="wizard-footer">
-          <button class="btn" onclick="resetChoices()">← Reset</button>
-          <button class="btn btn-primary" onclick="goToStep(2)">Next: Cuisine →</button>
-        </div>
-      </div>
-
-      <!-- STEP 2: CUISINE + MISSING HOME -->
-      <div id="step2" class="wizard-step hidden">
-        <div class="step-top-bar">
-          <div class="step-indicator">Step 2 of 6</div>
-          <button class="btn" onclick="goToStep(1)">← Back</button>
-        </div>
-        <h2 class="step-title">Which cuisine are you in the mood for?</h2>
-        <p class="step-subtitle">Select one or more cuisines—we will show ONLY your chosen cuisine(s).</p>
-        <div class="chip-grid" id="cuisineChips"></div>
-
-        <div class="sub-block" style="border-style: dashed; border-color: var(--mustard);">
-          <h3>Missing Home?</h3>
-          <p class="hint">Type any home cuisine or comfort dish not listed above (e.g., Bihari Litti Chokha, Russian Pelmeni, Singapore Laksa, Nepali Momo).</p>
-          <input type="text" id="missingHomeInput" placeholder="Type your home cuisine or dish..." style="width: 100%;" oninput="updateMissingHome(this.value)" />
-        </div>
-
-        <div class="wizard-footer">
-          <button class="btn" onclick="goToStep(1)">← Back</button>
-          <button class="btn btn-primary" onclick="goToStep(3)">Next: What's Calling Your Name →</button>
-        </div>
-      </div>
-
-      <!-- STEP 3: SEPARATED MEAL TYPE & SPECIFIC DISH/CRAVING -->
-      <div id="step3" class="wizard-step hidden">
-        <div class="step-top-bar">
-          <div class="step-indicator">Step 3 of 6</div>
-          <button class="btn" onclick="goToStep(2)">← Back</button>
-        </div>
-        <h2 class="step-title">What's calling your name?</h2>
-        <p class="step-subtitle">Choose your meal vibe first, then optionally pick or type a specific dish style.</p>
-
-        <div class="sub-block">
-          <h3>1. Meal Vibe (Pick one or more)</h3>
-          <p class="hint">Want a Main Meal + Dessert + Coffee? Select them all together.</p>
-          <div class="chip-grid" id="mealCategoryChips"></div>
-        </div>
-
-        <div class="sub-block">
-          <h3>2. Specific Dish Style or Type It Out (Optional)</h3>
-          <p class="hint">Pick a format like Rice Bowl or Noodles/Pasta, or type the exact dish you're craving below.</p>
-          <div class="chip-grid" id="dishFormatChips"></div>
-          <input type="text" id="customDishInput" placeholder="Or type what you're craving (e.g., spicy ramen, paneer wrap, iced matcha)..." style="width: 100%; margin-top: 6px;" oninput="updateCustomDish(this.value)" />
-        </div>
-
-        <div class="wizard-footer">
-          <button class="btn" onclick="goToStep(2)">← Back</button>
-          <button class="btn btn-primary" onclick="goToStep(4)">Next: Food Rules & Allergies →</button>
-        </div>
-      </div>
-
-      <!-- STEP 4: DIETARY RULES, ALLERGIES & SPICE -->
-      <div id="step4" class="wizard-step hidden">
-        <div class="step-top-bar">
-          <div class="step-indicator">Step 4 of 6</div>
-          <button class="btn" onclick="goToStep(3)">← Back</button>
-        </div>
-        <h2 class="step-title">Any food rules or allergies? We'll behave.</h2>
-        <p class="step-subtitle">Everything you select here also syncs directly to your Spoken Cook Card.</p>
-
-        <div class="sub-block">
-          <h3>Dietary Preferences</h3>
-          <div class="chip-grid" id="dietChips"></div>
-        </div>
-
-        <div class="sub-block">
-          <h3>Allergies (Select any ingredients to strictly avoid)</h3>
-          <p class="hint">Tap all allergies that apply so restaurants and recipes keep you safe.</p>
-          <div class="chip-grid" id="allergyChips"></div>
-        </div>
-
-        <div class="sub-block" id="spiceSectionWrapper">
-          <h3>Spice Level</h3>
-          <div class="chip-grid" id="spiceChips"></div>
-        </div>
-        <p id="sweetSpiceNote" class="hidden" style="color: var(--mint); font-size: 0.9rem; margin-bottom: 14px;">
-          Sweet/drink items selected — spice level hidden automatically!
-        </p>
-
-        <div class="wizard-footer">
-          <button class="btn" onclick="goToStep(3)">← Back</button>
-          <button class="btn btn-primary" onclick="goToStep(5)">Next: Choose Plan Mode →</button>
-        </div>
-      </div>
-
-      <!-- STEP 5: PLAN MODE -->
-      <div id="step5" class="wizard-step hidden">
-        <div class="step-top-bar">
-          <div class="step-indicator">Step 5 of 6</div>
-          <button class="btn" onclick="goToStep(4)">← Back</button>
-        </div>
-        <h2 class="step-title">So, what's the plan?</h2>
-        <p class="step-subtitle">Pick whether you want nearby named restaurants, home recipes, or an editable weekly timetable.</p>
-        <div class="option-card-grid">
-          <div class="option-card selected" id="mode-eatout" onclick="selectMode('eatout')">
-            <h3>Eat Out vs. Delivery</h3>
-            <p>10+ real restaurants strictly matching your selected cuisine(s) with dish matches & Grab / Bolt / LINE MAN delivery prices.</p>
-          </div>
-          <div class="option-card" id="mode-cook" onclick="selectMode('cook')">
-            <h3>Make It Here</h3>
-            <p>Home & dorm recipes filtered to your selected cuisine(s) with step-by-step instructions and Tops / Lotus's ingredient prices.</p>
-          </div>
-          <div class="option-card" id="mode-week" onclick="selectMode('week')">
-            <h3>Plan My Week (Timetable)</h3>
-            <p>Editable Monday–Sunday timetable with recipes, "Eat Out" slots, and daily grocery side-lists.</p>
+    <!-- FIRST PAGE SHOWCASE (Hides once user starts choosing) -->
+    <div id="landingIntroSection">
+      <div class="hero-showcase">
+        <div>
+          <h2>From Endless App Scrolling to a Happy Warm Bowl</h2>
+          <p>Stop staring at menus for forty minutes. Pick what you actually crave, stick to your chosen cuisine only, compare cooking vs. dining out or delivery prices, and plan your week without stress.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="goToStep(1)">Start Choosing Food →</button>
+            <button class="btn btn-secondary" onclick="quickJumpToWeeklyPlanner()">Jump to Weekly Planner</button>
           </div>
         </div>
-        <div class="wizard-footer">
-          <button class="btn" onclick="goToStep(4)">← Back</button>
-          <button class="btn btn-primary" onclick="proceedFromPlanMode()">Continue →</button>
-        </div>
-      </div>
-
-      <!-- STEP 6: PINPOINT LOCATION CONFIRMATION -->
-      <div id="step6" class="wizard-step hidden">
-        <div class="step-top-bar">
-          <div class="step-indicator">Step 6 of 6</div>
-          <button class="btn" onclick="goToStep(5)">← Back</button>
-        </div>
-        <h2 class="step-title">Confirm your pinpoint location</h2>
-        <p class="step-subtitle">Verify your exact spot so we show real restaurants and delivery prices right around you.</p>
-
-        <div class="sub-block">
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
-            <input type="text" id="step6LocationInput" placeholder="e.g., Assumption University Suvarnabhumi, Brigade Symphony Mysore, Marina Bay Singapore..." style="flex: 1; min-width: 250px;" onchange="setLiveLocation(this.value)" />
-            <button class="btn btn-primary" onclick="detectGPS()">Detect Exact GPS Pinpoint</button>
-          </div>
-          <p id="step6DetectedLabel" style="color: var(--mint); font-weight: 700;">
-            Pinpoint Location: Not detected yet — click "Detect Exact GPS Pinpoint" or type your address.
-          </p>
-        </div>
-
-        <div class="wizard-footer">
-          <button class="btn" onclick="goToStep(5)">← Back</button>
-          <button class="btn btn-primary" onclick="showResults()">Show My Results</button>
-        </div>
-      </div>
-
-      <!-- RESULTS VIEW -->
-      <div id="resultsSection" class="wizard-step hidden">
-        <div class="step-top-bar">
-          <div class="step-indicator" id="resultsModeBadge">Your HangryHelp Matches</div>
-          <button class="btn" onclick="goToStep(5)">← Back to Plan Mode</button>
-        </div>
-        <h2 class="step-title" id="resultsHeading">Smart Meal Picks for You</h2>
-        <p class="step-subtitle" id="resultsSummary"></p>
-
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;" id="resultsActionBar"></div>
-
-        <div id="resultsContainer"></div>
-
-        <div class="wizard-footer">
-          <button class="btn" onclick="goToStep(5)">← Switch Plan Mode</button>
-          <button class="btn btn-primary" onclick="returnHome()">Start Over</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- RESTAURANT & DISH DETAILS MODAL (FOR EAT OUT CARDS) -->
-    <div id="restaurantModal" class="modal-backdrop hidden" onclick="closeRestaurantModal(event)">
-      <div class="modal-card" onclick="event.stopPropagation()">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-          <div>
-            <span class="badge" id="restModalBadge">Local Favorite • 0.6 km away</span>
-            <h3 id="restModalName">Restaurant Name</h3>
-            <p id="restModalArea" style="color: var(--text-muted); font-size: 0.88rem;"></p>
-          </div>
-          <button class="btn" onclick="closeRestaurantModal()">Close</button>
-        </div>
-
-        <div class="modal-section-title">Recommended Dish Matching Your Taste</div>
-        <div class="sub-block" style="margin-bottom:10px;">
-          <h3 id="restModalDish" style="font-size:1.15rem;">Signature Dish</h3>
-          <p id="restModalWhy" style="color:var(--text-light); font-size:0.92rem; line-height:1.5; margin-top:6px;"></p>
-        </div>
-
-        <div class="modal-section-title">Dine-In & Delivery App Price Comparison</div>
-        <div class="store-breakdown-grid" id="restModalDeliveryGrid"></div>
-
-        <div style="margin-top: 20px; display:flex; gap:10px; flex-wrap:wrap; border-top:1px solid var(--border); padding-top:14px;">
-          <button class="btn btn-primary" style="flex:1; justify-content:center; padding:12px;" id="restModalMapsBtn">Open on Google Maps</button>
-          <button class="btn" onclick="openPassport()">Open Spoken Cook Card</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- RECIPE & STORE OVERVIEW MODAL -->
-    <div id="recipeModal" class="modal-backdrop hidden" onclick="closeRecipeModal(event)">
-      <div class="modal-card" onclick="event.stopPropagation()">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-          <div>
-            <span class="badge" id="modalPrepBadge">Cook time: 15 mins</span>
-            <h3 id="modalRecipeTitle">Recipe Title</h3>
-            <p id="modalRecipeMeta" style="color: var(--text-muted); font-size: 0.9rem;"></p>
-          </div>
-          <button class="btn" onclick="closeRecipeModal()">Close</button>
-        </div>
-
-        <div class="modal-section-title">Ingredients Needed</div>
-        <ul class="recipe-list" id="modalIngredients"></ul>
-
-        <div class="modal-section-title">Step-by-Step Cooking Instructions</div>
-        <ol class="recipe-list" id="modalSteps"></ol>
-
-        <div class="modal-section-title">Where to Find These Ingredients & Price Overview</div>
-        <div class="store-breakdown-grid" id="modalStoreOverview"></div>
-
-        <div style="margin-top: 18px; display:flex; gap:10px; flex-wrap:wrap; border-top:1px solid var(--border); padding-top:14px;">
-          <button class="btn btn-primary" id="modalTopsBtn">Find Tops on Maps</button>
-          <button class="btn btn-secondary" id="modalLotusBtn">Find Lotus's on Maps</button>
-          <button class="btn" id="modalLocalGroceryBtn">Nearby Supermarket</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- EDIT / SWAP TIMETABLE MEAL MODAL -->
-    <div id="editSlotModal" class="modal-backdrop hidden" onclick="closeEditSlotModal(event)">
-      <div class="modal-card" onclick="event.stopPropagation()">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 id="editSlotTitle">Edit Meal Slot</h3>
-          <button class="btn" onclick="closeEditSlotModal()">Close</button>
-        </div>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">
-          Pick one of our built-in recipes, type your own meal idea, or switch this slot to "Eat Out / Order".
-        </p>
-
-        <div class="modal-section-title">Option 1: Choose a Recipe from HangryHelp</div>
-        <select id="slotRecipeSelect" style="width:100%; margin-bottom:10px;"></select>
-        <button class="btn btn-primary" onclick="saveSlotFromRecipe()">Use Selected Recipe</button>
-
-        <div class="modal-section-title">Option 2: Type Custom Meal or Dining Spot</div>
-        <input type="text" id="slotCustomInput" placeholder="e.g., Wonton Noodle Soup, Steamed Bao, Tofu Rice Bowl..." style="width:100%; margin-bottom:10px;" />
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="saveSlotCustom(false)">Save as Home Meal</button>
-          <button class="btn btn-secondary" onclick="saveSlotCustom(true)">Mark as Eat Out / Order</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- FUN FOOD PASSPORT & SPOKEN COOK CARD VIEW -->
-    <div id="passportView" class="view-section">
-      <button class="btn" onclick="switchView('wizardView')" style="margin-bottom: 14px;">← Back to Planner</button>
-
-      <div class="passport-booklet">
-        <div class="passport-stamp">OFFICIAL VIP TUMMY CLEARANCE • HANGRYHELP</div>
-        <h2 class="step-title" style="color:#fdf8ee;">Your Shareable Food Passport</h2>
-        <p style="color:#c2cfe8; font-size:0.92rem; margin-bottom:12px;">
-          No awkward charades at the counter—flash this QR code or let your phone speak directly to the chef in 22+ world languages!
-        </p>
-
-        <div style="background: rgba(255,255,255,0.08); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
-          <strong style="color:var(--mustard);">Your Active Food & Allergy Rules:</strong>
-          <p id="passportRulesText" style="margin-top: 4px; font-weight: 700; font-size:0.98rem;"></p>
-        </div>
-
-        <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
-          <div class="qr-box">
-            <img id="qrImage" src="" alt="Food Passport QR Code" width="145" height="145" />
-          </div>
-          <div style="display: flex; flex-direction:column; gap: 10px;">
-            <button class="btn btn-primary" onclick="copyPassportLink()">Copy Shareable Passport Link</button>
-            <button class="btn btn-secondary" onclick="toggleCookCard()">Show / Hide Spoken Cook Card</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Spoken Cook Card -->
-      <div id="cookCardContainer" class="cook-card-box">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-          <h3>Spoken Cook Card (Global Chef Translator)</h3>
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-            <select id="cookLangSelect" onchange="handleLangDropdownChange()" style="background: #f4f6fa; color: #0b1528;">
-              <option value="th-TH" selected>Thai (ภาษาไทย)</option>
-              <option value="en-US">English (US/UK)</option>
-              <option value="zh-CN">Chinese Mandarin (中文)</option>
-              <option value="ja-JP">Japanese (日本語)</option>
-              <option value="ko-KR">Korean (한국어)</option>
-              <option value="ar-SA">Arabic (العربية)</option>
-              <option value="fr-FR">French (Français)</option>
-              <option value="es-ES">Spanish (Español)</option>
-              <option value="hi-IN">Hindi (हिन्दी)</option>
-              <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
-              <option value="ta-IN">Tamil (தமிழ்)</option>
-              <option value="bn-BD">Bengali (বাংলা)</option>
-              <option value="ne-NP">Nepali (नेपाली)</option>
-              <option value="ru-RU">Russian (Русский)</option>
-              <option value="vi-VN">Vietnamese (Tiếng Việt)</option>
-              <option value="ms-MY">Malay (Bahasa Melayu)</option>
-              <option value="id-ID">Indonesian (Bahasa Indonesia)</option>
-              <option value="tl-PH">Filipino / Tagalog</option>
-              <option value="de-DE">German (Deutsch)</option>
-              <option value="it-IT">Italian (Italiano)</option>
-              <option value="pt-PT">Portuguese (Português)</option>
-              <option value="tr-TR">Turkish (Türkçe)</option>
-              <option value="custom">Other Language (Type below)...</option>
-            </select>
-            <button class="btn btn-primary" onclick="speakCookCard()">Play Full Card</button>
-            <button class="btn" onclick="togglePauseSpeech()" id="pauseSpeechBtn">Pause</button>
-            <button class="btn btn-danger" onclick="stopSpeech()">Stop</button>
-          </div>
-        </div>
-
-        <div id="customLangBox" class="hidden" style="margin-bottom: 12px;">
-          <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px;">
-            Type any language name (e.g., Swahili, Urdu, Persian, Dutch, Greek):
-          </label>
-          <input type="text" id="customLangNameInput" placeholder="Enter language name..." style="width:100%; background:#f4f6fa; color:#0b1528;" oninput="renderCookCard()" />
-        </div>
-
-        <div id="cookCardLines"></div>
-
-        <div style="margin-top: 14px; border-top: 1px solid #d9e0ec; padding-top: 12px;">
-          <label for="customSpeakText" style="display:block; font-size:0.88rem; font-weight:700; margin-bottom:6px;">
-            Custom Phrase (Type in English like "I want ice" or "No seafood" — we translate & speak it in your selected language):
-          </label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="customSpeakText" placeholder="e.g. I want ice / No peanuts / Less sugar..." style="flex:1; min-width:220px; background:#f4f6fa; color:#0b1528;" oninput="updateCustomPreview()" />
-            <button class="btn btn-primary" onclick="speakCustomPhrase()">Translate & Play</button>
-            <button class="btn" onclick="togglePauseSpeech()">Pause / Resume</button>
-          </div>
-          <div id="translatedCustomPreview" style="margin-top: 8px; font-weight: 700; color: #0b1528; font-size: 0.95rem;"></div>
-        </div>
-
-        <p id="voiceStatusNote" style="font-size: 0.85rem; color: #495975; margin-top: 10px;">
-          Ready to speak in 22+ world languages. Use Play, Pause, or Stop anytime.
-        </p>
-      </div>
-    </div>
-
-    <!-- PLANS & PRICING VIEW -->
-    <div id="pricingView" class="view-section">
-      <button class="btn" onclick="switchView('wizardView')" style="margin-bottom: 16px;">← Back to Planner</button>
-      <h2 class="step-title">Choose Your HangryHelp Plan</h2>
-      <p class="step-subtitle">Select any plan below to open checkout and activate your membership.</p>
-
-      <div class="result-grid">
-        <div class="result-card" style="cursor:default;">
-          <div>
-            <span class="badge">Starter</span>
-            <h3>Free Plan</h3>
-            <div class="price-tag"><span class="curr">฿</span>0 / forever</div>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">Daily meal suggestions, basic budget tracker, and shareable Food Passport.</p>
-          </div>
-          <button class="btn btn-primary" onclick="openCheckout('Free Plan', 0)">Select Free Plan</button>
-        </div>
-
-        <div class="result-card" style="cursor:default;">
-          <div>
-            <span class="badge">Most Popular</span>
-            <h3>Monthly Pro</h3>
-            <div class="price-tag"><span class="curr">฿</span>50 / month</div>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">Unlimited global restaurant discovery, editable weekly timetable, and Spoken Cook Cards.</p>
-          </div>
-          <button class="btn btn-primary" onclick="openCheckout('Monthly Pro', 50)">Subscribe Monthly</button>
-        </div>
-
-        <div class="result-card" style="cursor:default;">
-          <div>
-            <span class="badge">Student Value</span>
-            <h3>Semester Pass</h3>
-            <div class="price-tag"><span class="curr">฿</span>150 / 4 months</div>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">Built for university students. Save on every campus meal and grocery run.</p>
-          </div>
-          <button class="btn btn-primary" onclick="openCheckout('Semester Pass', 150)">Buy Semester Pass</button>
-        </div>
-
-        <div class="result-card" style="border: 2px solid var(--mint); cursor:default;">
-          <div>
-            <span class="badge" style="background: rgba(46,196,182,0.25); color: var(--mint);">Best Annual Value</span>
-            <h3>Yearly Pass</h3>
-            <div class="price-tag"><span class="curr">฿</span>350 / year</div>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">Full 12 months of unlimited Pro access, cloud-saved meal timetables, and priority updates.</p>
-          </div>
-          <button class="btn btn-primary" onclick="openCheckout('Yearly Pass', 350)">Buy Yearly Pass</button>
-        </div>
-
-        <div class="result-card" style="cursor:default;">
-          <div>
-            <span class="badge">Group Savings</span>
-            <h3>Friends Pack (4 People)</h3>
-            <div class="price-tag"><span class="curr">฿</span>120 / month</div>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">Share dietary passports and split group dinner budgets effortlessly.</p>
-          </div>
-          <button class="btn btn-primary" onclick="openCheckout('Friends Pack', 120)">Buy Friends Pack</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- STARTUP LOCATION & CURRENCY POP-UP MODAL -->
-    <div id="startupLocationModal" class="modal-backdrop" onclick="closeStartupModal(event)">
-      <div class="modal-card" onclick="event.stopPropagation()">
-        <span class="badge">Quick Setup • Step 0</span>
-        <h3>Where in the world are you eating?</h3>
-        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px;">
-          Pinpoint your exact GPS location or enter your campus/neighborhood so we show real nearby restaurants, delivery app prices, and local currency.
-        </p>
-
-        <button class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; margin-bottom:12px;" onclick="detectGPS(true)">
-          Detect My Exact GPS Pinpoint
-        </button>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <input type="text" id="startupLocationInput" placeholder="e.g., Assumption University Suvarnabhumi, Brigade Symphony Mysore, Singapore..." style="flex:1; min-width:220px;" />
-          <button class="btn btn-secondary" onclick="applyStartupManualLocation()">Set Location</button>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; border-top:1px solid var(--border); padding-top:12px;">
-          <span id="startupStatusText" style="font-size:0.85rem; color:var(--mint);">Tip: Singapore auto-sets S$, Thailand auto-sets ฿, India auto-sets ₹.</span>
-          <button class="btn" onclick="closeStartupModal()">Skip for Now</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- SIGN IN / SAVE PROGRESS MODAL -->
-    <div id="authModal" class="modal-backdrop hidden" onclick="closeAuthModal(event)">
-      <div class="modal-card" onclick="event.stopPropagation()">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3>Sign In & Save Your Food Plans</h3>
-          <button class="btn" onclick="closeAuthModal()">Close</button>
-        </div>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:14px;">
-          Log in to save your weekly timetable, budget, allergies, and Food Passport across sessions.
-        </p>
-
-        <button class="btn btn-primary" style="width:100%; justify-content:center; padding:11px; margin-bottom:12px;" onclick="signInWithProvider('Google Account')">
-          Continue with Google
-        </button>
-
-        <div class="modal-section-title">Or Sign In with Email / Student ID</div>
-        <input type="text" id="authNameInput" class="payment-field" placeholder="Your Name or Nickname (e.g., Ben)" />
-        <input type="email" id="authEmailInput" class="payment-field" placeholder="Email or University ID (e.g., student@au.edu)" />
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="signInCustom()">Sign In & Sync Progress</button>
-          <button class="btn hidden" id="signOutBtn" onclick="signOutUser()">Sign Out</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- CHECKOUT MODAL -->
-    <div id="checkoutModal" class="modal-backdrop hidden" onclick="closeCheckoutModal(event)">
-      <div class="modal-card" onclick="event.stopPropagation()">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 id="checkoutPlanTitle">Checkout</h3>
-          <button class="btn" onclick="closeCheckoutModal()">Close</button>
-        </div>
-        <p id="checkoutPlanAmount" style="font-size:1.25rem; font-weight:800; color:var(--mint); margin:8px 0 14px;"></p>
-
-        <div class="payment-tabs">
-          <button class="btn btn-primary" id="tab-card" onclick="selectPayMethod('card')">Credit / Debit Card</button>
-          <button class="btn" id="tab-qr" onclick="selectPayMethod('qr')">PromptPay / PayNow / UPI QR</button>
-          <button class="btn" id="tab-wallet" onclick="selectPayMethod('wallet')">Apple Pay / Google Pay</button>
-        </div>
-
-        <div id="payFormCard">
-          <input type="text" class="payment-field" placeholder="Cardholder Full Name" />
-          <input type="text" class="payment-field" placeholder="Receipt Email Address" />
-          <input type="text" class="payment-field" placeholder="Card Number (e.g. 4242 •••• •••• 4242)" maxlength="19" />
-          <div style="display:flex; gap:10px;">
-            <input type="text" class="payment-field" placeholder="MM/YY" maxlength="5" />
-            <input type="text" class="payment-field" placeholder="CVC" maxlength="4" />
-          </div>
-        </div>
-
-        <div id="payFormQr" class="hidden" style="text-align:center; padding:12px;">
-          <p style="margin-bottom:8px; font-size:0.9rem;">Scan with your banking app (PromptPay / PayNow / UPI) to pay:</p>
-          <div class="qr-box">
-            <img id="checkoutQrImg" src="" alt="Payment QR" width="150" height="150" />
-          </div>
-        </div>
-
-        <div id="payFormWallet" class="hidden" style="padding:14px; text-align:center;">
-          <p style="margin-bottom:12px; color:var(--text-muted);">One-tap express checkout with your saved device wallet.</p>
-          <input type="text" class="payment-field" placeholder="Your Email for Instant Activation" />
-        </div>
-
-        <button class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:1rem; margin-top:10px;" onclick="completePayment()">
-          Complete Payment & Activate Plan
-        </button>
-      </div>
-    </div>
-
-  </div>
-
-  <script>
-    const CRAVINGS = [
-      "Savory", "Spicy", "Sweet", "Cheesy", "Crispy",
-      "Fresh & Light", "Tangy & Zesty", "Smoky & Grilled",
-      "Hearty & Filling", "Comfort Food", "Creamy & Rich",
-      "Soupy & Warm", "Street Food Vibe", "High Protein", "Quick & Easy",
-      "Umami", "Crunchy", "Mild & Soothing"
-    ];
-
-    const CUISINES = [
-      "Any Cuisine", "Thai", "Singaporean", "Indian", "Korean", "Japanese",
-      "Vietnamese", "Mexican", "American", "Italian",
-      "Chinese", "Mediterranean", "Middle Eastern", "Russian", "Nepali"
-    ];
-
-    const MEAL_CATEGORIES = [
-      "Main Meal", "Quick Snack", "Dessert", "Drink / Coffee", "Breakfast"
-    ];
-
-    const DISH_FORMATS = [
-      "Any Format", "Rice Bowl", "Noodles / Pasta", "Wraps & Burgers",
-      "Curry & Flatbread", "Soup / Hotpot", "Salad / Light Bowl", "Street Snacks"
-    ];
-
-    const SWEET_ONLY_CATEGORIES = ["Dessert", "Drink / Coffee"];
-
-    const DIET_RULES = [
-      "No Restrictions", "Vegetarian", "Vegan", "Halal",
-      "No Beef", "No Pork", "Gluten-Free", "Dairy-Free"
-    ];
-
-    const ALLERGY_OPTIONS = [
-      "None", "Seafood / Shellfish", "Fish", "Peanuts", "Tree Nuts",
-      "Dairy / Lactose", "Eggs", "Soy", "Wheat / Gluten", "Sesame"
-    ];
-
-    const SPICE_LEVELS = ["No Spice", "A Little Spicy", "Medium Heat", "Extra Spicy"];
-
-    /* REAL NAMED RESTAURANTS TAGGED BY EXACT CUISINE */
-    const RESTAURANT_CATALOG = [
-      /* CHINESE */
-      { name: "Yaowarat Braised Noodle Hotpot (ABAC)", tag: "Nearby Chinese Favorite • 0.6 km", isFar: false, cuisine: "Chinese", soupyDish: "Sichuan Hot & Sour Wonton Soup & Egg Noodles", savoryDish: "Cantonese Braised Tofu & Savory Soy Noodles", defaultDish: "Savory Wonton & Herbal Noodle Soup", dinePrice: 65, apps: { Grab: 79, Bolt: 74, "LINE MAN": 75 } },
-      { name: "Jiu Xiang Lou Chinese Kitchen (Bang Sao Thong)", tag: "Local Chinese Spot • 0.8 km", isFar: false, cuisine: "Chinese", soupyDish: "Golden Egg Drop, Silken Tofu & Mushroom Soup", savoryDish: "Wok-Seared Garlic Tofu & Ginger Scallion Rice", defaultDish: "Silken Tofu & Savory Broth Bowl", dinePrice: 75, apps: { Grab: 89, Bolt: 85, "LINE MAN": 86 } },
-      { name: "Dragon Wok & Dim Sum (Bang Na Trad)", tag: "Nearby Chinese • 2.4 km", isFar: false, cuisine: "Chinese", soupyDish: "Steamed Veggie Dumplings in Clear Ginger Broth", savoryDish: "Savory Scallion Pancake & Mapo Style Tofu", defaultDish: "Dumpling Broth & Wok Tossed Greens", dinePrice: 95, apps: { Grab: 112, Bolt: 106, "LINE MAN": 108 } },
-      { name: "Golden Chopstick Noodle House (Samut Prakan)", tag: "Area Favorite • 3.1 km", isFar: false, cuisine: "Chinese", soupyDish: "Five-Spice Vegetable & Glass Noodle Soup", savoryDish: "Savory Braised Mushroom & Bok Choy Bowl", defaultDish: "Braised Mushroom & Noodle Soup", dinePrice: 80, apps: { Grab: 95, Bolt: 90, "LINE MAN": 92 } },
-      { name: "Mei Wah Chinese Dumpling & Soup", tag: "Neighborhood Chinese • 1.5 km", isFar: false, cuisine: "Chinese", soupyDish: "Warm Chinese Corn, Tofu & Vegetable Soup", savoryDish: "Savory Soy-Glazed Eggplant & Rice", defaultDish: "Corn & Tofu Soup + Savory Rice", dinePrice: 70, apps: { Grab: 84, Bolt: 80, "LINE MAN": 82 } },
-      { name: "Hao Chi Chinese Kitchen", tag: "Local Chinese • 1.9 km", isFar: false, cuisine: "Chinese", soupyDish: "Sichuan Peppercorn Spicy & Savory Noodle Soup", savoryDish: "Savory Five-Spice Tofu & Green Beans", defaultDish: "Spicy Savory Noodle Soup", dinePrice: 85, apps: { Grab: 99, Bolt: 95, "LINE MAN": 96 } },
-      { name: "Pearl River Dim Sum & Broth", tag: "Area Chinese Spot • 2.9 km", isFar: false, cuisine: "Chinese", soupyDish: "Clear Lotus Root, Peanut & Veggie Soup", savoryDish: "Savory Taro & Mushroom Bun Set", defaultDish: "Lotus Root Soup & Savory Buns", dinePrice: 110, apps: { Grab: 128, Bolt: 122, "LINE MAN": 124 } },
-      { name: "Din Tai Fung (Mega Bangna)", tag: "Worth-the-Trip Chinese • 14 km", isFar: true, cuisine: "Chinese", soupyDish: "Hot & Sour Soup + Steamed Veggie & Mushroom Xiao Long Bao", savoryDish: "Savory Truffle Mushroom Dumplings & Egg Fried Rice", defaultDish: "Hot & Sour Soup & Steamed Dumplings", dinePrice: 240, apps: { Grab: 278, Bolt: 268, "LINE MAN": 272 } },
-      { name: "Hong Bao Chinese Restaurant (Lat Krabang)", tag: "Worth-the-Trip Chinese • 13 km", isFar: true, cuisine: "Chinese", soupyDish: "Cantonese Wonton & Spinach Soup", savoryDish: "Savory Black Pepper Tofu & Fried Noodles", defaultDish: "Cantonese Wonton Soup & Noodles", dinePrice: 165, apps: { Grab: 195, Bolt: 188, "LINE MAN": 190 } },
-      { name: "Sichuan Mala & Soup House (Srinagarindra)", tag: "Worth-the-Trip Sichuan • 16 km", isFar: true, cuisine: "Chinese", soupyDish: "Sichuan Savory & Soupy Mala Vegetable Pot", savoryDish: "Savory Garlic Chili Tofu & Rice", defaultDish: "Sichuan Savory Soup Pot", dinePrice: 185, apps: { Grab: 218, Bolt: 210, "LINE MAN": 212 } },
-
-      /* THAI */
-      { name: "Feel Thailand (AU Mall)", tag: "Campus Favorite • 0.1 km", isFar: false, cuisine: "Thai", soupyDish: "Tom Yum Nam Sai / Clear Tofu & Veggie Soup", savoryDish: "Pad Thai Tofu / Pad Kra Pao Tofu", defaultDish: "Pad Thai Tofu & Clear Soup", dinePrice: 65, apps: { Grab: 79, Bolt: 74, "LINE MAN": 75 } },
-      { name: "MK Restaurants (View Point Complex)", tag: "Campus Favorite • 0.6 km", isFar: false, cuisine: "Thai", soupyDish: "Thai Vegetable & Tofu Sukiyaki Broth", savoryDish: "Savory Jade Noodles & Tofu", defaultDish: "Vegetable Sukiyaki Broth Bowl", dinePrice: 165, apps: { Grab: 185, Bolt: 179, "LINE MAN": 180 } },
-      { name: "Somtum Cafe by Kai (Bang Sao Thong)", tag: "Local Thai Spot • 0.6 km", isFar: false, cuisine: "Thai", soupyDish: "Tom Saep Herbal Soup", savoryDish: "Tangy Papaya Salad & Sticky Rice", defaultDish: "Tom Saep & Somtum Combo", dinePrice: 70, apps: { Grab: 85, Bolt: 80, "LINE MAN": 82 } },
-      { name: "Krua Rabieng Nam (Lat Krabang)", tag: "Worth-the-Trip Thai • 13 km", isFar: true, cuisine: "Thai", soupyDish: "Tom Yum Mushroom Soup", savoryDish: "Crispy Morning Glory & Thai Curry", defaultDish: "Tom Yum & Morning Glory", dinePrice: 180, apps: { Grab: 215, Bolt: 205, "LINE MAN": 210 } },
-
-      /* JAPANESE */
-      { name: "Yayoi Japanese Restaurant (View Point Complex)", tag: "Campus Favorite • 0.6 km", isFar: false, cuisine: "Japanese", soupyDish: "Udon Noodle Soup & Miso Broth", savoryDish: "Teriyaki Tofu Bento", defaultDish: "Warm Udon Soup & Bento", dinePrice: 139, apps: { Grab: 155, Bolt: 149, "LINE MAN": 152 } },
-      { name: "Fuji Restaurant (Mega Bangna)", tag: "Worth-the-Trip Japanese • 14 km", isFar: true, cuisine: "Japanese", soupyDish: "Nabeyaki Udon Hot Soup", savoryDish: "Agedashi Tofu & Rice", defaultDish: "Nabeyaki Udon & Agedashi Tofu", dinePrice: 210, apps: { Grab: 245, Bolt: 235, "LINE MAN": 238 } },
-
-      /* KOREAN */
-      { name: "Seoul Kitchen Express (Bang Sao Thong)", tag: "Nearby Korean • 1.2 km", isFar: false, cuisine: "Korean", soupyDish: "Kimchi Jjigae / Sundubu Tofu Soup", savoryDish: "Bibimbap Bowl", defaultDish: "Sundubu Tofu Soup & Rice", dinePrice: 120, apps: { Grab: 139, Bolt: 134, "LINE MAN": 135 } },
-      { name: "Incheon Korean BBQ & Kitchen (King Kaew)", tag: "Worth-the-Trip Korean • 14 km", isFar: true, cuisine: "Korean", soupyDish: "Spicy Doenjang Stew", savoryDish: "Stone Bowl Bibimbap", defaultDish: "Doenjang Stew & Bibimbap", dinePrice: 199, apps: { Grab: 235, Bolt: 225, "LINE MAN": 229 } },
-
-      /* INDIAN */
-      { name: "Royal Spice Indian Kitchen (Bang Sao Thong)", tag: "Nearby Indian • 1.4 km", isFar: false, cuisine: "Indian", soupyDish: "Lentil Dal Shorba / Tomato Soup", savoryDish: "Paneer Butter Masala & Garlic Naan", defaultDish: "Dal Tadka / Paneer Masala & Naan", dinePrice: 135, apps: { Grab: 155, Bolt: 149, "LINE MAN": 150 } },
-      { name: "Sardar Ji Indian Curry House (Lat Krabang)", tag: "Worth-the-Trip Indian • 13 km", isFar: true, cuisine: "Indian", soupyDish: "Spiced Rasam & Lentil Soup", savoryDish: "Chole Bhature / Jeera Rice & Dal", defaultDish: "Dal Makhani & Jeera Rice", dinePrice: 175, apps: { Grab: 205, Bolt: 198, "LINE MAN": 200 } },
-
-      /* SINGAPOREAN / ITALIAN / MEXICAN / AMERICAN / RUSSIAN / NEPALI / VIETNAMESE / MEDITERRANEAN */
-      { name: "Maxwell Hawker Kitchen", tag: "Singaporean Favorite • 1.5 km", isFar: false, cuisine: "Singaporean", soupyDish: "Bak Kut Teh Herbal Pepper Soup", savoryDish: "Savory Rice Bowl", defaultDish: "Herbal Soup & Rice Bowl", dinePrice: 125, apps: { Grab: 145, Bolt: 139, "LINE MAN": 140 } },
-      { name: "Katong Laksa & Curry Spot", tag: "Worth-the-Trip Singaporean • 12 km", isFar: true, cuisine: "Singaporean", soupyDish: "Rich Coconut Curry Laksa Soup", savoryDish: "Savory Hainanese Style Bowl", defaultDish: "Curry Laksa Noodle Soup", dinePrice: 160, apps: { Grab: 190, Bolt: 182, "LINE MAN": 185 } },
-      { name: "Trattoria Bella (Bang Na)", tag: "Italian Spot • 3.2 km", isFar: false, cuisine: "Italian", soupyDish: "Minestrone Vegetable Soup", savoryDish: "Margherita & Pesto Pasta", defaultDish: "Minestrone & Pasta", dinePrice: 165, apps: { Grab: 190, Bolt: 184, "LINE MAN": 185 } },
-      { name: "Casa Salsa Taco & Bowl", tag: "Mexican Spot • 2.8 km", isFar: false, cuisine: "Mexican", soupyDish: "Tortilla Black Bean Soup", savoryDish: "Cheesy Bean & Corn Burrito Bowl", defaultDish: "Bean Soup & Burrito Bowl", dinePrice: 145, apps: { Grab: 168, Bolt: 162, "LINE MAN": 165 } },
-      { name: "The Deli House (Assumption Plaza)", tag: "Campus Café • 0.2 km", isFar: false, cuisine: "American", soupyDish: "Creamy Tomato & Basil Soup", savoryDish: "Toasted Cheese Panini", defaultDish: "Tomato Soup & Cheese Melt", dinePrice: 85, apps: { Grab: 99, Bolt: 95, "LINE MAN": 96 } },
-      { name: "Saigon Pho & Herb Bowl", tag: "Vietnamese Spot • 2.2 km", isFar: false, cuisine: "Vietnamese", soupyDish: "Aromatic Herb & Tofu Pho Soup", savoryDish: "Lemongrass Tofu Vermicelli", defaultDish: "Herb Pho & Tofu Bowl", dinePrice: 115, apps: { Grab: 135, Bolt: 129, "LINE MAN": 130 } },
-      { name: "Olive & Herb Mediterranean", tag: "Mediterranean Spot • 3.5 km", isFar: false, cuisine: "Mediterranean", soupyDish: "Lemon Lentil Soup", savoryDish: "Falafel & Hummus Pita Bowl", defaultDish: "Lemon Lentil Soup & Pita", dinePrice: 150, apps: { Grab: 175, Bolt: 168, "LINE MAN": 170 } },
-      { name: "Borscht & Pelmeni Corner", tag: "Russian Spot • 4.0 km", isFar: false, cuisine: "Russian", soupyDish: "Classic Beet & Herb Borscht Soup", savoryDish: "Savory Potato & Mushroom Pelmeni", defaultDish: "Borscht Soup & Dumplings", dinePrice: 155, apps: { Grab: 180, Bolt: 174, "LINE MAN": 175 } },
-      { name: "Himalayan Momo & Thukpa House", tag: "Nepali Spot • 3.0 km", isFar: false, cuisine: "Nepali", soupyDish: "Hot & Savory Vegetable Thukpa Soup", savoryDish: "Steamed Veggie Momo Dumplings", defaultDish: "Thukpa Noodle Soup & Momo", dinePrice: 110, apps: { Grab: 130, Bolt: 125, "LINE MAN": 128 } }
-    ];
-
-    const HOME_RECIPES = [
-      {
-        title: "Chinese Savory Hot & Sour Wonton / Tofu Soup",
-        cuisine: "Chinese",
-        baseCost: 1.8,
-        prep: "Cook time: 15 mins • Serves 2",
-        desc: "Warm, savory, and soothing Chinese broth with tofu, shiitake mushrooms, bamboo shoots, and white pepper.",
-        ingredients: ["200g firm tofu or wontons", "4 shiitake mushrooms, sliced", "1/2 cup bamboo shoots", "2 tbsp soy sauce + 1 tsp vinegar + white pepper", "Spring onions"],
-        steps: [
-          "Simmer 3 cups of vegetable or clear broth with sliced mushrooms and bamboo shoots for 6 minutes.",
-          "Add cubed tofu and season with soy sauce, a splash of rice vinegar, and white pepper.",
-          "Stir in a light cornstarch slurry for silky texture and top with spring onions."
-        ],
-        stores: {
-          tops: "Firm Tofu (฿25), Shiitake Mushrooms (฿45), Bamboo Shoots (฿38), Spring Onions (฿18)",
-          lotus: "Tofu Block (฿22), Fresh Mushrooms (฿39), Soy Sauce & Pepper (฿42)",
-          general: "Tofu or dumplings, mushrooms, soy sauce, vinegar, white pepper, spring onions"
-        }
-      },
-      {
-        title: "Chinese Ginger Scallion Savory Noodle Bowl",
-        cuisine: "Chinese",
-        baseCost: 1.6,
-        prep: "Cook time: 12 mins • Serves 1–2",
-        desc: "Fragrant Chinese noodles tossed in aromatic ginger-scallion oil with savory soy glaze.",
-        ingredients: ["150g wheat or egg noodles", "2 tbsp chopped scallions + 1 tbsp grated ginger", "1.5 tbsp soy sauce + 1 tsp sugar", "1.5 tbsp cooking oil"],
-        steps: [
-          "Boil noodles until tender, drain, and set aside.",
-          "Heat oil gently and sauté ginger and scallions until fragrant without burning.",
-          "Stir in soy sauce and sugar, then toss noodles until evenly coated."
-        ],
-        stores: {
-          tops: "Noodles (฿35), Ginger & Scallions (฿22), Soy Sauce (฿35)",
-          lotus: "Noodle Pack (฿30), Fresh Ginger & Scallions (฿20), Seasoning (฿32)",
-          general: "Noodles, fresh ginger, scallions, soy sauce"
-        }
-      },
-      {
-        title: "Crispy Tofu & Holy Basil Pad Kra Pao",
-        cuisine: "Thai",
-        baseCost: 1.5,
-        prep: "Cook time: 12 mins • Serves 2",
-        desc: "Classic Thai wok-fried holy basil with golden tofu cubes, garlic, chili, and steamed jasmine rice.",
-        ingredients: ["250g firm yellow or white tofu", "1 cup fresh holy basil leaves", "3 cloves garlic & 2 chilies", "1.5 tbsp soy sauce + 1/2 tsp sugar", "2 cups cooked jasmine rice"],
-        steps: [
-          "Pan-fry cubed tofu in 1 tbsp oil until golden and crisp.",
-          "Add crushed garlic and chilies; stir-fry 30 seconds.",
-          "Add soy sauce, sugar, and 2 tbsp water; toss well.",
-          "Fold in holy basil leaves until wilted and serve over hot jasmine rice."
-        ],
-        stores: {
-          tops: "Firm Tofu (฿25), Holy Basil & Chili pack (฿18), Jasmine Rice cup (฿20)",
-          lotus: "Tofu block (฿22), Fresh Thai Basil (฿15), Steamed Rice pack (฿18)",
-          general: "Firm tofu, fresh basil, garlic, chili, soy sauce, jasmine rice"
-        }
-      },
-      {
-        title: "15-Minute Paneer Bhurji & Toasted Paratha",
-        cuisine: "Indian",
-        baseCost: 2.2,
-        prep: "Cook time: 15 mins • Serves 2",
-        desc: "Scrambled spiced cottage cheese cooked with onions, tomatoes, turmeric, and green chilies.",
-        ingredients: ["200g Paneer (cottage cheese)", "1 onion & 1 tomato", "1 green chili & ginger", "Turmeric, cumin, garam masala", "2 whole-wheat parathas"],
-        steps: [
-          "Heat 1 tbsp oil in a pan and sizzle 1/2 tsp cumin seeds.",
-          "Sauté chopped onion, ginger, and green chili for 3 minutes.",
-          "Add chopped tomato, turmeric, and salt; cook until soft.",
-          "Crumble in paneer and garam masala; cook 3 minutes.",
-          "Toast parathas on a pan and serve hot."
-        ],
-        stores: {
-          tops: "Paneer (฿85 / 200g), Frozen Paratha pack (฿69), Onions & Tomatoes (฿35)",
-          lotus: "Cottage Cheese / Paneer (฿79), Whole-Wheat Roti/Paratha (฿65), Fresh Produce (฿30)",
-          general: "Fresh paneer or firm tofu, onions, tomatoes, basic spices, flatbreads"
-        }
-      },
-      {
-        title: "Gochujang Garlic Chili Noodles",
-        cuisine: "Korean",
-        baseCost: 1.6,
-        prep: "Cook time: 12 mins • Serves 1–2",
-        desc: "Springy noodles tossed in a glossy savory-spicy Korean chili garlic glaze with sesame.",
-        ingredients: ["1 pack ramen or wheat noodles", "1 tbsp gochujang chili paste", "1 tbsp soy sauce + 1 tsp sugar", "2 cloves minced garlic", "Sesame oil & green onions"],
-        steps: [
-          "Boil noodles until chewy; save 3 tbsp of cooking water.",
-          "Sauté minced garlic in sesame oil for 1 minute.",
-          "Stir in gochujang, soy sauce, sugar, and noodle water.",
-          "Toss drained noodles into the sauce for 1 minute and top with green onions."
-        ],
-        stores: {
-          tops: "Korean Ramen 4-pack (฿55), Gochujang tub (฿89), Garlic & Scallions (฿25)",
-          lotus: "Instant/Wheat Noodles (฿48), Korean Chili Sauce (฿85), Fresh Garlic (฿20)",
-          general: "Wheat/rice noodles, chili paste, soy sauce, garlic, green onions"
-        }
-      },
-      {
-        title: "Japanese Warm Udon & Miso Broth Bowl",
-        cuisine: "Japanese",
-        baseCost: 1.9,
-        prep: "Cook time: 12 mins • Serves 1–2",
-        desc: "Thick chewy udon noodles in a comforting savory dashi and miso broth with tofu and scallions.",
-        ingredients: ["1 pack udon noodles", "1.5 tbsp miso paste", "100g tofu cubes + chopped scallions", "2.5 cups hot water"],
-        steps: [
-          "Warm water and dissolve miso paste gently over low heat (do not boil hard).",
-          "Add udon noodles and tofu cubes for 3–4 minutes until hot.",
-          "Top with sliced scallions and serve immediately."
-        ],
-        stores: {
-          tops: "Udon Noodles (฿45), Miso Paste (฿79), Tofu & Scallions (฿40)",
-          lotus: "Udon Pack (฿42), Miso (฿75), Tofu (฿22)",
-          general: "Udon noodles, miso paste, tofu, scallions"
-        }
-      }
-    ];
-
-    const DEFAULT_WEEKLY_TIMETABLE = [
-      {
-        day: "Monday",
-        slots: {
-          breakfast: { text: "Chinese Savory Corn & Tofu Soup", isEatOut: false, recipeIdx: 0 },
-          lunch: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
-          dinner: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
-          snack: { text: "Steamed Veggie Dumplings", isEatOut: true, recipeIdx: 0 }
-        },
-        groceries: "Tofu, Mushrooms, Noodles, Ginger, Scallions, Soy Sauce"
-      },
-      {
-        day: "Tuesday",
-        slots: {
-          breakfast: { text: "Savory Scallion Pancake", isEatOut: false, recipeIdx: 1 },
-          lunch: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
-          dinner: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
-          snack: { text: "Warm Herbal Broth Cup", isEatOut: false, recipeIdx: 0 }
-        },
-        groceries: "Flour/Wraps, Scallions, Tofu, Bamboo Shoots"
-      },
-      {
-        day: "Wednesday",
-        slots: {
-          breakfast: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
-          lunch: { text: "Eat Out: Nearby Chinese Noodle & Soup Spot", isEatOut: true, recipeIdx: 0 },
-          dinner: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
-          snack: { text: "Iced Jasmine Tea", isEatOut: false, recipeIdx: 1 }
-        },
-        groceries: "Jasmine Tea, Noodles, Tofu, Mushrooms"
-      },
-      {
-        day: "Thursday",
-        slots: {
-          breakfast: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
-          lunch: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
-          dinner: { text: "Eat Out: Chinese Dumpling & Broth House", isEatOut: true, recipeIdx: 0 },
-          snack: { text: "Savory Steamed Buns", isEatOut: false, recipeIdx: 1 }
-        },
-        groceries: "Tofu, Ginger, Scallions, Soy Sauce"
-      },
-      {
-        day: "Friday",
-        slots: {
-          breakfast: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
-          lunch: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
-          dinner: { text: "Eat Out: Friday Night Chinese Soup & Wok Spot", isEatOut: true, recipeIdx: 0 },
-          snack: { text: "Hot Chinese Tea", isEatOut: false, recipeIdx: 0 }
-        },
-        groceries: "Mushrooms, Tofu, Noodles, Green Onions"
-      },
-      {
-        day: "Saturday",
-        slots: {
-          breakfast: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
-          lunch: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
-          dinner: { text: "Eat Out: Chinese Restaurant Treat on Maps", isEatOut: true, recipeIdx: 0 },
-          snack: { text: "Sweet Red Bean / Sesame Dessert", isEatOut: true, recipeIdx: 1 }
-        },
-        groceries: "Tofu, Ginger, Scallions, Soy Sauce, Sesame"
-      },
-      {
-        day: "Sunday",
-        slots: {
-          breakfast: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
-          lunch: { text: "Chinese Savory Hot & Sour Wonton / Tofu Soup", isEatOut: false, recipeIdx: 0 },
-          dinner: { text: "Chinese Ginger Scallion Savory Noodle Bowl", isEatOut: false, recipeIdx: 1 },
-          snack: { text: "Warm Broth & Crackers", isEatOut: false, recipeIdx: 0 }
-        },
-        groceries: "Noodles, Tofu, Broth Base, Scallions"
-      }
-    ];
-
-    /* COMPREHENSIVE GLOBAL TRANSLATION DICTIONARY FOR ALL 22+ LANGUAGES */
-    const TERM_TRANSLATIONS = {
-      "th-TH": {
-        "No Restrictions": "ทานได้ทุกอย่าง ไม่มีข้อจำกัด", "Vegetarian": "มังสวิรัติ ไม่ทานเนื้อสัตว์", "Vegan": "วีแกน ไม่ทานเนื้อสัตว์ นม และไข่",
-        "Halal": "อาหารฮาลาล", "No Beef": "ไม่ทานเนื้อวัว", "No Pork": "ไม่ทานเนื้อหมู", "Gluten-Free": "แพ้กลูเตน งดแป้งสาลี", "Dairy-Free": "ไม่ทานนม เนย",
-        "Seafood / Shellfish": "แพ้อาหารทะเล กุ้ง หอย ปู ปลาหมึก", "Fish": "แพ้ปลา", "Peanuts": "แพ้ถั่วลิสง", "Tree Nuts": "แพ้ถั่วเปลือกแข็ง",
-        "Dairy / Lactose": "แพ้นมวัวและแลคโตส", "Eggs": "แพ้ไข่", "Soy": "แพ้ถั่วเหลือง", "Wheat / Gluten": "แพ้แป้งสาลี", "Sesame": "แพ้งา",
-        "No Spice": "ไม่เผ็ดเลย", "A Little Spicy": "เผ็ดน้อย", "Medium Heat": "เผ็ดปานกลาง", "Extra Spicy": "เผ็ดมาก"
-      },
-      "zh-CN": {
-        "No Restrictions": "无饮食限制", "Vegetarian": "素食主义者（不吃肉和海鲜）", "Vegan": "纯素食（不含蛋奶和肉类）",
-        "Halal": "清真食品", "No Beef": "不吃牛肉", "No Pork": "不吃猪肉", "Gluten-Free": "无麸质饮食", "Dairy-Free": "不含乳制品",
-        "Seafood / Shellfish": "海鲜及贝类过敏", "Fish": "鱼类过敏", "Peanuts": "花生过敏", "Tree Nuts": "坚果过敏",
-        "Dairy / Lactose": "乳制品过敏", "Eggs": "鸡蛋过敏", "Soy": "大豆过敏", "Wheat / Gluten": "小麦麸质过敏", "Sesame": "芝麻过敏",
-        "No Spice": "完全不辣", "A Little Spicy": "微辣", "Medium Heat": "中辣", "Extra Spicy": "特辣"
-      },
-      "ja-JP": {
-        "No Restrictions": "食事制限はありません", "Vegetarian": "ベジタリアン（肉・魚なし）", "Vegan": "ヴィーガン（動物性食品なし）",
-        "Halal": "ハラール料理", "No Beef": "牛肉なし", "No Pork": "豚肉なし", "Gluten-Free": "グルテンフリー", "Dairy-Free": "乳製品なし",
-        "Seafood / Shellfish": "甲殻類・魚介類アレルギー", "Fish": "魚アレルギー", "Peanuts": "ピーナッツアレルギー", "Tree Nuts": "ナッツ類アレルギー",
-        "Dairy / Lactose": "乳製品アレルギー", "Eggs": "卵アレルギー", "Soy": "大豆アレルギー", "Wheat / Gluten": "小麦アレルギー", "Sesame": "ごまアレルギー",
-        "No Spice": "辛さなし", "A Little Spicy": "小辛", "Medium Heat": "中辛", "Extra Spicy": "激辛"
-      },
-      "ko-KR": {
-        "No Restrictions": "식단 제한 없음", "Vegetarian": "채식주의자 (고기 및 생선 제외)", "Vegan": "비건 (모든 동물성 식품 제외)",
-        "Halal": "할랄 음식", "No Beef": "소고기 제외", "No Pork": "돼지고기 제외", "Gluten-Free": "글루텐 프리", "Dairy-Free": "유제품 제외",
-        "Seafood / Shellfish": "해산물 및 갑각류 알레르기", "Fish": "생선 알레르기", "Peanuts": "땅콩 알레르기", "Tree Nuts": "견과류 알레르기",
-        "Dairy / Lactose": "유제품 알레르기", "Eggs": "달걀 알레르기", "Soy": "대두 알레르기", "Wheat / Gluten": "밀가루 알레르기", "Sesame": "참깨 알레르기",
-        "No Spice": "안 맵게 해주세요", "A Little Spicy": "약간 맵게", "Medium Heat": "보통 맵기", "Extra Spicy": "아주 맵게"
-      },
-      "ar-SA": {
-        "No Restrictions": "لا توجد قيود غذائية", "Vegetarian": "نباتي (بدون لحوم أو أسماك)", "Vegan": "نباتي صرف (بدون منتجات حيوانية)",
-        "Halal": "طعام حلال", "No Beef": "بدون لحم بقري", "No Pork": "بدون لحم خنزير", "Gluten-Free": "خالي من الغلوتين", "Dairy-Free": "خالي من الألبان",
-        "Seafood / Shellfish": "حساسية من المأكولات البحرية", "Fish": "حساسية من السمك", "Peanuts": "حساسية من الفول السوداني", "Tree Nuts": "حساسية من المكسرات",
-        "Dairy / Lactose": "حساسية من الحليب واللاكتوز", "Eggs": "حساسية من البيض", "Soy": "حساسية من الصويا", "Wheat / Gluten": "حساسية من القمح", "Sesame": "حساسية من السمسم",
-        "No Spice": "بدون فلفل حار", "A Little Spicy": "حار قليلاً", "Medium Heat": "متوسط الحرارة", "Extra Spicy": "حار جداً"
-      },
-      "fr-FR": {
-        "No Restrictions": "Aucune restriction", "Vegetarian": "Végétarien (sans viande ni poisson)", "Vegan": "Végétalien (sans produits animaux)",
-        "Halal": "Halal", "No Beef": "Sans bœuf", "No Pork": "Sans porc", "Gluten-Free": "Sans gluten", "Dairy-Free": "Sans produits laitiers",
-        "Seafood / Shellfish": "Allergie aux fruits de mer", "Fish": "Allergie au poisson", "Peanuts": "Allergie aux arachides", "Tree Nuts": "Allergie aux fruits à coque",
-        "Dairy / Lactose": "Allergie au lactose", "Eggs": "Allergie aux œufs", "Soy": "Allergie au soja", "Wheat / Gluten": "Allergie au blé", "Sesame": "Allergie au sésame",
-        "No Spice": "Pas épicé", "A Little Spicy": "Un peu épicé", "Medium Heat": "Moyennement épicé", "Extra Spicy": "Très épicé"
-      },
-      "es-ES": {
-        "No Restrictions": "Sin restricciones", "Vegetarian": "Vegetariano (sin carne ni pescado)", "Vegan": "Vegano (sin productos animales)",
-        "Halal": "Halal", "No Beef": "Sin carne de res", "No Pork": "Sin cerdo", "Gluten-Free": "Sin gluten", "Dairy-Free": "Sin lácteos",
-        "Seafood / Shellfish": "Alergia a los mariscos", "Fish": "Alergia al pescado", "Peanuts": "Alergia al cacahuete", "Tree Nuts": "Alergia a los frutos secos",
-        "Dairy / Lactose": "Intolerancia a la lactosa", "Eggs": "Alergia al huevo", "Soy": "Alergia a la soja", "Wheat / Gluten": "Alergia al trigo", "Sesame": "Alergia al sésamo",
-        "No Spice": "Sin picante", "A Little Spicy": "Un poco picante", "Medium Heat": "Picante medio", "Extra Spicy": "Muy picante"
-      },
-      "hi-IN": {
-        "No Restrictions": "कोई आहार प्रतिबंध नहीं", "Vegetarian": "शाकाहारी (मांस और अंडा नहीं)", "Vegan": "वीगन (दूध और मांस उत्पाद नहीं)",
-        "Halal": "हलाल भोजन", "No Beef": "बीफ मना है", "No Pork": "पोर्क मना है", "Gluten-Free": "ग्लूटेन-मुक्त", "Dairy-Free": "डेयरी उत्पाद मना हैं",
-        "Seafood / Shellfish": "समुद्री भोजन से एलर्जी है", "Fish": "मछली से एलर्जी है", "Peanuts": "मूंगफली से एलर्जी है", "Tree Nuts": "मेवे से एलर्जी है",
-        "Dairy / Lactose": "दूध से एलर्जी है", "Eggs": "अंडे से एलर्जी है", "Soy": "सोया से एलर्जी है", "Wheat / Gluten": "गेहूं से एलर्जी है", "Sesame": "तिल से एलर्जी है",
-        "No Spice": "बिल्कुल तीखा नहीं", "A Little Spicy": "हल्का तीखा", "Medium Heat": "मध्यम तीखा", "Extra Spicy": "बहुत तीखा"
-      },
-      "ru-RU": {
-        "No Restrictions": "Без ограничений", "Vegetarian": "Вегетарианское (без мяса и рыбы)", "Vegan": "Веганское (без животных продуктов)",
-        "Halal": "Халяль", "No Beef": "Без говядины", "No Pork": "Без свинины", "Gluten-Free": "Без глютена", "Dairy-Free": "Без молочных продуктов",
-        "Seafood / Shellfish": "Аллергия на морепродукты", "Fish": "Аллергия на рыбу", "Peanuts": "Аллергия на арахис", "Tree Nuts": "Аллергия на орехи",
-        "Dairy / Lactose": "Аллергия на молоко", "Eggs": "Аллергия на яйца", "Soy": "Аллергия на сою", "Wheat / Gluten": "Аллергия на пшеницу", "Sesame": "Аллергия на кунжут",
-        "No Spice": "Совсем не острое", "A Little Spicy": "Немного острое", "Medium Heat": "Средней остроты", "Extra Spicy": "Очень острое"
-      },
-      "vi-VN": {
-        "No Restrictions": "Không kiêng cữ", "Vegetarian": "Ăn chay (không thịt cá)", "Vegan": "Thuần chay (không trứng sữa)",
-        "Halal": "Đồ ăn Halal", "No Beef": "Không ăn thịt bò", "No Pork": "Không ăn thịt heo", "Gluten-Free": "Không chứa Gluten", "Dairy-Free": "Không chứa sữa",
-        "Seafood / Shellfish": "Dị ứng hải sản", "Fish": "Dị ứng cá", "Peanuts": "Dị ứng đậu phộng", "Tree Nuts": "Dị ứng các loại hạt",
-        "Dairy / Lactose": "Dị ứng sữa", "Eggs": "Dị ứng trứng", "Soy": "Dị ứng đậu nành", "Wheat / Gluten": "Dị ứng lúa mì", "Sesame": "Dị ứng mè",
-        "No Spice": "Không cay", "A Little Spicy": "Cay nhẹ", "Medium Heat": "Cay vừa", "Extra Spicy": "Cay nhiều"
-      },
-      "de-DE": {
-        "No Restrictions": "Keine Einschränkungen", "Vegetarian": "Vegetarisch", "Vegan": "Vegan",
-        "Halal": "Halal", "No Beef": "Kein Rindfleisch", "No Pork": "Kein Schweinefleisch", "Gluten-Free": "Glutenfrei", "Dairy-Free": "Laktosefrei",
-        "Seafood / Shellfish": "Meeresfrüchte-Allergie", "Fish": "Fischallergie", "Peanuts": "Erdnussallergie", "Tree Nuts": "Nussallergie",
-        "Dairy / Lactose": "Milchallergie", "Eggs": "Eierallergie", "Soy": "Sojaallergie", "Wheat / Gluten": "Weizenallergie", "Sesame": "Sesamallergie",
-        "No Spice": "Nicht scharf", "A Little Spicy": "Leicht scharf", "Medium Heat": "Mittelscharf", "Extra Spicy": "Sehr scharf"
-      }
-    };
-
-    const COOK_CARD_HEADERS = {
-      "th-TH": { greet: "สวัสดีครับ รบกวนช่วยดูข้อจำกัดด้านอาหารนี้ก่อนทำอาหารด้วยนะครับ", diet: "ข้อจำกัดอาหาร", allergy: "แพ้อาหาร (ห้ามใส่)", spice: "ระดับความเผ็ด", thanks: "ขอบคุณมากๆ ครับ" },
-      "en-US": { greet: "Hello! Please check my dietary and allergy requirements before preparing my food.", diet: "Dietary Rules", allergy: "Allergies (Strictly Avoid)", spice: "Preferred Spice Level", thanks: "Thank you very much for your help!" },
-      "zh-CN": { greet: "你好！做菜前请帮我看一下我的饮食和过敏要求：", diet: "饮食规则", allergy: "食物过敏（请勿添加）", spice: "辣度要求", thanks: "非常感谢！" },
-      "ja-JP": { greet: "こんにちは。調理の前に私の食事制限とアレルギーを確認してください。", diet: "食事制限", allergy: "アレルギー（使用禁止）", spice: "辛さの希望", thanks: "ご協力ありがとうございます。" },
-      "ko-KR": { greet: "안녕하세요. 조리하기 전에 제 식단 제한과 알레르기 사항을 확인해 주세요.", diet: "식단 규칙", allergy: "알레르기 (절대 넣지 마세요)", spice: "맵기 정도", thanks: "도와주셔서 감사합니다." },
-      "ar-SA": { greet: "مرحباً، يرجى التحقق من قيودي الغذائية والحساسية قبل تحضير طعامي.", diet: "القواعد الغذائية", allergy: "الحساسية (يرجى تجنبها تماماً)", spice: "مستوى الحرارة", thanks: "شكراً جزيلاً لمساعدتكم." },
-      "fr-FR": { greet: "Bonjour, veuillez vérifier mes restrictions alimentaires et allergies avant de préparer mon repas.", diet: "Régime alimentaire", allergy: "Allergies (à éviter strictement)", spice: "Niveau d'épices", thanks: "Merci beaucoup pour votre aide !" },
-      "es-ES": { greet: "Hola, por favor revise mis restricciones dietéticas y alergias antes de preparar mi comida.", diet: "Reglas dietéticas", allergy: "Alergias (evitar estrictamente)", spice: "Nivel de picante", thanks: "¡Muchas gracias por su ayuda!" },
-      "hi-IN": { greet: "नमस्ते! कृपया खाना बनाने से पहले मेरी आहार और एलर्जी की जानकारी देख लें।", diet: "आहार नियम", allergy: "एलर्जी (कृपया न डालें)", spice: "मसाले का स्तर", thanks: "आपकी मदद के लिए बहुत धन्यवाद।" },
-      "kn-IN": { greet: "ನಮಸ್ಕಾರ! ದಯವಿಟ್ಟು ಅಡುಗೆ ಮಾಡುವ ಮೊದಲು ನನ್ನ ಆಹಾರ ಮತ್ತು ಅಲರ್ಜಿ ನಿಯಮಗಳನ್ನು ನೋಡಿ.", diet: "ಆಹಾರ ನಿಯಮಗಳು", allergy: "ಅಲರ್ಜಿಗಳು (ಬಳಸಬೇಡಿ)", spice: "ಖಾರದ ಮಟ್ಟ", thanks: "ನಿಮ್ಮ ಸಹಾಯಕ್ಕೆ ತುಂಬಾ ಧನ್ಯವಾದಗಳು." },
-      "ta-IN": { greet: "வணக்கம்! உணவு தயாரிப்பதற்கு முன் எனது உணவு மற்றும் ஒவ்வாமை விதிகளைப் பார்க்கவும்.", diet: "உணவு விதிகள்", allergy: "ஒவ்வாமை (தவிர்க்கவும்)", spice: "காரத்தின் அளவு", thanks: "உங்கள் உதவிக்கு மிக்க நன்றி." },
-      "bn-BD": { greet: "নমস্কার! খাবার তৈরির আগে অনুগ্রহ করে আমার খাদ্য ও অ্যালার্জির নিয়মগুলো দেখে নিন।", diet: "খাদ্য নিয়ম", allergy: "অ্যালার্জি (এড়িয়ে চলুন)", spice: "ঝালের মাত্রা", thanks: "আপনার সাহায্যের জন্য অনেক ধন্যবাদ।" },
-      "ne-NP": { greet: "नमस्ते! कृपया खाना बनाउनु अघि मेरो आहार र एलर्जी सम्बन्धी नियमहरू हेर्नुहोस्।", diet: "आहार नियमहरू", allergy: "एलर्जी (नहाल्नुहोस्)", spice: "पिरोको स्तर", thanks: "तपाईंको सहयोगको लागि धेरै धन्यवाद।" },
-      "ru-RU": { greet: "Здравствуйте! Пожалуйста, проверьте мои пищевые ограничения и аллергии перед приготовлением еды.", diet: "Пищевые правила", allergy: "Аллергии (строго исключить)", spice: "Уровень остроты", thanks: "Большое спасибо за вашу помощь!" },
-      "vi-VN": { greet: "Xin chào! Vui lòng kiểm tra yêu cầu ăn uống và dị ứng của tôi trước khi nấu ăn.", diet: "Quy định ăn uống", allergy: "Dị ứng (tránh tuyệt đối)", spice: "Mức độ cay", thanks: "Cảm ơn bạn rất nhiều!" },
-      "ms-MY": { greet: "Helo! Sila semak pantang larang makanan dan alahan saya sebelum menyediakan makanan.", diet: "Peraturan Pemakanan", allergy: "Alahan (Sila elakkan)", spice: "Tahap Kepedasan", thanks: "Terima kasih banyak atas bantuan anda!" },
-      "id-ID": { greet: "Halo! Harap periksa aturan makan dan alergi saya sebelum menyiapkan makanan.", diet: "Aturan Makan", allergy: "Alergi (Harap hindari)", spice: "Tingkat Pedas", thanks: "Terima kasih banyak atas bantuannya!" },
-      "tl-PH": { greet: "Kumusta! Pakisuri ang aking mga dietary rules at allergy bago ihanda ang aking pagkain.", diet: "Mga Patakaran sa Pagkain", allergy: "Allergies (Iwasan)", spice: "Antas ng Anghang", thanks: "Maraming salamat sa iyong tulong!" },
-      "de-DE": { greet: "Hallo! Bitte beachten Sie meine Ernährungsregeln und Allergien vor der Zubereitung.", diet: "Ernährungsregeln", allergy: "Allergien (streng vermeiden)", spice: "Schärfegrad", thanks: "Vielen Dank für Ihre Hilfe!" },
-      "it-IT": { greet: "Ciao! Controlla le mie restrizioni alimentari e allergie prima di preparare il cibo.", diet: "Regole alimentari", allergy: "Allergie (da evitare)", spice: "Livello di piccantezza", thanks: "Grazie mille per il tuo aiuto!" },
-      "pt-PT": { greet: "Olá! Por favor, verifique minhas restrições alimentares e alergias antes de preparar a comida.", diet: "Regras alimentares", allergy: "Alergias (evitar)", spice: "Nível de picante", thanks: "Muito obrigado pela sua ajuda!" },
-      "tr-TR": { greet: "Merhaba! Yemeğimi hazırlamadan önce lütfen diyet kurallarımı ve alerjilerimi kontrol edin.", diet: "Diyet Kuralları", allergy: "Alerjiler (Kesinlikle kaçının)", spice: "Acı Seviyesi", thanks: "Yardımınız için çok teşekkür ederim!" }
-    };
-
-    const COMMON_PHRASES = {
-      "i want ice": {
-        "th-TH": "ขอน้ำแข็งหน่อยครับ", "zh-CN": "我想要冰块", "ja-JP": "氷をください", "ko-KR": "얼음 주세요",
-        "ar-SA": "أريد ثلج من فضلك", "fr-FR": "Je voudrais de la glace", "es-ES": "Quiero hielo por favor",
-        "hi-IN": "मुझे बर्फ चाहिए", "ru-RU": "Мне нужен лёд", "vi-VN": "Cho tôi xin đá"
-      },
-      "no seafood": {
-        "th-TH": "ไม่ใส่อาหารทะเลครับ แพ้อาหารทะเล", "zh-CN": "不要放海鲜，我对海鲜过敏", "ja-JP": "魚介類抜きでお願いします",
-        "ar-SA": "بدون مأكولات بحرية، لدي حساسية", "fr-FR": "Sans fruits de mer, je suis allergique", "es-ES": "Sin mariscos, soy alérgico",
-        "hi-IN": "समुद्री भोजन मत डालिए, मुझे एलर्जी है"
-      }
-    };
-
-    let state = {
-      user: null,
-      budget: 500,
-      currency: "฿",
-      planName: "Free Plan",
-      cravings: ["Savory"],
-      cuisines: ["Any Cuisine"],
-      missingHome: "",
-      mealCategories: ["Main Meal"],
-      dishFormats: ["Any Format"],
-      customDish: "",
-      diets: ["No Restrictions"],
-      allergies: ["None"],
-      spice: "A Little Spicy",
-      mode: "eatout",
-      city: "",
-      coords: null,
-      liveOsmRestaurants: [],
-      weeklyTimetable: JSON.parse(JSON.stringify(DEFAULT_WEEKLY_TIMETABLE))
-    };
-
-    let activeAudioPlayer = null;
-    let isSpeechPaused = false;
-
-    function loadSavedProgress() {
-      try {
-        const saved = localStorage.getItem("hangryhelp_state_v4");
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state = { ...state, ...parsed };
-        }
-      } catch (e) {}
-    }
-
-    function saveProgress() {
-      try {
-        localStorage.setItem("hangryhelp_state_v4", JSON.stringify(state));
-      } catch (e) {}
-    }
-
-    function hideHeroBannerOnceStarted() {
-      const hero = document.getElementById("heroBanner");
-      if (hero) hero.classList.add("hidden");
-    }
-
-    function returnHome() {
-      switchView("wizardView");
-      goToStep(1);
-      document.getElementById("heroBanner").classList.remove("hidden");
-    }
-
-    function init() {
-      loadSavedProgress();
-      renderChips("cravingChips", CRAVINGS, "cravings", true);
-      renderChips("cuisineChips", CUISINES, "cuisines", true);
-      renderChips("mealCategoryChips", MEAL_CATEGORIES, "mealCategories", true);
-      renderChips("dishFormatChips", DISH_FORMATS, "dishFormats", true);
-      renderChips("dietChips", DIET_RULES, "diets", true);
-      renderChips("allergyChips", ALLERGY_OPTIONS, "allergies", true, "allergy-selected");
-      renderChips("spiceChips", SPICE_LEVELS, "spice", false);
-
-      document.getElementById("budgetDisplay").textContent = state.budget;
-      document.getElementById("currencySelect").value = state.currency;
-      updateCurrencyUI();
-      updateAuthUI();
-      if (state.city) {
-        setLiveLocation(state.city);
-        document.getElementById("startupLocationModal").classList.add("hidden");
-      }
-      updateSpiceVisibility();
-      renderCookCard();
-
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.getVoices();
-        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-      }
-    }
-
-    function resetChoices() {
-      state.cravings = ["Savory"];
-      state.cuisines = ["Any Cuisine"];
-      state.missingHome = "";
-      state.mealCategories = ["Main Meal"];
-      state.dishFormats = ["Any Format"];
-      state.customDish = "";
-      state.diets = ["No Restrictions"];
-      state.allergies = ["None"];
-      state.spice = "A Little Spicy";
-      document.getElementById("missingHomeInput").value = "";
-      document.getElementById("customDishInput").value = "";
-      saveProgress();
-      init();
-    }
-
-    function updateMissingHome(val) {
-      hideHeroBannerOnceStarted();
-      state.missingHome = val.trim();
-      saveProgress();
-    }
-
-    function updateCustomDish(val) {
-      hideHeroBannerOnceStarted();
-      state.customDish = val.trim();
-      saveProgress();
-    }
-
-    function updateSpiceVisibility() {
-      const onlySweets = state.mealCategories.length > 0 && state.mealCategories.every(m => SWEET_ONLY_CATEGORIES.includes(m));
-      document.getElementById("spiceSectionWrapper").classList.toggle("hidden", onlySweets);
-      document.getElementById("sweetSpiceNote").classList.toggle("hidden", !onlySweets);
-    }
-
-    function renderChips(containerId, items, stateKey, isMulti, selectedClass = "selected") {
-      const container = document.getElementById(containerId);
-      container.innerHTML = "";
-      items.forEach(item => {
-        const div = document.createElement("div");
-        const isSelected = isMulti ? state[stateKey].includes(item) : state[stateKey] === item;
-        const activeClass = (item === "None" || item === "No Restrictions") ? "selected" : selectedClass;
-        div.className = "chip" + (isSelected ? " " + activeClass : "");
-        div.textContent = item;
-        div.onclick = () => {
-          hideHeroBannerOnceStarted();
-          if (isMulti) {
-            const resetTokens = ["No Restrictions", "Any Cuisine", "Any Format", "None"];
-            if (resetTokens.includes(item)) {
-              state[stateKey] = [item];
-            } else {
-              state[stateKey] = state[stateKey].filter(x => !resetTokens.includes(x));
-              if (state[stateKey].includes(item)) {
-                state[stateKey] = state[stateKey].filter(x => x !== item);
-              } else {
-                state[stateKey].push(item);
-              }
-              if (state[stateKey].length === 0) {
-                state[stateKey] = [items[0]];
-              }
-            }
-          } else {
-            state[stateKey] = item;
-          }
-          renderChips(containerId, items, stateKey, isMulti, selectedClass);
-          if (stateKey === "mealCategories") updateSpiceVisibility();
-          saveProgress();
-        };
-        container.appendChild(div);
-      });
-    }
-
-    function inferCurrencyFromLocationText(text) {
-      const t = text.toLowerCase();
-      if (t.includes("singapore") || t.includes("marina bay") || t.includes("orchard") || t.includes("jurong") || t.includes("changi")) return "S$";
-      if (t.includes("thailand") || t.includes("bangkok") || t.includes("bang bo") || t.includes("bang sao thong") || t.includes("samut prakan") || t.includes("assumption")) return "฿";
-      if (t.includes("india") || t.includes("mysore") || t.includes("karnataka") || t.includes("bengaluru") || t.includes("delhi") || t.includes("mumbai") || t.includes("patna")) return "₹";
-      if (t.includes("nepal") || t.includes("kathmandu")) return "₨";
-      if (t.includes("japan") || t.includes("tokyo") || t.includes("osaka")) return "¥";
-      if (t.includes("korea") || t.includes("seoul")) return "₩";
-      if (t.includes("vietnam") || t.includes("ho chi minh") || t.includes("hanoi")) return "₫";
-      if (t.includes("uk") || t.includes("london") || t.includes("united kingdom")) return "£";
-      if (t.includes("france") || t.includes("germany") || t.includes("italy") || t.includes("spain") || t.includes("europe")) return "€";
-      if (t.includes("usa") || t.includes("united states") || t.includes("new york") || t.includes("california")) return "$";
-      return null;
-    }
-
-    function detectCurrencyFromCountryCode(cc) {
-      const map = {
-        sg: "S$", th: "฿", in: "₹", np: "₨", us: "$",
-        jp: "¥", kr: "₩", vn: "₫", gb: "£",
-        de: "€", fr: "€", it: "€", es: "€", nl: "€"
-      };
-      return map[cc] || "$";
-    }
-
-    async function fetchLiveOsmRestaurants(lat, lng) {
-      try {
-        const query = `[out:json][timeout:6];(node["amenity"~"restaurant|cafe|fast_food"](around:3500,${lat},${lng}););out body 12;`;
-        const resp = await fetch("https://overpass-api.de/api/interpreter", {
-          method: "POST",
-          body: query
-        });
-        const data = await resp.json();
-        if (data && Array.isArray(data.elements)) {
-          state.liveOsmRestaurants = data.elements
-            .filter(el => el.tags && el.tags.name)
-            .slice(0, 12)
-            .map((el, idx) => ({
-              name: el.tags.name,
-              tag: idx < 9 ? "Verified Nearby Spot • Within 3.5 km" : "Area Favorite • ~3.5 km",
-              isFar: idx >= 9,
-              cuisine: el.tags.cuisine ? el.tags.cuisine.split(";")[0] : "Local"
-            }));
-          saveProgress();
-        }
-      } catch (e) {}
-    }
-
-    function setLiveLocation(locString, explicitCurrency) {
-      if (!locString || !locString.trim()) return;
-      state.city = locString.trim();
-      document.getElementById("locationDisplay").textContent = "Pinpoint: " + state.city;
-      document.getElementById("step6DetectedLabel").textContent = "Pinpoint Confirmed: " + state.city;
-      document.getElementById("step6LocationInput").value = state.city;
-      document.getElementById("startupLocationInput").value = state.city;
-
-      const matchedCurr = explicitCurrency || inferCurrencyFromLocationText(state.city);
-      if (matchedCurr) {
-        state.currency = matchedCurr;
-        document.getElementById("currencySelect").value = matchedCurr;
-        updateCurrencyUI();
-      }
-      saveProgress();
-    }
-
-    async function detectGPS(fromStartupModal = false) {
-      const locText = document.getElementById("locationDisplay");
-      const startupNote = document.getElementById("startupStatusText");
-      if (!navigator.geolocation) {
-        alert("Geolocation is not supported by your browser. Please type your pinpoint location.");
-        return;
-      }
-      locText.textContent = "Pinpoint: Acquiring high-accuracy GPS...";
-      if (startupNote) startupNote.textContent = "Locking onto your exact GPS coordinates...";
-
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const { latitude, longitude } = pos.coords;
-          state.coords = { lat: latitude, lng: longitude };
-          fetchLiveOsmRestaurants(latitude, longitude);
-          try {
-            const resp = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&zoom=18&addressdetails=1`,
-              { headers: { "Accept-Language": "en" } }
-            );
-            const data = await resp.json();
-            const addr = data.address || {};
-            const cc = (addr.country_code || "").toLowerCase();
-
-            const landmark = addr.university || addr.building || addr.mall || addr.amenity || addr.dormitory || "";
-            const street = [addr.house_number, addr.road].filter(Boolean).join(" ");
-            const neighborhood = addr.neighbourhood || addr.suburb || addr.quarter || "";
-            const city = addr.city || addr.town || addr.village || addr.city_district || addr.district || "";
-            const country = addr.country || "";
-
-            const parts = [landmark, street, neighborhood, city, country].filter(Boolean);
-            const uniqueParts = [...new Set(parts)];
-            const pinpointLabel = uniqueParts.length > 0
-              ? `${uniqueParts.join(", ")} (${latitude.toFixed(5)}, ${longitude.toFixed(5)})`
-              : `${data.display_name} (${latitude.toFixed(5)}, ${longitude.toFixed(5)})`;
-
-            const detectedCurr = detectCurrencyFromCountryCode(cc);
-            setLiveLocation(pinpointLabel, detectedCurr);
-
-            if (fromStartupModal) closeStartupModal();
-          } catch (e) {
-            setLiveLocation(`GPS Pinpoint (${latitude.toFixed(5)}, ${longitude.toFixed(5)})`);
-            if (fromStartupModal) closeStartupModal();
-          }
-        },
-        () => {
-          locText.textContent = "Pinpoint: GPS blocked — enter location manually.";
-          if (startupNote) startupNote.textContent = "Location permission blocked — type your exact place above.";
-        },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-      );
-    }
-
-    function applyStartupManualLocation() {
-      const val = document.getElementById("startupLocationInput").value;
-      if (!val.trim()) return;
-      state.coords = null;
-      state.liveOsmRestaurants = [];
-      setLiveLocation(val);
-      closeStartupModal();
-    }
-
-    function openStartupLocationModal() {
-      document.getElementById("startupLocationModal").classList.remove("hidden");
-    }
-
-    function closeStartupModal(event) {
-      if (!event || event.target.id === "startupLocationModal") {
-        document.getElementById("startupLocationModal").classList.add("hidden");
-      }
-    }
-
-    function manualCurrencyChange() {
-      state.currency = document.getElementById("currencySelect").value;
-      updateCurrencyUI();
-      saveProgress();
-    }
-
-    function updateBudget() {
-      const val = parseFloat(document.getElementById("budgetInput").value);
-      if (!isNaN(val) && val > 0) {
-        state.budget = val;
-        document.getElementById("budgetDisplay").textContent = val;
-        saveProgress();
-      }
-    }
-
-    function getCurrencyMultiplier() {
-      const c = state.currency;
-      if (c === "฿") return 35;
-      if (c === "S$") return 1.35;
-      if (c === "¥") return 150;
-      if (c === "₹") return 85;
-      if (c === "₨") return 133;
-      if (c === "₩") return 1350;
-      if (c === "₫") return 25000;
-      return 1;
-    }
-
-    function updateCurrencyUI() {
-      document.getElementById("currencySymbol").textContent = state.currency;
-      document.querySelectorAll(".curr").forEach(el => el.textContent = state.currency);
-    }
-
-    function selectMode(mode) {
-      state.mode = mode;
-      document.querySelectorAll(".option-card").forEach(el => el.classList.remove("selected"));
-      document.getElementById("mode-" + mode).classList.add("selected");
-      saveProgress();
-    }
-
-    function goToStep(stepNumber) {
-      if (stepNumber > 1) hideHeroBannerOnceStarted();
-      const safeStep = Math.max(1, Math.min(6, stepNumber));
-      document.querySelectorAll(".wizard-step").forEach(el => el.classList.add("hidden"));
-      document.getElementById("step" + safeStep).classList.remove("hidden");
-    }
-
-    function proceedFromPlanMode() {
-      if (state.city && state.city.trim() !== "") {
-        showResults();
-      } else {
-        goToStep(6);
-      }
-    }
-
-    /* STRICT CUISINE FILTERING LOGIC */
-    function getSelectedCuisines() {
-      if (state.missingHome) {
-        return [state.missingHome];
-      }
-      if (state.cuisines.includes("Any Cuisine")) {
-        return [];
-      }
-      return state.cuisines;
-    }
-
-    function pickDishForCravings(rest) {
-      const wantsSoupy = state.cravings.some(c => c.toLowerCase().includes("soup") || c.toLowerCase().includes("warm"));
-      const wantsSavory = state.cravings.some(c => c.toLowerCase().includes("savory") || c.toLowerCase().includes("umami"));
-      let baseDish = rest.defaultDish;
-      if (wantsSoupy && rest.soupyDish) {
-        baseDish = rest.soupyDish;
-      } else if (wantsSavory && rest.savoryDish) {
-        baseDish = rest.savoryDish;
-      }
-      if (state.customDish) {
-        return `${state.customDish} (${baseDish})`;
-      }
-      return baseDish;
-    }
-
-    function buildStrictCuisineRestaurants(activeLocation) {
-      const selectedCuisines = getSelectedCuisines();
-      const curr = state.currency;
-      const mult = getCurrencyMultiplier();
-
-      // If user picked specific cuisine(s), strictly filter catalog to ONLY those cuisines
-      let matches = [];
-      if (selectedCuisines.length > 0) {
-        matches = RESTAURANT_CATALOG.filter(r =>
-          selectedCuisines.some(sc => r.cuisine.toLowerCase() === sc.toLowerCase())
-        );
-
-        // If user typed a custom "Missing Home" cuisine not in catalog, generate matching spots for that exact cuisine
-        if (matches.length === 0) {
-          const customC = selectedCuisines[0];
-          const craveText = state.cravings.slice(0, 2).join(" & ");
-          matches = Array.from({ length: 10 }, (_, idx) => {
-            const isFar = idx >= 7;
-            const base = Math.round((2.4 + (idx % 4) * 0.8) * mult);
-            return {
-              name: `${customC} Kitchen & Bowl ${idx + 1} (${activeLocation.split(",")[0]})`,
-              tag: isFar ? `Worth-the-Trip ${customC} • ~12 km` : `Nearby ${customC} • ${(0.5 + idx * 0.4).toFixed(1)} km`,
-              isFar,
-              cuisine: customC,
-              defaultDish: `${craveText} ${customC} Signature Dish`,
-              dinePrice: base,
-              apps: { Grab: Math.round(base * 1.15), Bolt: Math.round(base * 1.10), "LINE MAN": Math.round(base * 1.12) }
-            };
-          });
-        }
-      } else {
-        // Only when "Any Cuisine" is chosen do we show mixed cuisines
-        matches = RESTAURANT_CATALOG.slice(0, 12);
-      }
-
-      return matches.map(r => ({
-        ...r,
-        displayDish: pickDishForCravings(r),
-        why: `100% ${r.cuisine} cuisine matching your ${state.cravings.join(", ")} cravings${state.diets.includes("No Restrictions") ? "" : " and " + state.diets.join(", ") + " diet"}.`
-      }));
-    }
-
-    function getFilteredHomeRecipes() {
-      const selectedCuisines = getSelectedCuisines();
-      if (selectedCuisines.length === 0) return HOME_RECIPES;
-      const matched = HOME_RECIPES.filter(rec =>
-        selectedCuisines.some(sc => rec.cuisine.toLowerCase() === sc.toLowerCase())
-      );
-      if (matched.length > 0) return matched;
-
-      const customC = selectedCuisines[0];
-      return [{
-        title: `Homemade ${customC} ${state.cravings[0] || "Savory"} Bowl`,
-        cuisine: customC,
-        baseCost: 1.8,
-        prep: "Cook time: 15 mins • Serves 2",
-        desc: `Authentic ${customC} home-style meal tailored to your ${state.cravings.join(", ")} cravings.`,
-        ingredients: [`Main ${customC} base ingredients`, "Fresh herbs & aromatics", "Seasonings & oil"],
-        steps: [
-          `Prep your ${customC} ingredients and aromatics.`,
-          `Cook on medium heat following your ${state.cravings.join(" & ")} flavor profile.`,
-          "Serve hot and enjoy."
-        ],
-        stores: {
-          tops: `Fresh ${customC} produce & pantry staples at Tops`,
-          lotus: `Budget ${customC} ingredients at Lotus's`,
-          general: "Local market & grocery store"
-        }
-      }];
-    }
-
-    function showResults() {
-      hideHeroBannerOnceStarted();
-      const activeLocation = state.city || "Assumption University, Bang Sao Thong";
-      document.querySelectorAll(".wizard-step").forEach(el => el.classList.add("hidden"));
-      document.getElementById("resultsSection").classList.remove("hidden");
-
-      const curr = state.currency;
-      const multiplier = getCurrencyMultiplier();
-      const selectedCuisines = getSelectedCuisines();
-      const activeCuisineHeading = selectedCuisines.length > 0 ? selectedCuisines.join(" & ") : "All Cuisines";
-
-      const container = document.getElementById("resultsContainer");
-      const actionBar = document.getElementById("resultsActionBar");
-      container.innerHTML = "";
-      actionBar.innerHTML = "";
-
-      if (state.mode === "eatout") {
-        const restaurants = buildStrictCuisineRestaurants(activeLocation);
-        window._currentRestaurants = restaurants;
-
-        document.getElementById("resultsModeBadge").textContent = `${restaurants.length} Strictly ${activeCuisineHeading} Restaurants`;
-        document.getElementById("resultsHeading").textContent = `${activeCuisineHeading} Restaurants Near ${activeLocation}`;
-        document.getElementById("resultsSummary").textContent =
-          `Showing ONLY ${activeCuisineHeading} restaurants & dishes matched to ${state.cravings.join(", ")} cravings. Click any card for details & Google Maps.`;
-
-        actionBar.innerHTML = `
-          <button class="btn btn-primary" onclick="openGoogleMaps('${encodeURIComponent(`${activeCuisineHeading} restaurant near ${activeLocation}`)}')">
-            Search ${activeCuisineHeading} on Google Maps
-          </button>
-          <button class="btn" onclick="goToStep(2)">Change Cuisine</button>
-          <button class="btn" onclick="goToStep(6)">Change Pinpoint Location</button>
-          <button class="btn btn-secondary" onclick="openPassport()">Open Spoken Cook Card</button>
-        `;
-
-        const grid = document.createElement("div");
-        grid.className = "result-grid";
-
-        restaurants.forEach((rest, idx) => {
-          const deliveryEntries = Object.entries(rest.apps)
-            .map(([app, price]) => `<span class="delivery-pill">${app}: ${curr}${price}</span>`)
-            .join("");
-
-          const card = document.createElement("div");
-          card.className = "result-card";
-          card.onclick = () => openRestaurantModal(idx);
-          card.innerHTML = `
-            <div>
-              <span class="badge ${rest.isFar ? "badge-far" : ""}">${rest.cuisine} • ${rest.tag}</span>
-              <h3 style="margin-bottom: 4px; font-size:1.15rem;">${rest.name}</h3>
-              <div class="spot-name">Dish: ${rest.displayDish}</div>
-              <p style="color: var(--text-muted); font-size: 0.86rem; line-height: 1.42;">${rest.why}</p>
-              <div class="delivery-strip">${deliveryEntries}</div>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 8px; border-top:1px solid var(--border); padding-top:10px;">
-              <div class="price-tag">Dine-in ~${curr}${rest.dinePrice}</div>
-              <button class="btn btn-primary" onclick="event.stopPropagation(); openRestaurantModal(${idx})">Details & Maps</button>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-
-        container.appendChild(grid);
-      } else if (state.mode === "week") {
-        document.getElementById("resultsModeBadge").textContent = "Editable Monday–Sunday Timetable";
-        document.getElementById("resultsHeading").textContent = "Your Weekly Meal & Eat-Out Timetable";
-        document.getElementById("resultsSummary").textContent =
-          `Click any meal to view its recipe, tap "Edit / Swap" to customize, toggle "Eat Out", or check daily groceries on the side.`;
-
-        actionBar.innerHTML = `
-          <button class="btn btn-secondary" onclick="resetWeeklyTimetable()">Reset Default Timetable</button>
-          <button class="btn" onclick="goToStep(5)">Switch Mode</button>
-        `;
-
-        renderWeeklyTimetable(container, activeLocation);
-      } else {
-        const recipes = getFilteredHomeRecipes();
-        window._filteredRecipes = recipes;
-        document.getElementById("resultsModeBadge").textContent = `Make It Here — ${activeCuisineHeading} Recipes`;
-        document.getElementById("resultsHeading").textContent = `${activeCuisineHeading} Home & Dorm Recipes`;
-        document.getElementById("resultsSummary").textContent =
-          `Showing ONLY ${activeCuisineHeading} recipes. Click any card for step-by-step instructions and Tops / Lotus's ingredient prices.`;
-
-        const grid = document.createElement("div");
-        grid.className = "result-grid";
-
-        recipes.forEach((recipe, idx) => {
-          const estCost = (recipe.baseCost * multiplier).toFixed(curr === "S$" || curr === "$" || curr === "€" || curr === "£" ? 2 : 0);
-          const card = document.createElement("div");
-          card.className = "result-card";
-          card.onclick = () => openRecipeModal(recipe, estCost);
-          card.innerHTML = `
-            <div>
-              <span class="badge">${recipe.cuisine} • ${recipe.prep}</span>
-              <h3 style="margin-bottom: 4px;">${recipe.title}</h3>
-              <div class="spot-name">Home Kitchen Recipe • ${recipe.ingredients.length} Ingredients</div>
-              <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.45;">${recipe.desc}</p>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 10px;">
-              <div class="price-tag">Ingredients ~${curr}${estCost}</div>
-              <button class="btn btn-primary" onclick="event.stopPropagation(); openFilteredRecipeModal(${idx})">Recipe & Stores</button>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-
-        container.appendChild(grid);
-      }
-    }
-
-    function openFilteredRecipeModal(idx) {
-      const list = window._filteredRecipes || HOME_RECIPES;
-      const recipe = list[idx] || list[0];
-      const curr = state.currency;
-      const multiplier = getCurrencyMultiplier();
-      const estCost = (recipe.baseCost * multiplier).toFixed(curr === "S$" || curr === "$" || curr === "€" || curr === "£" ? 2 : 0);
-      openRecipeModal(recipe, estCost);
-    }
-
-    function openRestaurantModal(idx) {
-      const rest = window._currentRestaurants[idx];
-      if (!rest) return;
-      const activeLocation = state.city || "Assumption University, Bang Sao Thong";
-      const curr = state.currency;
-
-      document.getElementById("restModalBadge").textContent = `${rest.cuisine} • ${rest.tag}`;
-      document.getElementById("restModalName").textContent = rest.name;
-      document.getElementById("restModalArea").textContent = `Near ${activeLocation}`;
-      document.getElementById("restModalDish").textContent = rest.displayDish;
-      document.getElementById("restModalWhy").textContent =
-        `Why this dish matches you: ${rest.why}`;
-
-      const appCards = Object.entries(rest.apps).map(([app, price]) => `
-        <div class="store-card">
-          <h4>${app} Delivery</h4>
-          <p style="font-size:1.05rem; font-weight:800; color:var(--mint);">${curr}${price}</p>
-          <p style="font-size:0.78rem; color:var(--text-muted);">Est. meal + local delivery fee</p>
-        </div>
-      `).join("");
-
-      document.getElementById("restModalDeliveryGrid").innerHTML = `
-        <div class="store-card">
-          <h4>Dine-In / Takeaway</h4>
-          <p style="font-size:1.05rem; font-weight:800; color:var(--mustard);">${curr}${rest.dinePrice}</p>
-          <p style="font-size:0.78rem; color:var(--text-muted);">Menu price at restaurant</p>
-        </div>
-        ${appCards}
-      `;
-
-      document.getElementById("restModalMapsBtn").onclick = () => {
-        openGoogleMaps(encodeURIComponent(`${rest.name} near ${activeLocation}`));
-      };
-
-      document.getElementById("restaurantModal").classList.remove("hidden");
-    }
-
-    function closeRestaurantModal(event) {
-      if (!event || event.target.id === "restaurantModal") {
-        document.getElementById("restaurantModal").classList.add("hidden");
-      }
-    }
-
-    function renderWeeklyTimetable(container, activeLocation) {
-      container.innerHTML = "";
-      const slotLabels = [
-        { key: "breakfast", label: "Breakfast & Coffee" },
-        { key: "lunch", label: "Lunch" },
-        { key: "dinner", label: "Dinner" },
-        { key: "snack", label: "Snack / Grab" }
-      ];
-
-      state.weeklyTimetable.forEach((dayObj, dayIdx) => {
-        const row = document.createElement("div");
-        row.className = "timetable-row";
-
-        const cellsHtml = slotLabels.map(sl => {
-          const slot = dayObj.slots[sl.key];
-          const isEatOut = slot.isEatOut;
-          return `
-            <div class="tt-cell ${isEatOut ? "eatout-mode" : ""}">
-              <div>
-                <div class="tt-cell-label">
-                  <span>${sl.label}</span>
-                  <span>${isEatOut ? "EAT OUT" : "COOK"}</span>
-                </div>
-                <div class="tt-meal-name" onclick="handleSlotClick(${dayIdx}, '${sl.key}')">
-                  ${slot.text}
-                </div>
-              </div>
-              <div class="tt-cell-actions">
-                <button class="mini-btn" onclick="openEditSlotModal(${dayIdx}, '${sl.key}')">Edit / Swap</button>
-                <button class="mini-btn" onclick="toggleSlotEatOut(${dayIdx}, '${sl.key}')">${isEatOut ? "Cook" : "Eat Out"}</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        row.innerHTML = `
-          <div>
-            <div class="timetable-day-title">
-              <h3>${dayObj.day}</h3>
-              <button class="mini-btn" onclick="openGoogleMaps('${encodeURIComponent("restaurant near " + activeLocation)}')">+ Eat Out on Maps</button>
-            </div>
-            <div class="timetable-grid">${cellsHtml}</div>
-          </div>
-          <div class="day-grocery-side">
-            <div>
-              <h4>${dayObj.day} Grocery Checklist</h4>
-              <p style="color:var(--text-muted); line-height:1.45;">${dayObj.groceries}</p>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="mini-btn" onclick="openGoogleMaps('${encodeURIComponent("Tops Supermarket near " + activeLocation)}')">Tops</button>
-              <button class="mini-btn" onclick="openGoogleMaps('${encodeURIComponent("Lotus's supermarket near " + activeLocation)}')">Lotus's</button>
-              <button class="mini-btn" onclick="openGoogleMaps('${encodeURIComponent("supermarket near " + activeLocation)}')">Nearby Store</button>
-            </div>
-          </div>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    function handleSlotClick(dayIdx, slotKey) {
-      const slot = state.weeklyTimetable[dayIdx].slots[slotKey];
-      if (slot.isEatOut) {
-        openGoogleMaps(encodeURIComponent(`${slot.text} near ${state.city || "me"}`));
-        return;
-      }
-      const rIdx = slot.recipeIdx !== null && slot.recipeIdx !== undefined ? slot.recipeIdx : 0;
-      const recipe = HOME_RECIPES[rIdx] || HOME_RECIPES[0];
-      const curr = state.currency;
-      const multiplier = getCurrencyMultiplier();
-      const estCost = (recipe.baseCost * multiplier).toFixed(curr === "S$" || curr === "$" || curr === "€" || curr === "£" ? 2 : 0);
-      openRecipeModal(recipe, estCost);
-    }
-
-    function toggleSlotEatOut(dayIdx, slotKey) {
-      const slot = state.weeklyTimetable[dayIdx].slots[slotKey];
-      slot.isEatOut = !slot.isEatOut;
-      if (slot.isEatOut && !slot.text.startsWith("Eat Out:")) {
-        slot.text = "Eat Out: " + slot.text;
-      } else if (!slot.isEatOut && slot.text.startsWith("Eat Out: ")) {
-        slot.text = slot.text.replace("Eat Out: ", "");
-      }
-      saveProgress();
-      showResults();
-    }
-
-    let editingSlotTarget = { dayIdx: 0, slotKey: "lunch" };
-
-    function openEditSlotModal(dayIdx, slotKey) {
-      editingSlotTarget = { dayIdx, slotKey };
-      const dayName = state.weeklyTimetable[dayIdx].day;
-      document.getElementById("editSlotTitle").textContent = `Edit ${dayName} — ${slotKey.toUpperCase()}`;
-      const sel = document.getElementById("slotRecipeSelect");
-      sel.innerHTML = HOME_RECIPES.map((r, i) => `<option value="${i}">${r.title} (${r.cuisine})</option>`).join("");
-      document.getElementById("slotCustomInput").value = state.weeklyTimetable[dayIdx].slots[slotKey].text;
-      document.getElementById("editSlotModal").classList.remove("hidden");
-    }
-
-    function closeEditSlotModal(event) {
-      if (!event || event.target.id === "editSlotModal") {
-        document.getElementById("editSlotModal").classList.add("hidden");
-      }
-    }
-
-    function saveSlotFromRecipe() {
-      const rIdx = parseInt(document.getElementById("slotRecipeSelect").value, 10);
-      const recipe = HOME_RECIPES[rIdx];
-      const { dayIdx, slotKey } = editingSlotTarget;
-      state.weeklyTimetable[dayIdx].slots[slotKey] = {
-        text: recipe.title,
-        isEatOut: false,
-        recipeIdx: rIdx
-      };
-      state.weeklyTimetable[dayIdx].groceries = recipe.ingredients.join(", ");
-      saveProgress();
-      closeEditSlotModal();
-      showResults();
-    }
-
-    function saveSlotCustom(asEatOut) {
-      const txt = document.getElementById("slotCustomInput").value.trim();
-      if (!txt) return;
-      const { dayIdx, slotKey } = editingSlotTarget;
-      state.weeklyTimetable[dayIdx].slots[slotKey] = {
-        text: asEatOut && !txt.startsWith("Eat Out:") ? `Eat Out: ${txt}` : txt,
-        isEatOut: asEatOut,
-        recipeIdx: 0
-      };
-      saveProgress();
-      closeEditSlotModal();
-      showResults();
-    }
-
-    function resetWeeklyTimetable() {
-      state.weeklyTimetable = JSON.parse(JSON.stringify(DEFAULT_WEEKLY_TIMETABLE));
-      saveProgress();
-      showResults();
-    }
-
-    function openRecipeModal(recipe, estCost) {
-      const activeLocation = state.city || "near me";
-      document.getElementById("modalPrepBadge").textContent = `${recipe.cuisine} • ${recipe.prep}`;
-      document.getElementById("modalRecipeTitle").textContent = recipe.title;
-      document.getElementById("modalRecipeMeta").textContent = `Estimated total ingredient cost: ${state.currency}${estCost} • ${recipe.desc}`;
-
-      document.getElementById("modalIngredients").innerHTML =
-        recipe.ingredients.map(i => `<li>${i}</li>`).join("");
-
-      document.getElementById("modalSteps").innerHTML =
-        recipe.steps.map(s => `<li>${s}</li>`).join("");
-
-      document.getElementById("modalStoreOverview").innerHTML = `
-        <div class="store-card">
-          <h4>Tops Supermarket / Tops Daily</h4>
-          <p>${recipe.stores.tops}</p>
-        </div>
-        <div class="store-card">
-          <h4>Lotus's / Lotus's Go Fresh</h4>
-          <p>${recipe.stores.lotus}</p>
-        </div>
-        <div class="store-card">
-          <h4>Local Supermarket / FairPrice</h4>
-          <p>${recipe.stores.general}</p>
-        </div>
-      `;
-
-      document.getElementById("modalTopsBtn").onclick = () => openGoogleMaps(encodeURIComponent(`Tops Supermarket near ${activeLocation}`));
-      document.getElementById("modalLotusBtn").onclick = () => openGoogleMaps(encodeURIComponent(`Lotus's supermarket near ${activeLocation}`));
-      document.getElementById("modalLocalGroceryBtn").onclick = () => openGoogleMaps(encodeURIComponent(`supermarket grocery store near ${activeLocation}`));
-
-      document.getElementById("recipeModal").classList.remove("hidden");
-    }
-
-    function closeRecipeModal(event) {
-      if (!event || event.target.id === "recipeModal") {
-        document.getElementById("recipeModal").classList.add("hidden");
-      }
-    }
-
-    function openGoogleMaps(queryOverride) {
-      const activeLocation = state.city || "near me";
-      const selectedCuisines = getSelectedCuisines();
-      const fallbackQ = selectedCuisines.length > 0 ? `${selectedCuisines.join(" ")} restaurant near ${activeLocation}` : `restaurant near ${activeLocation}`;
-      const q = queryOverride || encodeURIComponent(fallbackQ);
-      if (state.coords) {
-        window.open(`https://www.google.com/maps/search/${q}/@${state.coords.lat},${state.coords.lng},16z`, "_blank");
-      } else {
-        window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, "_blank");
-      }
-    }
-
-    function switchView(viewId) {
-      stopSpeech();
-      document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
-      document.getElementById(viewId).classList.add("active");
-
-      const hideTopBars = (viewId === "passportView" || viewId === "pricingView");
-      document.getElementById("plannerStatusBar").classList.toggle("hidden", hideTopBars);
-      if (hideTopBars) {
-        document.getElementById("heroBanner").classList.add("hidden");
-      }
-    }
-
-    function openPassport() {
-      switchView("passportView");
-      const activeAllergies = state.allergies.filter(a => a !== "None");
-      const activeDiets = state.diets.filter(d => d !== "No Restrictions");
-      const onlySweets = state.mealCategories.every(m => SWEET_ONLY_CATEGORIES.includes(m));
-
-      const summaryParts = [];
-      if (activeDiets.length > 0) summaryParts.push(`Diet: ${activeDiets.join(", ")}`);
-      if (activeAllergies.length > 0) summaryParts.push(`Allergies: ${activeAllergies.join(", ")}`);
-      if (!onlySweets) summaryParts.push(`Spice: ${state.spice}`);
-
-      document.getElementById("passportRulesText").textContent =
-        summaryParts.length > 0 ? summaryParts.join(" • ") : "Open Eater (Select your diet or allergies in Step 4 anytime!)";
-
-      const shareUrl = `${window.location.origin}${window.location.pathname}?diet=${encodeURIComponent(state.diets.join(","))}&allergies=${encodeURIComponent(state.allergies.join(","))}`;
-      document.getElementById("qrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=145x145&data=${encodeURIComponent(shareUrl)}`;
-      renderCookCard();
-    }
-
-    function copyPassportLink() {
-      const shareUrl = `${window.location.origin}${window.location.pathname}?diet=${encodeURIComponent(state.diets.join(","))}&allergies=${encodeURIComponent(state.allergies.join(","))}`;
-      navigator.clipboard.writeText(shareUrl);
-      alert("Food Passport link copied!");
-    }
-
-    function toggleCookCard() {
-      document.getElementById("cookCardContainer").classList.toggle("hidden");
-    }
-
-    function handleLangDropdownChange() {
-      stopSpeech();
-      const val = document.getElementById("cookLangSelect").value;
-      document.getElementById("customLangBox").classList.toggle("hidden", val !== "custom");
-      renderCookCard();
-      updateCustomPreview();
-    }
-
-    function translateList(items, lang) {
-      const dict = TERM_TRANSLATIONS[lang];
-      if (!dict) return items.join(", ");
-      return items.map(item => dict[item] || item).join(" • ");
-    }
-
-    function renderCookCard() {
-      const lang = document.getElementById("cookLangSelect").value;
-      const linesContainer = document.getElementById("cookCardLines");
-
-      const translatedDiets = translateList(state.diets, lang);
-      const activeAllergies = state.allergies.filter(a => a !== "None");
-      const translatedAllergies = activeAllergies.length > 0 ? translateList(activeAllergies, lang) : "";
-      const translatedSpice = translateList([state.spice], lang);
-
-      const header = COOK_CARD_HEADERS[lang] || {
-        greet: `[${(document.getElementById("customLangNameInput").value || lang).trim()}] Hello! Please check my dietary and allergy requirements before preparing my food.`,
-        diet: "Dietary Rules",
-        allergy: "Allergies (Strictly Avoid)",
-        spice: "Preferred Spice Level",
-        thanks: "Thank you very much!"
-      };
-
-      const selectedLines = [
-        header.greet,
-        `${header.diet}: ${translatedDiets}`,
-        ...(translatedAllergies ? [`${header.allergy}: ${translatedAllergies}`] : []),
-        `${header.spice}: ${translatedSpice}`,
-        header.thanks
-      ];
-
-      linesContainer.innerHTML = selectedLines.map(line => `<div class="cook-item">${line}</div>`).join("");
-    }
-
-    async function translateCustomTextToTarget(rawText, targetLang) {
-      const normalized = rawText.toLowerCase().trim().replace(/[.!?]/g, "");
-      if (COMMON_PHRASES[normalized] && COMMON_PHRASES[normalized][targetLang]) {
-        return COMMON_PHRASES[normalized][targetLang];
-      }
-      if (targetLang === "en-US" || targetLang === "custom") return rawText;
-      const shortLang = targetLang.split("-")[0];
-      try {
-        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(rawText)}&langpair=en|${shortLang}`);
-        const data = await res.json();
-        if (data && data.responseData && data.responseData.translatedText) {
-          return data.responseData.translatedText;
-        }
-      } catch (e) {}
-      return rawText;
-    }
-
-    async function updateCustomPreview() {
-      const raw = (document.getElementById("customSpeakText").value || "").trim();
-      const previewEl = document.getElementById("translatedCustomPreview");
-      if (!raw) {
-        previewEl.textContent = "";
-        return;
-      }
-      const lang = document.getElementById("cookLangSelect").value;
-      const translated = await translateCustomTextToTarget(raw, lang);
-      previewEl.textContent = `Translated Phrase: ${translated}`;
-    }
-
-    function playGoogleTTSFallback(text, langCode) {
-      const shortLang = langCode.split("-")[0];
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(shortLang)}&q=${encodeURIComponent(text.slice(0, 180))}`;
-      activeAudioPlayer = new Audio(url);
-      activeAudioPlayer.onended = () => {
-        isSpeechPaused = false;
-        document.getElementById("pauseSpeechBtn").textContent = "Pause";
-        document.getElementById("voiceStatusNote").textContent = "Finished speaking.";
-      };
-      activeAudioPlayer.play().catch(() => {
-        document.getElementById("voiceStatusNote").textContent =
-          `Your device lacks a ${langCode} voice pack. Install it in Windows Settings -> Time & Language -> Speech.`;
-      });
-    }
-
-    function speakTextInLanguage(text, langCode) {
-      stopSpeech();
-      const cleanText = text.replace(/\//g, " ");
-      const statusNote = document.getElementById("voiceStatusNote");
-      isSpeechPaused = false;
-      document.getElementById("pauseSpeechBtn").textContent = "Pause";
-
-      if ("speechSynthesis" in window) {
-        const voices = window.speechSynthesis.getVoices() || [];
-        const prefix = langCode.split("-")[0].toLowerCase();
-        const matchedVoice =
-          voices.find(v => v.lang && v.lang.toLowerCase() === langCode.toLowerCase()) ||
-          voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
-
-        if (matchedVoice) {
-          const utterance = new SpeechSynthesisUtterance(cleanText);
-          utterance.lang = langCode;
-          utterance.voice = matchedVoice;
-          utterance.rate = 0.92;
-          utterance.onend = () => {
-            isSpeechPaused = false;
-            document.getElementById("pauseSpeechBtn").textContent = "Pause";
-            statusNote.textContent = "Finished speaking.";
-          };
-          window.speechSynthesis.speak(utterance);
-          statusNote.textContent = `Playing in ${langCode} (${matchedVoice.name}) — click Pause anytime.`;
-          return;
-        }
-      }
-      statusNote.textContent = `Playing ${langCode} audio pronunciation — click Pause anytime.`;
-      playGoogleTTSFallback(cleanText, langCode);
-    }
-
-    function togglePauseSpeech() {
-      const btn = document.getElementById("pauseSpeechBtn");
-      const statusNote = document.getElementById("voiceStatusNote");
-
-      if (activeAudioPlayer) {
-        if (!activeAudioPlayer.paused) {
-          activeAudioPlayer.pause();
-          isSpeechPaused = true;
-          btn.textContent = "Resume";
-          statusNote.textContent = "Audio paused.";
-        } else {
-          activeAudioPlayer.play();
-          isSpeechPaused = false;
-          btn.textContent = "Pause";
-          statusNote.textContent = "Resumed audio.";
-        }
-        return;
-      }
-
-      if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
-        if (!window.speechSynthesis.paused) {
-          window.speechSynthesis.pause();
-          isSpeechPaused = true;
-          btn.textContent = "Resume";
-          statusNote.textContent = "Speech paused.";
-        } else {
-          window.speechSynthesis.resume();
-          isSpeechPaused = false;
-          btn.textContent = "Pause";
-          statusNote.textContent = "Resumed speech.";
-        }
-      }
-    }
-
-    function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      if (activeAudioPlayer) {
-        activeAudioPlayer.pause();
-        activeAudioPlayer.currentTime = 0;
-        activeAudioPlayer = null;
-      }
-      isSpeechPaused = false;
-      const btn = document.getElementById("pauseSpeechBtn");
-      if (btn) btn.textContent = "Pause";
-    }
-
-    function speakCookCard() {
-      const lang = document.getElementById("cookLangSelect").value;
-      const fullCardText = Array.from(document.querySelectorAll("#cookCardLines .cook-item"))
-        .map(el => el.textContent)
-        .join(". ");
-      speakTextInLanguage(fullCardText, lang === "custom" ? "en-US" : lang);
-    }
-
-    async function speakCustomPhrase() {
-      const raw = (document.getElementById("customSpeakText").value || "").trim();
-      if (!raw) {
-        speakCookCard();
-        return;
-      }
-      const lang = document.getElementById("cookLangSelect").value;
-      const translated = await translateCustomTextToTarget(raw, lang);
-      document.getElementById("translatedCustomPreview").textContent = `Translated Phrase: ${translated}`;
-      speakTextInLanguage(translated, lang === "custom" ? "en-US" : lang);
-    }
-
-    function openAuthModal() {
-      document.getElementById("authModal").classList.remove("hidden");
-    }
-
-    function closeAuthModal(event) {
-      if (!event || event.target.id === "authModal") {
-        document.getElementById("authModal").classList.add("hidden");
-      }
-    }
-
-    function signInWithProvider(provider) {
-      state.user = { name: "HangryHero", provider };
-      saveProgress();
-      updateAuthUI();
-      closeAuthModal();
-      alert(`Signed in with ${provider}! Your weekly timetable, budget, and Food Passport are now saved.`);
-    }
-
-    function signInCustom() {
-      const name = document.getElementById("authNameInput").value.trim() || "Foodie";
-      const email = document.getElementById("authEmailInput").value.trim();
-      state.user = { name, email };
-      saveProgress();
-      updateAuthUI();
-      closeAuthModal();
-      alert(`Welcome back, ${name}! Your progress is synced.`);
-    }
-
-    function signOutUser() {
-      state.user = null;
-      saveProgress();
-      updateAuthUI();
-      closeAuthModal();
-    }
-
-    function updateAuthUI() {
-      const btn = document.getElementById("authNavBtn");
-      const greeting = document.getElementById("userGreeting");
-      const signOutBtn = document.getElementById("signOutBtn");
-      if (state.user) {
-        btn.textContent = `Hi, ${state.user.name}`;
-        greeting.textContent = `Signed in: ${state.user.name}`;
-        signOutBtn.classList.remove("hidden");
-      } else {
-        btn.textContent = "Sign In";
-        greeting.textContent = "Guest Mode";
-        signOutBtn.classList.add("hidden");
-      }
-    }
-
-    let selectedCheckoutPlan = { name: "Free Plan", price: 0 };
-
-    function openCheckout(planName, basePrice) {
-      selectedCheckoutPlan = { name: planName, price: basePrice };
-      if (basePrice === 0) {
-        state.planName = planName;
-        document.getElementById("activePlanLabel").textContent = planName;
-        saveProgress();
-        alert("Free Plan activated!");
-        switchView("wizardView");
-        return;
-      }
-      document.getElementById("checkoutPlanTitle").textContent = `Checkout — ${planName}`;
-      document.getElementById("checkoutPlanAmount").textContent = `Total Due: ${state.currency}${basePrice}`;
-      const qrData = `HangryHelp|Plan:${planName}|Amount:${state.currency}${basePrice}`;
-      document.getElementById("checkoutQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrData)}`;
-      selectPayMethod("card");
-      document.getElementById("checkoutModal").classList.remove("hidden");
-    }
-
-    function closeCheckoutModal(event) {
-      if (!event || event.target.id === "checkoutModal") {
-        document.getElementById("checkoutModal").classList.add("hidden");
-      }
-    }
-
-    function selectPayMethod(method) {
-      ["card", "qr", "wallet"].forEach(m => {
-        document.getElementById("tab-" + m).classList.toggle("btn-primary", m === method);
-      });
-      document.getElementById("payFormCard").classList.toggle("hidden", method !== "card");
-      document.getElementById("payFormQr").classList.toggle("hidden", method !== "qr");
-      document.getElementById("payFormWallet").classList.toggle("hidden", method !== "wallet");
-    }
-
-    function completePayment() {
-      state.planName = selectedCheckoutPlan.name;
-      document.getElementById("activePlanLabel").textContent = selectedCheckoutPlan.name;
-      saveProgress();
-      document.getElementById("checkoutModal").classList.add("hidden");
-      alert(`Payment Confirmed! Your ${selectedCheckoutPlan.name} (${state.currency}${selectedCheckoutPlan.price}) is now active.`);
-      switchView("wizardView");
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle("light-mode");
-      const isLight = document.body.classList.contains("light-mode");
-      document.getElementById("themeBtn").textContent = isLight ? "Dark Mode" : "Light Mode";
-    }
-
-    init();
-  </script>
-</body>
-</html>
+        <div class="hero-media-frame">
+          <img src="
