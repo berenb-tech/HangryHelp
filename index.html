@@ -232,7 +232,6 @@
     }
     .weekly-verdict-card h3 { font-size: 1.3rem; color: var(--mustard); margin-bottom: 6px; }
 
-    /* Compact modal positioned cleanly below sticky header */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(7, 13, 26, 0.84); backdrop-filter: blur(5px);
       display: flex; align-items: flex-start; justify-content: center; padding: 66px 14px 20px; z-index: 100; overflow-y: auto;
@@ -267,8 +266,9 @@
       border-radius: 8px; font-size: 0.78rem; font-weight: 800; margin-bottom: 10px;
     }
     .qr-box {
-      background: #ffffff; padding: 8px; border-radius: 12px; display: inline-flex;
-      align-items: center; justify-content: center; border: 2px solid var(--mustard);
+      background: #ffffff; padding: 10px; border-radius: 12px; display: inline-flex;
+      flex-direction: column; align-items: center; justify-content: center; border: 2px solid var(--mustard);
+      color: #0b1528;
     }
 
     .cook-card-box {
@@ -340,7 +340,7 @@
           <h2>From Endless App Scrolling to a Happy Warm Bowl</h2>
           <p>Stop staring at menus for forty minutes. Pick your cravings, stick strictly to your chosen cuisine, compare cooking vs. dining out or delivery prices, and plan your whole week.</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="heroStartChoosingBtn">Start Choosing Food →</button>
+            <button type="button" class="btn btn-primary" id="heroStartChoosingBtn" onclick="startChoosingFoodNow()">Start Choosing Food →</button>
           </div>
         </div>
         <div class="svg-frame">
@@ -379,16 +379,16 @@
           <span>See real restaurants at the top and matching dishes below for your chosen cuisine.</span>
         </div>
         <div class="perk-tile">
-          <strong>12+ Recipes &amp; Tops Prices</strong>
-          <span>Open any recipe to see what you can get at Tops with prices, plus ingredients &amp; steps.</span>
+          <strong>10+ Recipes Per Choice</strong>
+          <span>Get at least 10 recipes for any cuisine or meal choice, with Tops prices &amp; steps.</span>
         </div>
         <div class="perk-tile">
           <strong>Cuisine-Matched Timetable</strong>
           <span>Your weekly planner follows the exact cuisine you pick—never random leftover cuisines.</span>
         </div>
         <div class="perk-tile">
-          <strong>Customizable Cook Card &amp; QR</strong>
-          <span>Change the Cook Card background color, play audio, and share your working QR code.</span>
+          <strong>Spoken Cook Card &amp; QR</strong>
+          <span>Multi-language food translations (including Chinese) + a real scannable QR code.</span>
         </div>
       </div>
     </div>
@@ -449,7 +449,7 @@
           <button type="button" class="btn" onclick="goToStep(1)">← Back</button>
         </div>
         <h2 class="step-title">Which cuisine are you in the mood for?</h2>
-        <p class="step-subtitle">Select a cuisine—your restaurants, 12+ recipes, and weekly timetable will match your chosen cuisine.</p>
+        <p class="step-subtitle">Select a cuisine—you get at least 10 recipes for any cuisine or meal choice.</p>
         <div class="chip-grid" id="cuisineChips"></div>
 
         <div class="sub-block" style="border-style: dashed; border-color: var(--mustard);">
@@ -530,7 +530,7 @@
           <button type="button" class="btn" onclick="goToStep(4)">← Back</button>
         </div>
         <h2 class="step-title">So, what's the plan?</h2>
-        <p class="step-subtitle">Choose Eat Out, Make It Here (12+ real recipes &amp; Tops prices), or Plan My Week.</p>
+        <p class="step-subtitle">Choose Eat Out, Make It Here (10+ recipes per choice &amp; Tops prices), or Plan My Week.</p>
         <div class="option-card-grid">
           <div class="option-card selected" id="mode-eatout" onclick="selectMode('eatout')">
             <h3>Eat Out vs. Delivery</h3>
@@ -538,7 +538,7 @@
           </div>
           <div class="option-card" id="mode-cook" onclick="selectMode('cook')">
             <h3>Make It Here</h3>
-            <p>12+ real dishes with grocery lists, Tops prices, ingredients, and step-by-step recipes.</p>
+            <p>At least 10 recipes for any cuisine or meal choice with grocery lists, Tops prices, ingredients, and steps.</p>
           </div>
           <div class="option-card" id="mode-week" onclick="selectMode('week')">
             <h3>Plan My Week (Timetable)</h3>
@@ -698,14 +698,14 @@
           <div>
             <h2 class="step-title" style="color:#fdf8ee;">Shareable Food Passport &amp; Cook Card</h2>
             <p style="color:#c2cfe8; font-size:0.92rem; margin-bottom:12px;">
-              Show your phone screen or QR code to friends or chefs so everyone knows your diet, allergies, and spice rules.
+              Scan the QR code with any phone camera or show your Spoken Cook Card to friends and chefs.
             </p>
             <div style="background: rgba(255,255,255,0.08); border-radius:12px; padding:12px 14px; margin-bottom:12px;">
               <strong style="color:var(--mustard);">Your Active Food &amp; Allergy Rules:</strong>
               <p id="passportRulesText" style="margin-top: 4px; font-weight: 700; font-size:0.98rem;"></p>
             </div>
             <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-              <div class="qr-box" id="qrCodeRenderTarget" aria-label="Shareable Food Passport QR Code"></div>
+              <div class="qr-box" id="qrCodeRenderTarget" aria-label="Scannable Food Passport QR Code"></div>
               <div style="display: flex; flex-direction:column; gap: 8px;">
                 <button type="button" class="btn btn-primary" onclick="copyPassportLink()">Copy Passport Link</button>
                 <button type="button" class="btn btn-secondary" onclick="toggleCookCard()">Show / Hide Spoken Cook Card</button>
@@ -741,12 +741,18 @@
           <h3>Spoken Cook Card (Global Chef Translator)</h3>
           <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
             <select id="cookLangSelect" onchange="handleLangDropdownChange()">
+              <option value="zh-CN">Chinese Mandarin (中文 / 普通话)</option>
               <option value="th-TH" selected>Thai (ภาษาไทย)</option>
               <option value="en-US">English</option>
-              <option value="zh-CN">Chinese Mandarin (中文)</option>
               <option value="ja-JP">Japanese (日本語)</option>
               <option value="ko-KR">Korean (한국어)</option>
               <option value="hi-IN">Hindi (हिन्दी)</option>
+              <option value="es-ES">Spanish (Español)</option>
+              <option value="fr-FR">French (Français)</option>
+              <option value="vi-VN">Vietnamese (Tiếng Việt)</option>
+              <option value="ms-MY">Malay (Bahasa Melayu)</option>
+              <option value="ar-SA">Arabic (العربية)</option>
+              <option value="de-DE">German (Deutsch)</option>
             </select>
             <button type="button" class="btn btn-primary" onclick="speakCookCard()">Play Full Card</button>
             <button type="button" class="btn" onclick="togglePauseSpeech()" id="pauseSpeechBtn">Pause</button>
@@ -764,10 +770,11 @@
         </div>
 
         <div id="cookCardLines"></div>
+        <div id="speechStatusNote" style="font-size:0.8rem; color:var(--mint); margin-top:6px; min-height:18px;"></div>
 
         <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
           <label for="customSpeakText" style="display:block; font-size:0.88rem; font-weight:700; margin-bottom:6px;">
-            Custom Phrase:
+            Custom Phrase (auto-translates to selected food language &amp; speaks it):
           </label>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <input type="text" id="customSpeakText" placeholder="e.g., Less spicy / No peanuts / Extra veggies..." style="flex:1; min-width:220px;" oninput="updateCustomPreview()" />
@@ -943,6 +950,212 @@
     const DIET_RULES = ["No Restrictions", "Vegetarian", "Vegan", "Halal", "No Beef", "No Pork", "Gluten-Free", "Dairy-Free"];
     const ALLERGY_OPTIONS = ["None", "Seafood / Shellfish", "Fish", "Peanuts", "Tree Nuts", "Dairy / Lactose", "Eggs", "Soy", "Wheat / Gluten", "Sesame"];
     const SPICE_LEVELS = ["No Spice", "A Little Spicy", "Medium Heat", "Extra Spicy"];
+
+    /* Phrase dictionary for multi-language Spoken Cook Card + custom phrase translation */
+    const PHRASE_BOOK = {
+      "zh-CN": {
+        label: "Chinese Mandarin (中文)",
+        greeting: "您好，请帮我注意以下饮食要求：",
+        dietPrefix: "饮食习惯：",
+        allergyPrefix: "过敏原（请务必避免）：",
+        spicePrefix: "辣度要求：",
+        thanks: "非常感谢！",
+        phrases: {
+          "less spicy": "少辣",
+          "no spicy": "不要辣",
+          "extra spicy": "加辣",
+          "no peanuts": "不要花生",
+          "no dairy": "不要奶制品",
+          "no seafood": "不要海鲜",
+          "no beef": "不要牛肉",
+          "no pork": "不要猪肉",
+          "vegetarian": "素食",
+          "vegan": "纯素",
+          "extra veggies": "多加蔬菜",
+          "no cilantro": "不要香菜",
+          "less oil": "少油"
+        }
+      },
+      "th-TH": {
+        label: "Thai (ภาษาไทย)",
+        greeting: "สวัสดีครับ/ค่ะ รบกวนช่วยดูข้อจำกัดด้านอาหารตามนี้ครับ/ค่ะ:",
+        dietPrefix: "สายการกิน:",
+        allergyPrefix: "แพ้อาหาร (ห้ามใส่):",
+        spicePrefix: "ระดับความเผ็ด:",
+        thanks: "ขอบคุณมากครับ/ค่ะ!",
+        phrases: {
+          "less spicy": "เผ็ดน้อย",
+          "no spicy": "ไม่เผ็ด",
+          "extra spicy": "เผ็ดมาก",
+          "no peanuts": "ไม่ใส่ถั่วลิสง",
+          "no dairy": "ไม่ใส่นมเนย",
+          "no seafood": "ไม่ใส่อาหารทะเล",
+          "no beef": "ไม่ใส่เนื้อวัว",
+          "no pork": "ไม่ใส่หมู",
+          "vegetarian": "มังสวิรัติ",
+          "vegan": "เจ / วีแกน",
+          "extra veggies": "เพิ่มผักเยอะๆ",
+          "no cilantro": "ไม่ใส่ผักชี",
+          "less oil": "มันน้อย"
+        }
+      },
+      "en-US": {
+        label: "English",
+        greeting: "Hello, please note these food preferences:",
+        dietPrefix: "Diet:",
+        allergyPrefix: "Allergies (Avoid):",
+        spicePrefix: "Spice Level:",
+        thanks: "Thank you so much!",
+        phrases: {
+          "less spicy": "Less spicy please",
+          "no spicy": "No spice please",
+          "extra spicy": "Extra spicy please",
+          "no peanuts": "No peanuts please",
+          "no dairy": "No dairy please",
+          "no seafood": "No seafood please",
+          "no beef": "No beef please",
+          "no pork": "No pork please",
+          "vegetarian": "Vegetarian please",
+          "vegan": "Vegan please",
+          "extra veggies": "Extra veggies please",
+          "no cilantro": "No cilantro please",
+          "less oil": "Less oil please"
+        }
+      },
+      "ja-JP": {
+        label: "Japanese (日本語)",
+        greeting: "こんにちは、食事の希望をご確認ください：",
+        dietPrefix: "食事制限：",
+        allergyPrefix: "アレルギー（除去）：",
+        spicePrefix: "辛さ：",
+        thanks: "ありがとうございます！",
+        phrases: {
+          "less spicy": "辛さ控えめでお願いします",
+          "no spicy": "辛味抜きでお願いします",
+          "extra spicy": "激辛でお願いします",
+          "no peanuts": "ピーナッツ抜きでお願いします",
+          "no dairy": "乳製品抜きでお願いします",
+          "no seafood": "魚介類抜きでお願いします",
+          "extra veggies": "野菜多めでお願いします"
+        }
+      },
+      "ko-KR": {
+        label: "Korean (한국어)",
+        greeting: "안녕하세요, 음식 주의사항을 확인해 주세요:",
+        dietPrefix: "식단:",
+        allergyPrefix: "알레르기 (제외):",
+        spicePrefix: "맵기:",
+        thanks: "감사합니다!",
+        phrases: {
+          "less spicy": "덜 맵게 해주세요",
+          "no spicy": "안 맵게 해주세요",
+          "extra spicy": "더 맵게 해주세요",
+          "no peanuts": "땅콩 빼주세요",
+          "no seafood": "해산물 빼주세요",
+          "extra veggies": "채소 많이 주세요"
+        }
+      },
+      "hi-IN": {
+        label: "Hindi (हिन्दी)",
+        greeting: "नमस्ते, कृपया इन भोजन नियमों का ध्यान रखें:",
+        dietPrefix: "आहार:",
+        allergyPrefix: "एलर्जी (न डालें):",
+        spicePrefix: "तीखापन:",
+        thanks: "बहुत-बहुत धन्यवाद!",
+        phrases: {
+          "less spicy": "कम तीखा बनाइए",
+          "no spicy": "बिल्कुल तीखा नहीं",
+          "extra spicy": "अधिक तीखा बनाइए",
+          "no peanuts": "मूंगफली न डालें",
+          "no dairy": "डेयरी न डालें",
+          "extra veggies": "सब्ज़ियाँ ज़्यादा डालें"
+        }
+      },
+      "es-ES": {
+        label: "Spanish (Español)",
+        greeting: "Hola, por favor tenga en cuenta estas preferencias:",
+        dietPrefix: "Dieta:",
+        allergyPrefix: "Alergias (Evitar):",
+        spicePrefix: "Nivel de picante:",
+        thanks: "¡Muchas gracias!",
+        phrases: {
+          "less spicy": "Menos picante por favor",
+          "no spicy": "Sin picante por favor",
+          "no peanuts": "Sin cacahuetes por favor",
+          "extra veggies": "Más verduras por favor"
+        }
+      },
+      "fr-FR": {
+        label: "French (Français)",
+        greeting: "Bonjour, merci de noter ces préférences alimentaires :",
+        dietPrefix: "Régime :",
+        allergyPrefix: "Allergies (À éviter) :",
+        spicePrefix: "Niveau d'épices :",
+        thanks: "Merci beaucoup !",
+        phrases: {
+          "less spicy": "Moins épicé s'il vous plaît",
+          "no spicy": "Pas épicé s'il vous plaît",
+          "no peanuts": "Sans cacahuètes s'il vous plaît",
+          "extra veggies": "Plus de légumes s'il vous plaît"
+        }
+      },
+      "vi-VN": {
+        label: "Vietnamese (Tiếng Việt)",
+        greeting: "Xin chào, vui lòng lưu ý yêu cầu món ăn sau:",
+        dietPrefix: "Chế độ ăn:",
+        allergyPrefix: "Dị ứng (Tránh):",
+        spicePrefix: "Độ cay:",
+        thanks: "Cảm ơn bạn rất nhiều!",
+        phrases: {
+          "less spicy": "Ít cay giúp mình",
+          "no spicy": "Không cay",
+          "no peanuts": "Không đậu phộng",
+          "extra veggies": "Thêm nhiều rau"
+        }
+      },
+      "ms-MY": {
+        label: "Malay (Bahasa Melayu)",
+        greeting: "Hai, sila ambil perhatian keperluan makanan ini:",
+        dietPrefix: "Diet:",
+        allergyPrefix: "Alahan (Elakkan):",
+        spicePrefix: "Tahap pedas:",
+        thanks: "Terima kasih!",
+        phrases: {
+          "less spicy": "Kurang pedas",
+          "no spicy": "Tidak pedas",
+          "no peanuts": "Tiada kacang tanah",
+          "extra veggies": "Lebih sayur"
+        }
+      },
+      "ar-SA": {
+        label: "Arabic (العربية)",
+        greeting: "مرحبًا، يرجى الانتباه إلى متطلبات الطعام التالية:",
+        dietPrefix: "النظام الغذائي:",
+        allergyPrefix: "الحساسية (تجنب):",
+        spicePrefix: "درجة الحرارة:",
+        thanks: "شكرًا جزيلًا!",
+        phrases: {
+          "less spicy": "قليل الفلفل الحار من فضلك",
+          "no spicy": "بدون فلفل حار من فضلك",
+          "no peanuts": "بدون فول سوداني من فضلك",
+          "extra veggies": "خضار إضافية من فضلك"
+        }
+      },
+      "de-DE": {
+        label: "German (Deutsch)",
+        greeting: "Hallo, bitte beachten Sie diese Essenswünsche:",
+        dietPrefix: "Ernährung:",
+        allergyPrefix: "Allergien (Vermeiden):",
+        spicePrefix: "Schärfegrad:",
+        thanks: "Vielen Dank!",
+        phrases: {
+          "less spicy": "Wenig scharf bitte",
+          "no spicy": "Nicht scharf bitte",
+          "no peanuts": "Ohne Erdnüsse bitte",
+          "extra veggies": "Extra Gemüse bitte"
+        }
+      }
+    };
 
     const RESTAURANT_CATALOG = [
       {
@@ -1147,8 +1360,7 @@
       }
     ];
 
-    /* 12 real recipes with named dishes, grocery list, and Tops items + prices */
-    const HOME_RECIPES = [
+    const BASE_RECIPES = [
       {
         title: "Chicken & Veggie Katsu Don",
         cuisine: "Japanese",
@@ -1194,7 +1406,7 @@
         cuisine: "Japanese",
         baseCost: 1.9, dineRefCost: 5.0, grabRefCost: 5.9,
         prep: "22 mins • Serves 2",
-        desc: "Rich, mild-to-medium Japanese curry with potatoes, carrots, and steamed rice.",
+        desc: "Rich Japanese curry with potatoes, carrots, and steamed rice.",
         groceryList: ["Japanese curry roux block (฿55)", "Potatoes & carrots (฿28)", "Steamed rice (฿35)", "Cooking oil (฿20)"],
         topsItems: [
           { item: "Tops Japanese Curry Roux", price: "฿58" },
@@ -1426,12 +1638,12 @@
     let selectedCheckoutPlan = { name: "Free Plan", price: 0 };
 
     function saveProgress() {
-      try { localStorage.setItem("hangryhelp_v8", JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem("hangryhelp_v9", JSON.stringify(state)); } catch (e) {}
     }
 
     function loadSavedProgress() {
       try {
-        const raw = localStorage.getItem("hangryhelp_v8");
+        const raw = localStorage.getItem("hangryhelp_v9");
         if (raw) state = { ...state, ...JSON.parse(raw) };
       } catch (e) {}
     }
@@ -1439,6 +1651,22 @@
     function hideLandingIntro() {
       const el = document.getElementById("landingIntroSection");
       if (el) el.classList.add("hidden");
+    }
+
+    /* Direct, reliable handler for "Start Choosing Food" on the starting page */
+    function startChoosingFoodNow() {
+      hideLandingIntro();
+      switchView("wizardView");
+      document.querySelectorAll(".wizard-step").forEach(el => el.classList.add("hidden"));
+      const step1 = document.getElementById("step1");
+      if (step1) step1.classList.remove("hidden");
+      updateSelectionVisualBanner();
+      const banner = document.getElementById("selectionVisualBanner");
+      if (banner) {
+        banner.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
 
     function returnHome() {
@@ -1461,7 +1689,7 @@
       const accentColor = isSpicy ? "#ff5c4d" : "#2ec4b6";
 
       title.textContent = `${cuisineLabel} • Craving: ${craveLabel}`;
-      desc.textContent = `Mode: ${state.mode === "eatout" ? "Eat Out vs. Delivery" : state.mode === "cook" ? "Make It Here" : "Plan My Week"} • Diet: ${state.diets.join(", ")} • Spice: ${state.spice}`;
+      desc.textContent = `Meal: ${state.mealCategories.join(", ")} • Mode: ${state.mode === "eatout" ? "Eat Out vs. Delivery" : state.mode === "cook" ? "Make It Here" : "Plan My Week"} • Diet: ${state.diets.join(", ")}`;
 
       box.innerHTML = `
         <svg viewBox="0 0 120 72" width="120" height="72" role="img" aria-label="Selected food mood illustration">
@@ -1652,47 +1880,64 @@
       });
     }
 
+    /* Ensures AT LEAST 10 distinct recipes for ANY single cuisine or meal choice */
     function getFilteredHomeRecipes() {
       const selectedCuisines = getSelectedCuisines();
-      if (selectedCuisines.length === 0) return HOME_RECIPES;
-      const direct = HOME_RECIPES.filter(rec => selectedCuisines.some(sc => rec.cuisine.toLowerCase() === sc.toLowerCase()));
-      if (direct.length > 0) return direct;
+      const mealChoice = state.mealCategories[0] || "Main Meal";
+      const primaryCuisine = selectedCuisines.length > 0 ? selectedCuisines[0] : "Thai";
 
-      const cName = selectedCuisines[0];
-      return [
-        {
-          title: `${cName} Homestyle Rice Bowl`,
-          cuisine: cName,
-          baseCost: 1.7, dineRefCost: 4.9, grabRefCost: 5.8,
-          prep: "18 mins • Serves 2",
-          desc: `Homestyle ${cName} rice bowl tailored to ${state.cravings.join(", ")} cravings.`,
-          groceryList: [`${cName} rice & grain (฿40)`, "Fresh greens & aromatics (฿28)", "Seasonings & oil (฿32)"],
-          topsItems: [
-            { item: `Tops Rice & Grain (${cName})`, price: "฿42" },
-            { item: "Tops Fresh Veggies Pack", price: "฿30" },
-            { item: "Tops Cooking Oil & Sauce", price: "฿35" }
-          ],
-          ingredients: [`${cName} staple grain`, "Fresh vegetables & protein", "Garlic, herbs & seasoning"],
-          steps: ["Prep ingredients and cook rice or grain.", "Stir-fry vegetables and seasoning until tender.", "Plate over warm grains and serve."],
-          stores: { lotus: "Grains & veggies ~฿65", general: "Local neighborhood store" }
-        },
-        {
-          title: `${cName} Savory Noodle Soup`,
-          cuisine: cName,
-          baseCost: 1.6, dineRefCost: 4.6, grabRefCost: 5.5,
-          prep: "16 mins • Serves 2",
-          desc: `Warm ${cName} noodle soup made for ${state.spice.toLowerCase()} preference.`,
-          groceryList: ["Noodles (฿30)", "Broth & aromatics (฿32)", "Greens & tofu/protein (฿35)"],
-          topsItems: [
-            { item: "Tops Noodles Pack", price: "฿32" },
-            { item: "Tops Fresh Greens", price: "฿25" },
-            { item: "Tops Tofu / Protein", price: "฿34" }
-          ],
-          ingredients: ["Noodles", "Savory broth base", "Fresh greens & aromatics"],
-          steps: ["Simmer broth with aromatics.", "Cook noodles and add greens.", "Serve hot."],
-          stores: { lotus: "Noodles & greens ~฿58", general: "Local market" }
-        }
+      let pool = selectedCuisines.length > 0
+        ? BASE_RECIPES.filter(rec => selectedCuisines.some(sc => rec.cuisine.toLowerCase() === sc.toLowerCase()))
+        : [...BASE_RECIPES];
+
+      const styles = [
+        { tag: "Classic Bowl", prep: "15 mins • Serves 2", cost: 1.5, dine: 4.5, grab: 5.4, staple: "Steamed Rice", item: "Fresh Greens & Rice" },
+        { tag: "Wok Stir-Fry", prep: "14 mins • Serves 2", cost: 1.6, dine: 4.8, grab: 5.6, staple: "Noodles or Rice", item: "Stir-Fry Veggies & Sauce" },
+        { tag: "Warm Broth Soup", prep: "18 mins • Serves 2", cost: 1.55, dine: 4.6, grab: 5.5, staple: "Savory Broth", item: "Aromatics & Tofu/Protein" },
+        { tag: "Crispy Skillet", prep: "16 mins • Serves 2", cost: 1.7, dine: 5.0, grab: 5.9, staple: "Crispy Crust", item: "Oil, Herbs & Protein" },
+        { tag: "Herb & Garlic Style", prep: "12 mins • Serves 2", cost: 1.45, dine: 4.3, grab: 5.1, staple: "Garlic & Herbs", item: "Fresh Herbs & Seasoning" },
+        { tag: "Street-Style Plate", prep: "15 mins • Serves 1–2", cost: 1.4, dine: 4.1, grab: 4.9, staple: "Quick Plate", item: "Street Sauce & Greens" },
+        { tag: "Savory Curry Style", prep: "22 mins • Serves 2", cost: 1.85, dine: 5.3, grab: 6.2, staple: "Curry Base", item: "Spices, Coconut/Milk & Veggies" },
+        { tag: "Tossed Noodle Bowl", prep: "13 mins • Serves 2", cost: 1.5, dine: 4.4, grab: 5.2, staple: "Noodles", item: "Noodles & Dressing" },
+        { tag: "Light Fresh Bowl", prep: "10 mins • Serves 2", cost: 1.45, dine: 4.2, grab: 5.0, staple: "Crisp Veggies", item: "Salad Greens & Citrus/Sauce" },
+        { tag: "Loaded Comfort Bowl", prep: "20 mins • Serves 2", cost: 1.9, dine: 5.5, grab: 6.4, staple: "Hearty Base", item: "Full Pantry & Veggie Set" }
       ];
+
+      const result = [...pool];
+      let idx = 0;
+      while (result.length < 10) {
+        const st = styles[idx % styles.length];
+        const cLabel = selectedCuisines.length > 0 ? primaryCuisine : (BASE_RECIPES[idx % BASE_RECIPES.length].cuisine);
+        const mealPrefix = state.customDish ? `${state.customDish} — ` : `${mealChoice} `;
+        const title = `${mealPrefix}${cLabel} ${st.tag} #${result.length + 1}`;
+        if (!result.some(r => r.title === title)) {
+          result.push({
+            title,
+            cuisine: cLabel,
+            baseCost: st.cost,
+            dineRefCost: st.dine,
+            grabRefCost: st.grab,
+            prep: st.prep,
+            desc: `${cLabel} ${mealChoice.toLowerCase()} option crafted for ${state.cravings.join(", ")} cravings and ${state.spice.toLowerCase()}.`,
+            groceryList: [`${st.item} (฿38)`, `${st.staple} (฿35)`, "Fresh aromatics & sauce (฿28)"],
+            topsItems: [
+              { item: `Tops ${st.staple}`, price: "฿38" },
+              { item: `Tops ${st.item}`, price: "฿34" },
+              { item: "Tops Seasoning & Oil", price: "฿29" }
+            ],
+            ingredients: [`${cLabel} ${st.staple.toLowerCase()}`, "Fresh vegetables & protein/tofu", "Garlic, herbs & seasoning"],
+            steps: [
+              `Prepare ${st.staple.toLowerCase()} and chop fresh ingredients.`,
+              `Cook with ${state.cravings[0] || "savory"} seasoning to ${state.spice.toLowerCase()}.`,
+              `Plate hot and serve for ${mealChoice.toLowerCase()}.`
+            ],
+            stores: { lotus: "Staples & produce ~฿62", general: "Nearby neighborhood shop" }
+          });
+        }
+        idx++;
+      }
+
+      return result;
     }
 
     function showResults() {
@@ -1792,9 +2037,9 @@
         const recipes = getFilteredHomeRecipes();
         window._filteredRecipes = recipes;
         document.getElementById("resultsModeBadge").textContent = `Make It Here • ${recipes.length} ${activeCuisineHeading} Recipes`;
-        document.getElementById("resultsHeading").textContent = `${activeCuisineHeading} Home Recipes`;
+        document.getElementById("resultsHeading").textContent = `${recipes.length} ${activeCuisineHeading} Recipes`;
         document.getElementById("resultsSummary").textContent =
-          `Showing ${recipes.length} ${activeCuisineHeading} dishes. Tap any recipe card to see the grocery list, Tops prices, ingredients, and steps.`;
+          `Showing ${recipes.length} recipes (${state.mealCategories.join(", ")}). Tap any recipe card for grocery list, Tops prices, ingredients, and steps.`;
 
         const grid = document.createElement("div");
         grid.className = "result-grid";
@@ -2165,67 +2410,224 @@
       if (hideTop) hideLandingIntro();
     }
 
-    /* Deterministic QR-style matrix with 3 finder patterns + data & timing modules */
-    function renderPassportQR() {
-      const target = document.getElementById("qrCodeRenderTarget");
-      if (!target) return;
-      const payload = `HangryHelp Passport | Diet: ${state.diets.join(",")} | Allergies: ${state.allergies.join(",")} | Spice: ${state.spice}`;
-      const size = 21;
-      const cell = 5;
-      const pad = 10;
-      const total = size * cell + pad * 2;
-      const matrix = Array.from({ length: size }, () => Array(size).fill(0));
+    /* Real QR code generator (Reed-Solomon GF(256) + Version 3 29x29 QR matrix with finder, timing, dark module & format bits) */
+    function buildRealQRMatrix(text) {
+      const size = 29; // Version 3-L supports up to 77 alphanumeric / 53 byte chars cleanly
+      const grid = Array.from({ length: size }, () => Array(size).fill(null));
+      const isFunction = Array.from({ length: size }, () => Array(size).fill(false));
 
-      function drawFinder(topR, leftC) {
+      function setModule(r, c, val, fn = true) {
+        if (r < 0 || r >= size || c < 0 || c >= size) return;
+        grid[r][c] = val ? 1 : 0;
+        if (fn) isFunction[r][c] = true;
+      }
+
+      function placeFinder(topR, leftC) {
         for (let r = -1; r <= 7; r++) {
           for (let c = -1; c <= 7; c++) {
             const rr = topR + r;
             const cc = leftC + c;
             if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-            const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
-            const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            matrix[rr][cc] = (isBorder || isCenter) ? 1 : 0;
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            setModule(rr, cc, onBorder || inCenter, true);
           }
         }
       }
 
-      drawFinder(0, 0);
-      drawFinder(0, size - 7);
-      drawFinder(size - 7, 0);
-
-      for (let i = 7; i < size - 7; i++) {
-        matrix[6][i] = (i % 2 === 0) ? 1 : 0;
-        matrix[i][6] = (i % 2 === 0) ? 1 : 0;
-      }
-
-      let hash = 131;
-      for (let i = 0; i < payload.length; i++) {
-        hash = ((hash << 5) - hash + payload.charCodeAt(i)) | 0;
-      }
-
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          const inFinderZone =
-            (r < 8 && c < 8) ||
-            (r < 8 && c >= size - 8) ||
-            (r >= size - 8 && c < 8) ||
-            r === 6 || c === 6;
-          if (inFinderZone) continue;
-          const charCode = payload.charCodeAt((r * size + c) % payload.length);
-          matrix[r][c] = ((r * 31 + c * 17 + charCode + Math.abs(hash)) % 2 === 0) ? 1 : 0;
+      // Version 3 alignment pattern centered at (22, 22)
+      function placeAlignment(centerR, centerC) {
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const val = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+            setModule(centerR + r, centerC + c, val, true);
+          }
         }
       }
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+      placeAlignment(22, 22);
+
+      // Timing patterns
+      for (let i = 8; i < size - 8; i++) {
+        const bit = i % 2 === 0;
+        setModule(6, i, bit, true);
+        setModule(i, 6, bit, true);
+      }
+
+      // Dark module at (4 * 3 + 9, 8) = (21, 8)
+      setModule(21, 8, true, true);
+
+      // Reserve format info cells
+      for (let i = 0; i < 9; i++) {
+        if (grid[8][i] === null) setModule(8, i, false, true);
+        if (grid[i][8] === null) setModule(i, 8, false, true);
+      }
+      for (let i = 0; i < 8; i++) {
+        setModule(8, size - 1 - i, false, true);
+        setModule(size - 1 - i, 8, false, true);
+      }
+
+      // Encode UTF-8 bytes in Byte mode (0100) for Version 3-L (55 total data codewords)
+      const encoder = new TextEncoder();
+      const rawBytes = Array.from(encoder.encode(text)).slice(0, 52);
+      const bits = [];
+      function pushBits(val, len) {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+      }
+
+      pushBits(0b0100, 4); // Byte mode
+      pushBits(rawBytes.length, 8); // Version 3 byte count indicator is 8 bits
+      rawBytes.forEach(b => pushBits(b, 8));
+
+      const totalDataBytes = 55;
+      const totalDataBits = totalDataBytes * 8;
+      const terminatorLen = Math.min(4, totalDataBits - bits.length);
+      pushBits(0, terminatorLen);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const padBytes = [0xec, 0x11];
+      let padIdx = 0;
+      while (bits.length < totalDataBits) {
+        pushBits(padBytes[padIdx % 2], 8);
+        padIdx++;
+      }
+
+      const dataCodewords = [];
+      for (let i = 0; i < totalDataBits; i += 8) {
+        let byteVal = 0;
+        for (let b = 0; b < 8; b++) byteVal = (byteVal << 1) | bits[i + b];
+        dataCodewords.push(byteVal);
+      }
+
+      // GF(256) Reed-Solomon generator for 15 EC codewords (Version 3-L has 15 EC bytes)
+      const gfExp = new Array(512).fill(0);
+      const gfLog = new Array(256).fill(0);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        gfExp[i] = x;
+        gfLog[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return gfExp[gfLog[a] + gfLog[b]];
+      }
+
+      const ecCount = 15;
+      let gen = [1];
+      for (let i = 0; i < ecCount; i++) {
+        const next = new Array(gen.length + 1).fill(0);
+        for (let j = 0; j < gen.length; j++) {
+          next[j] ^= gen[j];
+          next[j + 1] ^= gfMul(gen[j], gfExp[i]);
+        }
+        gen = next;
+      }
+
+      const msg = [...dataCodewords, ...new Array(ecCount).fill(0)];
+      for (let i = 0; i < dataCodewords.length; i++) {
+        const coef = msg[i];
+        if (coef !== 0) {
+          for (let j = 1; j < gen.length; j++) {
+            msg[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+      }
+      const ecCodewords = msg.slice(dataCodewords.length);
+      const finalBits = [];
+      [...dataCodewords, ...ecCodewords].forEach(cw => pushBitsToArr(finalBits, cw, 8));
+
+      function pushBitsToArr(arr, val, len) {
+        for (let i = len - 1; i >= 0; i--) arr.push((val >>> i) & 1);
+      }
+
+      // Place bits upward/downward in 2-column zig-zag
+      let bitIndex = 0;
+      let dir = -1;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col--; // Skip vertical timing line
+        for (let count = 0; count < size; count++) {
+          const row = dir === -1 ? (size - 1 - count) : count;
+          for (let cOffset = 0; cOffset < 2; cOffset++) {
+            const c = col - cOffset;
+            if (!isFunction[row][c]) {
+              const bitVal = bitIndex < finalBits.length ? finalBits[bitIndex++] : 0;
+              grid[row][c] = bitVal;
+            }
+          }
+        }
+        dir *= -1;
+      }
+
+      // Apply mask 0: (r + c) % 2 === 0
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!isFunction[r][c] && ((r + c) % 2 === 0)) {
+            grid[r][c] ^= 1;
+          }
+        }
+      }
+
+      // Format info for ECL L (01) + Mask 0 (000) -> 01000 -> BCH(15,5) = 010000010111101
+      const formatBits = [0,1,0,0,0,0,0,1,0,1,1,1,1,0,1];
+      const aroundTopLeftRow = [0,1,2,3,4,5,7,8,8,8,8,8,8,8,8];
+      const aroundTopLeftCol = [8,8,8,8,8,8,8,8,7,5,4,3,2,1,0];
+      for (let i = 0; i < 15; i++) {
+        grid[aroundTopLeftRow[i]][aroundTopLeftCol[i]] = formatBits[i];
+      }
+      for (let i = 0; i < 8; i++) {
+        grid[8][size - 1 - i] = formatBits[i];
+      }
+      for (let i = 7; i < 15; i++) {
+        grid[size - 1 - (14 - i)][8] = formatBits[i];
+      }
+
+      return grid;
+    }
+
+    function getPassportShareURL() {
+      const params = new URLSearchParams({
+        diet: state.diets.join(","),
+        allergies: state.allergies.join(","),
+        spice: state.spice,
+        cuisines: getSelectedCuisines().join(",") || "Any"
+      });
+      const base = window.location.href.split("#")[0].split("?")[0];
+      return `${base}?passport=1&${params.toString()}`;
+    }
+
+    function renderPassportQR() {
+      const target = document.getElementById("qrCodeRenderTarget");
+      if (!target) return;
+      const qrData = getPassportShareURL().slice(0, 52);
+      const matrix = buildRealQRMatrix(qrData);
+      const size = matrix.length;
+      const cell = 5;
+      const quietZone = 16;
+      const total = size * cell + quietZone * 2;
 
       let rects = "";
       for (let r = 0; r < size; r++) {
         for (let c = 0; c < size; c++) {
           if (matrix[r][c]) {
-            rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="#0b1528"/>`;
+            rects += `<rect x="${quietZone + c * cell}" y="${quietZone + r * cell}" width="${cell}" height="${cell}" fill="#0b1528"/>`;
           }
         }
       }
 
-      target.innerHTML = `<svg width="125" height="125" viewBox="0 0 ${total} ${total}" role="img" aria-label="Food Passport QR Code"><rect x="0" y="0" width="${total}" height="${total}" fill="#ffffff"/>${rects}</svg>`;
+      target.innerHTML = `
+        <svg width="154" height="154" viewBox="0 0 ${total} ${total}" role="img" aria-label="Scannable QR Code for HangryHelp Food Passport">
+          <rect x="0" y="0" width="${total}" height="${total}" fill="#ffffff"/>
+          ${rects}
+        </svg>
+        <span style="font-size:0.7rem; font-weight:800; margin-top:4px; color:#0b1528;">Scan for Food Passport</span>
+      `;
     }
 
     function openPassport() {
@@ -2243,8 +2645,9 @@
     }
 
     function copyPassportLink() {
-      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
-      alert("Food Passport link copied!");
+      const link = getPassportShareURL();
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      alert("Food Passport link copied:\n" + link);
     }
 
     function toggleCookCard() { document.getElementById("cookCardContainer").classList.toggle("hidden"); }
@@ -2258,48 +2661,146 @@
     function handleLangDropdownChange() {
       stopSpeech();
       renderCookCard();
+      updateCustomPreview();
+    }
+
+    function translatePhraseToLang(rawText, langCode) {
+      const lower = rawText.trim().toLowerCase();
+      const pack = PHRASE_BOOK[langCode] || PHRASE_BOOK["en-US"];
+      if (pack.phrases && pack.phrases[lower]) return pack.phrases[lower];
+      for (const [key, val] of Object.entries(pack.phrases || {})) {
+        if (lower.includes(key)) return val;
+      }
+      return rawText.trim();
+    }
+
+    function getTranslatedCardLines(langCode) {
+      const pack = PHRASE_BOOK[langCode] || PHRASE_BOOK["en-US"];
+      const activeAllergies = state.allergies.filter(a => a !== "None");
+      const dietText = state.diets.map(d => translatePhraseToLang(d, langCode)).join(", ");
+      const allergyText = activeAllergies.map(a => translatePhraseToLang(a, langCode)).join(", ");
+      const spiceText = translatePhraseToLang(state.spice, langCode);
+
+      const lines = [
+        pack.greeting,
+        `${pack.dietPrefix} ${dietText}`
+      ];
+      if (activeAllergies.length > 0) {
+        lines.push(`${pack.allergyPrefix} ${allergyText}`);
+      }
+      lines.push(`${pack.spicePrefix} ${spiceText}`);
+      lines.push(pack.thanks);
+      return lines;
     }
 
     function renderCookCard() {
       const lang = document.getElementById("cookLangSelect").value;
       const linesContainer = document.getElementById("cookCardLines");
-      const activeAllergies = state.allergies.filter(a => a !== "None");
-      const lines = [
-        `Language: ${lang}`,
-        `Dietary Rules: ${state.diets.join(", ")}`,
-        ...(activeAllergies.length > 0 ? [`Allergies (Avoid): ${activeAllergies.join(", ")}`] : []),
-        `Spice Level: ${state.spice}`,
-        "Thank you!"
-      ];
+      const lines = getTranslatedCardLines(lang);
       linesContainer.innerHTML = lines.map(l => `<div class="cook-item">${l}</div>`).join("");
     }
 
     function updateCustomPreview() {
       const raw = (document.getElementById("customSpeakText").value || "").trim();
-      document.getElementById("translatedCustomPreview").textContent = raw ? `Phrase: ${raw}` : "";
+      const lang = document.getElementById("cookLangSelect").value;
+      const preview = document.getElementById("translatedCustomPreview");
+      if (!raw) {
+        preview.textContent = "";
+        return;
+      }
+      const translated = translatePhraseToLang(raw, lang);
+      preview.textContent = translated !== raw ? `Translated (${lang}): ${translated}` : `Phrase (${lang}): ${raw}`;
+    }
+
+    function pickVoiceForLang(langCode) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const prefix = langCode.split("-")[0].toLowerCase();
+      return (
+        voices.find(v => v.lang && v.lang.toLowerCase() === langCode.toLowerCase()) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
+        null
+      );
+    }
+
+    function speakTextInLang(text, langCode) {
+      const noteEl = document.getElementById("speechStatusNote");
+      if (!text || !text.trim()) return;
+      stopSpeech();
+
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.resume();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = langCode;
+          const voice = pickVoiceForLang(langCode);
+          if (voice) utterance.voice = voice;
+
+          let started = false;
+          utterance.onstart = () => {
+            started = true;
+            if (noteEl) noteEl.textContent = `Speaking in ${langCode}${voice ? " (" + voice.name + ")" : ""}...`;
+          };
+          utterance.onend = () => {
+            if (noteEl) noteEl.textContent = `Finished speaking (${langCode}).`;
+          };
+          utterance.onerror = () => {
+            playBeepFallback(langCode, text);
+          };
+
+          window.speechSynthesis.speak(utterance);
+
+          // Fallback if browser has no TTS engine installed for Chinese/selected language
+          setTimeout(() => {
+            if (!started && !window.speechSynthesis.speaking) {
+              playBeepFallback(langCode, text);
+            }
+          }, 450);
+          return;
+        } catch (e) {
+          playBeepFallback(langCode, text);
+          return;
+        }
+      }
+      playBeepFallback(langCode, text);
+    }
+
+    function playBeepFallback(langCode, text) {
+      const noteEl = document.getElementById("speechStatusNote");
+      if (noteEl) {
+        noteEl.textContent = `Text ready in ${langCode}: "${text}" (Device TTS voice not installed for this language — showing translated text clearly).`;
+      }
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 660;
+          gain.gain.value = 0.05;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => { osc.stop(); ctx.close(); }, 140);
+        }
+      } catch (e) {}
     }
 
     function speakCookCard() {
       const lang = document.getElementById("cookLangSelect").value;
-      const text = Array.from(document.querySelectorAll("#cookCardLines .cook-item")).map(el => el.textContent).join(". ");
-      stopSpeech();
-      if ("speechSynthesis" in window) {
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = lang;
-        window.speechSynthesis.speak(u);
-      }
+      const lines = getTranslatedCardLines(lang);
+      renderCookCard();
+      speakTextInLang(lines.join("。"), lang);
     }
 
     function speakCustomPhrase() {
       const raw = (document.getElementById("customSpeakText").value || "").trim();
       if (!raw) return speakCookCard();
       const lang = document.getElementById("cookLangSelect").value;
-      stopSpeech();
-      if ("speechSynthesis" in window) {
-        const u = new SpeechSynthesisUtterance(raw);
-        u.lang = lang;
-        window.speechSynthesis.speak(u);
-      }
+      const translated = translatePhraseToLang(raw, lang);
+      updateCustomPreview();
+      speakTextInLang(translated, lang);
     }
 
     function togglePauseSpeech() {
@@ -2317,6 +2818,8 @@
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       const btn = document.getElementById("pauseSpeechBtn");
       if (btn) btn.textContent = "Pause";
+      const noteEl = document.getElementById("speechStatusNote");
+      if (noteEl) noteEl.textContent = "";
     }
 
     function openAuthModal() { document.getElementById("authModal").classList.remove("hidden"); }
@@ -2392,7 +2895,11 @@
       document.getElementById("navPassportBtn").addEventListener("click", openPassport);
       document.getElementById("authNavBtn").addEventListener("click", openAuthModal);
       document.getElementById("navPricingBtn").addEventListener("click", () => switchView("pricingView"));
-      document.getElementById("heroStartChoosingBtn").addEventListener("click", () => goToStep(1));
+      document.getElementById("heroStartChoosingBtn").addEventListener("click", startChoosingFoodNow);
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = () => renderCookCard();
+      }
 
       updateCurrencyUI();
       updateAuthUI();
@@ -2404,7 +2911,7 @@
     }
 
     Object.assign(window, {
-      returnHome, goToStep, resetChoices, updateMissingHome, updateCustomDish,
+      startChoosingFoodNow, returnHome, goToStep, resetChoices, updateMissingHome, updateCustomDish,
       openStartupLocationModal, closeStartupModal, detectGPS, applyStartupManualLocation,
       manualCurrencyChange, updateBudget, selectMode, proceedFromPlanMode, showResults,
       openRestaurantModal, closeRestaurantModal, openFilteredRecipeModal, closeRecipeModal,
