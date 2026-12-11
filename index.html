@@ -4,551 +4,770 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HangryHelp — Eat Smart, Live Happy</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --navy: #0b1528;
-      --navy-light: #142340;
-      --navy-card: rgba(24, 42, 77, 0.96);
+      --navy-bg: #0b1528;
+      --navy-card: #132340;
+      --navy-elevated: #1b3056;
       --cream: #fdf8ee;
       --mustard: #f2b705;
-      --mustard-hover: #dca500;
+      --mustard-hover: #ffca28;
       --mint: #2ec4b6;
       --coral: #ff5c4d;
-      --text-light: #fdf8ee;
-      --text-muted: #c2cfe8;
-      --border: rgba(253, 248, 238, 0.18);
+      --text-light: #f4f7fb;
+      --text-muted: #b4c2dc;
+      --border: rgba(242, 183, 5, 0.24);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
 
     body.light-mode {
-      --navy: #fbf5e8;
-      --navy-light: #f2e7d1;
-      --navy-card: rgba(255, 255, 255, 0.97);
-      --text-light: #0b1528;
-      --text-muted: #495975;
-      --border: rgba(11, 21, 40, 0.16);
+      --navy-bg: #f6f2e9;
+      --navy-card: #ffffff;
+      --navy-elevated: #eef2f8;
+      --text-light: #10203b;
+      --text-muted: #4b5d7a;
+      --border: rgba(16, 32, 59, 0.16);
+      --shadow: 0 8px 20px rgba(16, 32, 59, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--navy);
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(242, 183, 5, 0.2), transparent 42%),
-        radial-gradient(circle at 88% 16%, rgba(46, 196, 182, 0.16), transparent 44%),
-        radial-gradient(rgba(253, 248, 238, 0.055) 1.5px, transparent 1.5px);
-      background-size: 100% 100%, 100% 100%, 26px 26px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--navy-bg);
       color: var(--text-light);
       min-height: 100vh;
-      padding-bottom: 72px;
-      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes steamRise {
-      0%, 100% { transform: translateY(0); opacity: 0.55; }
-      50% { transform: translateY(-6px); opacity: 1; }
-    }
-    .steam-line { animation: steamRise 2.4s ease-in-out infinite; }
 
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 24px;
-      background-color: var(--navy-light);
+      background: rgba(11, 21, 40, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-      gap: 12px;
+      padding: 12px 24px;
       position: sticky;
       top: 0;
       z-index: 40;
-      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    body.light-mode header {
+      background: rgba(255, 255, 255, 0.94);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
-      flex-shrink: 0;
-      margin-right: auto;
     }
-    .logo-svg-wrap {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: #fdf8ee;
-      border: 2px solid var(--mustard);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+
+    .brand-text h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
     }
-    .brand-text h1 { font-size: 1.25rem; font-weight: 800; line-height: 1.15; }
-    .brand-text span { font-size: 0.76rem; color: var(--mustard); font-weight: 700; display: block; }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--mustard);
+      font-weight: 700;
+    }
 
     .nav-actions {
       display: flex;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      margin-left: auto;
     }
 
     .btn {
-      padding: 8px 13px;
-      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--navy-card);
+      background: var(--navy-elevated);
       color: var(--text-light);
-      font-weight: 600;
-      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.18s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      white-space: nowrap;
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
-    .btn:hover { border-color: var(--mustard); transform: translateY(-1px); }
-    .btn-primary { background: var(--mustard); color: #0b1528; border: none; font-weight: 800; }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--mustard);
+      color: #0b1528;
+      border-color: var(--mustard);
+    }
+
     .btn-primary:hover { background: var(--mustard-hover); }
-    .btn-secondary { background: rgba(46, 196, 182, 0.22); border-color: var(--mint); color: var(--text-light); }
-    .btn-stop { background: #d92d20; color: #ffffff; border: 2px solid #ff8a80; font-weight: 800; }
-    .btn-stop:hover { background: #b42318; }
+
+    .btn-secondary {
+      background: var(--mint);
+      color: #072220;
+      border-color: var(--mint);
+    }
+
+    .btn-stop {
+      background: var(--coral);
+      color: #ffffff;
+      border-color: var(--coral);
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--navy-card);
+      color: var(--text-light);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .container {
       max-width: 1080px;
       margin: 0 auto;
       padding: 20px;
-      position: relative;
-      z-index: 1;
     }
 
     .hero-showcase {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 20px;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
       align-items: center;
-      background: linear-gradient(125deg, rgba(242, 183, 5, 0.2), var(--navy-card) 52%, rgba(46, 196, 182, 0.16));
+      background: var(--navy-card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 24px;
-      margin-bottom: 18px;
-      animation: fadeSlideUp 0.35s ease;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
-    @media (max-width: 820px) { .hero-showcase { grid-template-columns: 1fr; } }
-    .hero-showcase h2 { font-size: 1.58rem; margin-bottom: 8px; color: var(--mustard); line-height: 1.25; }
-    .hero-showcase p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 14px; }
+
+    @media (max-width: 780px) {
+      .hero-showcase { grid-template-columns: 1fr; }
+    }
+
+    .hero-showcase h2 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero-showcase p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
     .svg-frame {
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 2px solid rgba(242, 183, 5, 0.45);
-      background: #10203b;
-      padding: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .steam-line {
+      animation: steamFloat 2.2s ease-in-out infinite;
+    }
+
+    @keyframes steamFloat {
+      0%, 100% { transform: translateY(0px); opacity: 0.75; }
+      50% { transform: translateY(-4px); opacity: 1; }
     }
 
     .home-perk-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
     }
+
+    @media (max-width: 860px) {
+      .home-perk-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .home-perk-strip { grid-template-columns: 1fr; }
+    }
+
     .perk-tile {
       background: var(--navy-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 12px;
+      padding: 12px;
     }
-    .perk-tile strong { display: block; color: var(--mustard); font-size: 0.95rem; margin-bottom: 4px; }
-    .perk-tile span { font-size: 0.84rem; color: var(--text-muted); line-height: 1.4; display: block; }
 
-    .visual-selection-banner {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 14px;
-      align-items: center;
-      background: var(--navy-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 2;
-      width: 100%;
+    .perk-tile strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--mustard);
+      margin-bottom: 3px;
     }
-    @media (max-width: 540px) {
-      .visual-selection-banner { grid-template-columns: 1fr; }
+
+    .perk-tile span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
-    .visual-selection-banner strong { color: var(--mustard); display: block; margin-bottom: 3px; font-size: 0.98rem; }
-    .visual-selection-banner p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.4; }
 
     .budget-card {
       background: var(--navy-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px 20px;
-      margin-bottom: 18px;
+      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 14px;
-      position: relative;
-      z-index: 2;
+      margin-bottom: 16px;
     }
-    .budget-info small { text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.72rem; color: var(--text-muted); display: block; }
-    .budget-amount { font-size: 1.6rem; font-weight: 800; color: var(--mustard); }
-    .budget-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-    input[type="number"], input[type="text"], input[type="email"], select {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--navy);
+    .budget-info small {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.8rem;
+    }
+
+    .budget-amount {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--mustard);
+    }
+
+    .budget-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    input, select {
+      background: var(--navy-elevated);
       color: var(--text-light);
-      font-size: 0.92rem;
-      outline: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
     }
 
-    .wizard-step { animation: fadeSlideUp 0.25s ease; }
-    .step-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
-    .step-indicator { font-size: 0.85rem; font-weight: 700; color: var(--mustard); text-transform: uppercase; letter-spacing: 0.05em; }
-    .step-title { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
-    .step-subtitle { color: var(--text-muted); margin-bottom: 16px; font-size: 0.94rem; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
 
-    .sub-block { background: var(--navy-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; }
-    .sub-block h3 { font-size: 1.05rem; color: var(--mustard); margin-bottom: 4px; }
-    .sub-block p.hint { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px; }
-
-    .chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .chip {
-      padding: 12px;
-      border-radius: 12px;
+    .visual-selection-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       background: var(--navy-card);
       border: 1px solid var(--border);
-      color: var(--text-light);
-      font-weight: 600;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .visual-selection-banner p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .wizard-step {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .step-indicator {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--mustard);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .step-title {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .step-subtitle {
+      color: var(--text-muted);
       font-size: 0.9rem;
-      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .sub-block {
+      background: var(--navy-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .sub-block h3 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .sub-block .hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--navy-card);
+      color: var(--text-light);
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
       user-select: none;
     }
-    .chip:hover { border-color: var(--mustard); }
-    .chip.selected { background: var(--mustard); color: #0b1528; border-color: var(--mustard); font-weight: 800; }
-    .chip.allergy-selected { background: var(--coral); color: #ffffff; border-color: var(--coral); font-weight: 800; }
 
-    .option-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .option-card { padding: 18px; border-radius: 14px; background: var(--navy-card); border: 1px solid var(--border); cursor: pointer; }
-    .option-card.selected { border: 2px solid var(--mustard); background: rgba(242, 183, 5, 0.14); }
-    .option-card h3 { margin-bottom: 6px; font-size: 1.08rem; }
-    .option-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
+    .chip.selected {
+      background: var(--mustard);
+      color: #0b1528;
+      border-color: var(--mustard);
+    }
+
+    .chip.allergy-selected {
+      background: var(--coral);
+      color: #ffffff;
+      border-color: var(--coral);
+    }
+
+    .option-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .option-card-grid { grid-template-columns: 1fr; }
+    }
+
+    .option-card {
+      background: var(--navy-elevated);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .option-card.selected {
+      border-color: var(--mustard);
+    }
+
+    .option-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      color: var(--mustard);
+    }
+
+    .option-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
 
     .wizard-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 22px;
+      gap: 10px;
+      margin-top: 18px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
-      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .compare-banner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .compare-banner { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .compare-box {
+      background: var(--navy-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .compare-box small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .compare-box strong {
+      font-size: 1.15rem;
+      color: var(--mint);
     }
 
     .result-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-      align-items: stretch;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
     }
+
     .result-card {
-      background: var(--navy-card);
+      background: var(--navy-elevated);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
       cursor: pointer;
-      overflow: hidden;
-      word-wrap: break-word;
     }
-    .result-card:hover { border-color: var(--mustard); transform: translateY(-2px); }
 
     .badge {
       display: inline-block;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(242, 183, 5, 0.2);
+      background: rgba(242, 183, 5, 0.16);
       color: var(--mustard);
-      margin-bottom: 6px;
-    }
-    .spot-name { font-size: 0.9rem; font-weight: 800; color: var(--mint); margin-bottom: 6px; line-height: 1.35; }
-    .dish-options-list {
-      background: rgba(11, 21, 40, 0.45);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-top: 8px;
-      font-size: 0.83rem;
-      line-height: 1.45;
-    }
-    body.light-mode .dish-options-list { background: rgba(242, 231, 209, 0.55); }
-    .delivery-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .delivery-pill {
       font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: rgba(46, 196, 182, 0.14);
-      border: 1px solid rgba(46, 196, 182, 0.35);
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
-    .price-tag { font-size: 1.05rem; font-weight: 800; color: var(--mustard); }
 
-    .compare-banner {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
+    .price-tag {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--mustard);
+    }
+
+    .spot-name {
+      font-size: 0.84rem;
+      color: var(--mint);
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .dish-options-list {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .delivery-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .delivery-pill {
       background: var(--navy-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
-    .compare-box { background: rgba(11, 21, 40, 0.45); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    body.light-mode .compare-box { background: rgba(242, 231, 209, 0.55); }
-    .compare-box small { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 4px; }
-    .compare-box strong { font-size: 1.25rem; color: var(--mustard); }
 
     .timetable-row {
       display: grid;
-      grid-template-columns: 2.15fr 1fr;
-      gap: 14px;
-      background: var(--navy-card);
+      grid-template-columns: 1fr 270px;
+      gap: 12px;
+      background: var(--navy-elevated);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
-    @media (max-width: 820px) { .timetable-row { grid-template-columns: 1fr; } }
+
+    @media (max-width: 860px) {
+      .timetable-row { grid-template-columns: 1fr; }
+    }
 
     .timetable-day-title {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
-    .timetable-day-title h3 { color: var(--mustard); font-size: 1.15rem; }
-    .timetable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; }
+
+    @media (max-width: 680px) {
+      .timetable-grid { grid-template-columns: repeat(2, 1fr); }
+    }
 
     .tt-cell {
-      background: rgba(11, 21, 40, 0.52);
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tt-cell.eatout-mode {
+      border-color: var(--mint);
+    }
+
+    .tt-cell-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--mustard);
+      margin-bottom: 4px;
+    }
+
+    .tt-meal-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+
+    .tt-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .tt-cell-actions {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .day-grocery-side {
+      background: var(--navy-card);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
-      font-size: 0.84rem;
     }
-    body.light-mode .tt-cell { background: rgba(242, 231, 209, 0.5); }
-    .tt-cell.eatout-mode { border-color: var(--mint); background: rgba(46, 196, 182, 0.14); }
-    .tt-cell-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--mint); display: flex; justify-content: space-between; }
-    .tt-meal-name { font-weight: 700; cursor: pointer; text-decoration: underline dotted rgba(242, 183, 5, 0.7); line-height: 1.35; }
-    .tt-meta { font-size: 0.76rem; color: var(--text-muted); line-height: 1.35; }
-    .tt-cell-actions { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
 
-    .mini-btn {
-      padding: 4px 8px;
-      font-size: 0.74rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--navy-light);
-      color: var(--text-light);
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .mini-btn:hover { border-color: var(--mustard); }
-
-    .day-grocery-side {
-      background: rgba(46, 196, 182, 0.08);
-      border: 1px dashed var(--mint);
-      border-radius: 12px;
-      padding: 12px;
+    .day-grocery-side h4 {
       font-size: 0.84rem;
+      color: var(--mustard);
+      margin-bottom: 6px;
+    }
+
+    .checklist-items {
+      list-style: none;
+      font-size: 0.78rem;
+    }
+
+    .checklist-item {
+      margin-bottom: 5px;
+    }
+
+    .checklist-item label {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 6px;
+      cursor: pointer;
     }
-    .day-grocery-side h4 { color: var(--mint); font-size: 0.9rem; margin-bottom: 6px; }
-    .checklist-items { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .checklist-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.83rem; }
-    .checklist-item input[type="checkbox"] { accent-color: var(--mint); width: 15px; height: 15px; cursor: pointer; }
-    .checklist-item.checked-item span { text-decoration: line-through; opacity: 0.55; }
+
+    .checked-item span {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
 
     .weekly-verdict-card {
-      background: linear-gradient(120deg, rgba(46, 196, 182, 0.16), var(--navy-card) 55%, rgba(242, 183, 5, 0.18));
+      background: var(--navy-elevated);
+      border: 1px solid var(--mustard);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .passport-booklet {
+      background: #10203b;
+      color: #fdf8ee;
       border: 2px solid var(--mustard);
       border-radius: 18px;
       padding: 20px;
-      margin-top: 18px;
+      margin-bottom: 16px;
     }
-    .weekly-verdict-card h3 { font-size: 1.3rem; color: var(--mustard); margin-bottom: 6px; }
+
+    .passport-stamp {
+      display: inline-block;
+      background: var(--mustard);
+      color: #0b1528;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .passport-grid { grid-template-columns: 1fr; }
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 12px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cook-card-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .cook-card-box.bg-navy { background: #10203b; color: #fdf8ee; }
+    .cook-card-box.bg-cream { background: #fdf8ee; color: #0b1528; }
+    .cook-card-box.bg-mustard { background: #3b2d07; color: #f2b705; }
+    .cook-card-box.bg-mint { background: #0e2e2b; color: #2ec4b6; }
+    .cook-card-box.bg-charcoal { background: #191d24; color: #fdf8ee; }
+
+    .color-swatch-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .swatch-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cook-item {
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(128, 128, 128, 0.35);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(7, 13, 26, 0.86);
-      backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.72);
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
-      padding: 76px 16px 24px;
-      z-index: 200;
+      padding: 16px;
+      z-index: 60;
       overflow-y: auto;
     }
+
     .modal-card {
-      background: var(--navy-light);
-      border: 2px solid var(--mustard);
-      border-radius: 18px;
-      max-width: 640px;
-      width: 100%;
-      max-height: calc(100vh - 104px);
-      overflow-y: auto;
-      padding: 18px 20px 22px;
+      background: var(--navy-card);
       color: var(--text-light);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      max-width: 660px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
     }
+
     .modal-header-sticky {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
     }
-    .modal-card h3 { font-size: 1.2rem; color: var(--mustard); margin-bottom: 4px; line-height: 1.3; }
+
     .modal-section-title {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--mint);
-      margin: 14px 0 6px;
+      font-size: 0.9rem;
       font-weight: 800;
+      color: var(--mustard);
+      margin: 12px 0 6px;
     }
+
     .recipe-list {
-      padding-left: 20px;
-      line-height: 1.6;
+      padding-left: 18px;
       font-size: 0.88rem;
+      line-height: 1.5;
     }
+
     .recipe-list li {
-      margin-bottom: 7px;
+      margin-bottom: 5px;
     }
+
     .store-breakdown-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 8px;
-      margin-top: 6px;
     }
+
     .store-card {
-      background: var(--navy-card);
+      background: var(--navy-elevated);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 9px;
       font-size: 0.82rem;
-      line-height: 1.4;
-    }
-    .store-card h4 { color: var(--mustard); margin-bottom: 2px; font-size: 0.84rem; }
-
-    .view-section { display: none; }
-    .view-section.active { display: block; }
-
-    .passport-booklet {
-      background: linear-gradient(145deg, #16284c, #0f1d38);
-      border: 3px solid var(--mustard);
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 18px;
-      color: #fdf8ee;
-    }
-    .passport-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; align-items: center; margin-top: 12px; }
-    @media (max-width: 780px) { .passport-grid { grid-template-columns: 1fr; } }
-    .passport-stamp {
-      display: inline-block;
-      border: 2px dashed var(--mint);
-      color: var(--mint);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .qr-box {
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 12px;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--mustard);
-      color: #0b1528;
     }
 
-    .cook-card-box {
-      background: var(--navy-card);
-      color: var(--text-light);
-      border-radius: 16px;
-      padding: 22px;
-      margin-top: 14px;
-      border: 3px solid var(--mustard);
-      transition: background 0.2s, color 0.2s;
-    }
-    .cook-card-box.bg-cream { background: #fdf8ee; color: #0b1528; }
-    .cook-card-box.bg-navy { background: #10203b; color: #fdf8ee; }
-    .cook-card-box.bg-mustard { background: #3b2d07; color: #fdf8ee; }
-    .cook-card-box.bg-mint { background: #0e2e2b; color: #fdf8ee; }
-    .cook-card-box.bg-charcoal { background: #191d24; color: #fdf8ee; }
-
-    .cook-item {
-      padding: 11px 13px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(242, 183, 5, 0.35);
-      border-radius: 10px;
-      margin-bottom: 9px;
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-    .cook-card-box.bg-cream .cook-item { background: #f2ead9; color: #0b1528; border-color: rgba(11, 21, 40, 0.15); }
-
-    .color-swatch-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
-    .swatch-btn {
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 2px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
+    .store-card h4 {
+      font-size: 0.86rem;
+      margin-bottom: 3px;
     }
 
     .payment-banner {
@@ -573,12 +792,16 @@
   <header>
     <div class="brand" id="brandHomeBtn">
       <div class="logo-svg-wrap" title="HangryHelp">
-        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" role="img" aria-label="HangryHelp clock logo with spoon and fork">
           <circle cx="32" cy="32" r="28" fill="#fdf8ee" stroke="#18294a" stroke-width="3.5"/>
-          <circle cx="32" cy="32" r="20" fill="#eef4ff" stroke="#f2b705" stroke-width="2.5"/>
-          <path d="M32 15V46" stroke="#18294a" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M32 32H47.5C49.5 32 50.5 33.8 49.5 35.4H32V32Z" fill="#7c8da8" stroke="#18294a" stroke-width="2"/>
-          <circle cx="32" cy="32" r="3.5" fill="#f2b705" stroke="#18294a" stroke-width="2"/>
+          <circle cx="32" cy="32" r="21" fill="#eef4ff" stroke="#f2b705" stroke-width="2.2"/>
+          <line x1="32" y1="13" x2="32" y2="16" stroke="#18294a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="32" y1="48" x2="32" y2="51" stroke="#18294a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="13" y1="32" x2="16" y2="32" stroke="#18294a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="48" y1="32" x2="51" y2="32" stroke="#18294a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 21V28M25 21V28M28 21V28M22 28C22 30.5 28 30.5 28 28M25 30.5V43" stroke="#18294a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M41 21C38.5 21 37 23.5 37 26.5C37 29.2 38.6 31 41 31C43.4 31 45 29.2 45 26.5C45 23.5 43.5 21 41 21ZM41 31V43" stroke="#18294a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="3.4" fill="#f2b705" stroke="#18294a" stroke-width="2"/>
         </svg>
       </div>
       <div class="brand-text">
@@ -975,7 +1198,7 @@
           <div>
             <h2 class="step-title" style="color:#fdf8ee;">Shareable Food Passport &amp; Cook Card</h2>
             <p style="color:#c2cfe8; font-size:0.92rem; margin-bottom:12px;">
-              Scan the QR code with any phone camera anywhere in the world or show your Spoken Cook Card to friends and chefs.
+              Scan the QR code with any phone camera anywhere in the world or share your Food Passport link with friends and chefs.
             </p>
             <div style="background: rgba(255,255,255,0.08); border-radius:12px; padding:12px 14px; margin-bottom:12px;">
               <strong style="color:var(--mustard);">Your Active Food &amp; Allergy Rules:</strong>
@@ -984,8 +1207,9 @@
             <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
               <div class="qr-box" id="qrCodeRenderTarget" aria-label="Scannable Food Passport QR Code"></div>
               <div style="display: flex; flex-direction:column; gap: 8px;">
-                <button type="button" class="btn btn-primary" onclick="copyPassportLink()">Copy Passport Link</button>
+                <button type="button" class="btn btn-primary" id="copyPassportBtn" onclick="copyPassportLink()">Copy Passport Link</button>
                 <button type="button" class="btn btn-secondary" onclick="toggleCookCard()">Show / Hide Spoken Cook Card</button>
+                <small id="passportShareUrlPreview" style="color: var(--text-muted); max-width: 260px; word-break: break-all;"></small>
               </div>
             </div>
           </div>
@@ -1231,7 +1455,6 @@
     const ALLERGY_OPTIONS = ["None", "Seafood / Shellfish", "Fish", "Peanuts", "Tree Nuts", "Dairy / Lactose", "Eggs", "Soy", "Wheat / Gluten", "Sesame"];
     const SPICE_LEVELS = ["No Spice", "A Little Spicy", "Medium Heat", "Extra Spicy"];
 
-    /* Complete native-script dictionaries for 25+ languages with zero English fallbacks on non-English cards */
     const PHRASE_BOOK = {
       "en-US": {
         label: "English",
@@ -2019,6 +2242,147 @@
       }
     };
 
+    const COMMON_PHRASE_TRANSLATIONS = {
+      "less spicy": {
+        "en-US": "Less spicy please",
+        "th-TH": "ขอเผ็ดน้อยครับ/ค่ะ",
+        "zh-CN": "请少放辣",
+        "ja-JP": "辛さ控えめでお願いします",
+        "ko-KR": "덜 맵게 해주세요",
+        "hi-IN": "कृपया कम तीखा बनाइए",
+        "es-ES": "Menos picante, por favor",
+        "fr-FR": "Moins épicé, s'il vous plaît",
+        "de-DE": "Bitte weniger scharf",
+        "it-IT": "Meno piccante, per favore",
+        "pt-BR": "Menos apimentado, por favor",
+        "vi-VN": "Ít cay giúp mình",
+        "ms-MY": "Kurang pedas, terima kasih",
+        "id-ID": "Kurangi pedasnya ya",
+        "ar-SA": "قليل الفلفل الحار من فضلك",
+        "ru-RU": "Пожалуйста, не слишком остро",
+        "tr-TR": "Lütfen daha az acılı olsun",
+        "bn-IN": "দয়া করে কম ঝাল দিন",
+        "ta-IN": "தயவுசெய்து காரம் குறைவாக வைக்கவும்",
+        "ur-PK": "براہ کرم کم مرچ رکھیں",
+        "tl-PH": "Pakibawasan ang anghang"
+      },
+      "no spicy": {
+        "en-US": "No spice please",
+        "th-TH": "ไม่เผ็ดเลยครับ/ค่ะ",
+        "zh-CN": "请不要放辣",
+        "ja-JP": "辛味抜きでお願いします",
+        "ko-KR": "안 맵게 해주세요",
+        "hi-IN": "कृपया बिल्कुल तीखा न करें",
+        "es-ES": "Sin picante, por favor",
+        "fr-FR": "Pas épicé, s'il vous plaît",
+        "de-DE": "Bitte nicht scharf",
+        "it-IT": "Senza piccante, per favore",
+        "pt-BR": "Sem pimenta, por favor",
+        "vi-VN": "Không cay nhé",
+        "ms-MY": "Tidak pedas, terima kasih",
+        "id-ID": "Tidak pedas ya",
+        "ar-SA": "بدون فلفل حار من فضلك",
+        "ru-RU": "Пожалуйста, без острого",
+        "tr-TR": "Lütfen acısız olsun",
+        "bn-IN": "দয়া করে একদম ঝাল দেবেন না",
+        "ta-IN": "தயவுசெய்து காரம் வேண்டாம்",
+        "ur-PK": "براہ کرم بالکل مرچ نہ ڈالیں",
+        "tl-PH": "Huwag lagyan ng sili o anghang"
+      },
+      "extra spicy": {
+        "en-US": "Extra spicy please",
+        "th-TH": "ขอเผ็ดมากครับ/ค่ะ",
+        "zh-CN": "请加倍辣",
+        "ja-JP": "激辛でお願いします",
+        "ko-KR": "아주 맵게 해주세요",
+        "hi-IN": "कृपया और तीखा बनाइए",
+        "es-ES": "Muy picante, por favor",
+        "fr-FR": "Très épicé, s'il vous plaît",
+        "de-DE": "Bitte extra scharf",
+        "it-IT": "Molto piccante, per favore",
+        "pt-BR": "Bem apimentado, por favor",
+        "vi-VN": "Cay thêm giúp mình",
+        "ms-MY": "Lebih pedas, terima kasih",
+        "id-ID": "Tambah pedasnya ya",
+        "ar-SA": "حار جدًا من فضلك",
+        "ru-RU": "Пожалуйста, поострее",
+        "tr-TR": "Lütfen çok acılı olsun",
+        "bn-IN": "দয়া করে আরও ঝাল দিন",
+        "ta-IN": "தயவுசெய்து கூடுதல் காரம் சேர்க்கவும்",
+        "ur-PK": "براہ کرم زیادہ مرچ ڈالیں",
+        "tl-PH": "Pakidagdagan ang anghang"
+      },
+      "no peanuts": {
+        "en-US": "No peanuts please",
+        "th-TH": "ไม่ใส่ถั่วลิสงครับ/ค่ะ",
+        "zh-CN": "请不要放花生",
+        "ja-JP": "ピーナッツ抜きでお願いします",
+        "ko-KR": "땅콩 빼주세요",
+        "hi-IN": "कृपया मूंगफली न डालें",
+        "es-ES": "Sin cacahuetes, por favor",
+        "fr-FR": "Sans cacahuètes, s'il vous plaît",
+        "de-DE": "Bitte ohne Erdnüsse",
+        "it-IT": "Senza arachidi, per favore",
+        "pt-BR": "Sem amendoim, por favor",
+        "vi-VN": "Không đậu phộng nhé",
+        "ms-MY": "Tiada kacang tanah, terima kasih",
+        "id-ID": "Tanpa kacang tanah ya",
+        "ar-SA": "بدون فول سوداني من فضلك",
+        "ru-RU": "Пожалуйста, без арахиса",
+        "tr-TR": "Lütfen yer fıstığı olmasın",
+        "bn-IN": "দয়া করে চিনাবাদাম দেবেন না",
+        "ta-IN": "தயவுசெய்து வேர்க்கடலை சேர்க்க வேண்டாம்",
+        "ur-PK": "براہ کرم مونگ پھلی نہ ڈالیں",
+        "tl-PH": "Walang mani, pakiusap"
+      },
+      "no dairy": {
+        "en-US": "No dairy please",
+        "th-TH": "ไม่ใส่นมเนยครับ/ค่ะ",
+        "zh-CN": "请不要放奶制品",
+        "ja-JP": "乳製品抜きでお願いします",
+        "ko-KR": "유제품 빼주세요",
+        "hi-IN": "कृपया डेयरी उत्पाद न डालें",
+        "es-ES": "Sin lácteos, por favor",
+        "fr-FR": "Sans produits laitiers, s'il vous plaît",
+        "de-DE": "Bitte ohne Milchprodukte",
+        "it-IT": "Senza latticini, per favore",
+        "pt-BR": "Sem laticínios, por favor",
+        "vi-VN": "Không sữa hay bơ nhé",
+        "ms-MY": "Tiada tenusu, terima kasih",
+        "id-ID": "Tanpa produk susu ya",
+        "ar-SA": "بدون منتجات ألبان من فضلك",
+        "ru-RU": "Пожалуйста, без молочных продуктов",
+        "tr-TR": "Lütfen süt ürünü olmasın",
+        "bn-IN": "দয়া করে দুগ্ধজাত খাবার দেবেন না",
+        "ta-IN": "தயவுசெய்து பால் பொருட்கள் வேண்டாம்",
+        "ur-PK": "براہ کرم ڈیری نہ ڈالیں",
+        "tl-PH": "Walang gatas o dairy"
+      },
+      "extra veggies": {
+        "en-US": "Extra veggies please",
+        "th-TH": "ขอเพิ่มผักเยอะๆ ครับ/ค่ะ",
+        "zh-CN": "请多加蔬菜",
+        "ja-JP": "野菜多めでお願いします",
+        "ko-KR": "채소 많이 주세요",
+        "hi-IN": "कृपया सब्ज़ियाँ ज़्यादा डालें",
+        "es-ES": "Más verduras, por favor",
+        "fr-FR": "Plus de légumes, s'il vous plaît",
+        "de-DE": "Bitte extra Gemüse",
+        "it-IT": "Più verdure, per favore",
+        "pt-BR": "Mais legumes, por favor",
+        "vi-VN": "Thêm nhiều rau giúp mình",
+        "ms-MY": "Lebih banyak sayur, terima kasih",
+        "id-ID": "Tambah sayurnya ya",
+        "ar-SA": "خضار إضافية من فضلك",
+        "ru-RU": "Пожалуйста, побольше овощей",
+        "tr-TR": "Lütfen bol sebzeli olsun",
+        "bn-IN": "দয়া করে সবজি বেশি দিন",
+        "ta-IN": "தயவுசெய்து கூடுதல் காய்கறிகள் சேர்க்கவும்",
+        "ur-PK": "براہ کرم سبزیاں زیادہ ڈالیں",
+        "tl-PH": "Pakidagdagan ang gulay"
+      }
+    };
+
     const GLOBAL_DINING_CATALOG = [
       {
         name: "Local Thai Kitchen & Basil Wok",
@@ -2142,7 +2506,6 @@
       }
     ];
 
-    /* Detailed, step-by-step recipes with exact measurements and clear instructions */
     const BASE_RECIPES = [
       {
         title: "Chicken & Veggie Katsu Don",
@@ -2804,7 +3167,6 @@
       });
     }
 
-    /* Ensures at least 10 detailed recipes with exact measurements and clear multi-step instructions — with NO "Main Meal" prefix */
     function getFilteredHomeRecipes() {
       const selectedCuisines = getSelectedCuisines();
       const primaryCuisine = selectedCuisines.length > 0 ? selectedCuisines[0] : "Global";
@@ -2965,7 +3327,7 @@
         {
           name: "Crispy Roasted Potato & Herb Skillet",
           prep: "24 mins • Serves 2",
-          cost: 1.9, dineRefCost: 6.0, grabRefCost: 7.2,
+          cost: 1.9, dine: 6.0, grab: 7.2,
           desc: "Golden, crispy-edged baby potatoes tossed with roasted garlic, rosemary or cilantro, and sea salt.",
           groceryItems: [
             { name: "Baby potatoes (450g)", usd: 0.8 },
@@ -3500,209 +3862,138 @@
       if (hideTop) hideLandingIntro();
     }
 
-    /* Reliable standard QR code matrix generator with valid format info, Reed-Solomon ECC, and quiet zone */
-    function buildRealQRMatrix(text) {
-      const size = 29;
-      const grid = Array.from({ length: size }, () => Array(size).fill(null));
-      const isFunction = Array.from({ length: size }, () => Array(size).fill(false));
-
-      function setModule(r, c, val, fn = true) {
-        if (r < 0 || r >= size || c < 0 || c >= size) return;
-        grid[r][c] = val ? 1 : 0;
-        if (fn) isFunction[r][c] = true;
+    /* Shareable Food Passport URL & Real Scannable QR Code */
+    function getShareableBaseUrl() {
+      const loc = window.location;
+      if (loc.protocol === "http:" || loc.protocol === "https:") {
+        return `${loc.origin}${loc.pathname}`;
       }
-
-      function placeFinder(topR, leftC) {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = topR + r;
-            const cc = leftC + c;
-            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
-            const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            setModule(rr, cc, onBorder || inCenter, true);
-          }
-        }
-      }
-
-      function placeAlignment(centerR, centerC) {
-        for (let r = -2; r <= 2; r++) {
-          for (let c = -2; c <= 2; c++) {
-            const val = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
-            setModule(centerR + r, centerC + c, val, true);
-          }
-        }
-      }
-
-      placeFinder(0, 0);
-      placeFinder(0, size - 7);
-      placeFinder(size - 7, 0);
-      placeAlignment(22, 22);
-
-      for (let i = 8; i < size - 8; i++) {
-        const bit = i % 2 === 0;
-        setModule(6, i, bit, true);
-        setModule(i, 6, bit, true);
-      }
-
-      setModule(21, 8, true, true);
-
-      for (let i = 0; i < 9; i++) {
-        if (grid[8][i] === null) setModule(8, i, false, true);
-        if (grid[i][8] === null) setModule(i, 8, false, true);
-      }
-      for (let i = 0; i < 8; i++) {
-        setModule(8, size - 1 - i, false, true);
-        setModule(size - 1 - i, 8, false, true);
-      }
-
-      const encoder = new TextEncoder();
-      const rawBytes = Array.from(encoder.encode(text)).slice(0, 53);
-      const bits = [];
-      function pushBits(val, len) {
-        for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
-      }
-
-      pushBits(0b0100, 4);
-      pushBits(rawBytes.length, 8);
-      rawBytes.forEach(b => pushBits(b, 8));
-
-      const totalDataBytes = 55;
-      const totalDataBits = totalDataBytes * 8;
-      const terminatorLen = Math.min(4, totalDataBits - bits.length);
-      pushBits(0, terminatorLen);
-      while (bits.length % 8 !== 0) bits.push(0);
-
-      const padBytes = [0xec, 0x11];
-      let padIdx = 0;
-      while (bits.length < totalDataBits) {
-        pushBits(padBytes[padIdx % 2], 8);
-        padIdx++;
-      }
-
-      const dataCodewords = [];
-      for (let i = 0; i < totalDataBits; i += 8) {
-        let byteVal = 0;
-        for (let b = 0; b < 8; b++) byteVal = (byteVal << 1) | bits[i + b];
-        dataCodewords.push(byteVal);
-      }
-
-      const gfExp = new Array(512).fill(0);
-      const gfLog = new Array(256).fill(0);
-      let x = 1;
-      for (let i = 0; i < 255; i++) {
-        gfExp[i] = x;
-        gfLog[x] = i;
-        x <<= 1;
-        if (x & 0x100) x ^= 0x11d;
-      }
-      for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
-
-      function gfMul(a, b) {
-        if (a === 0 || b === 0) return 0;
-        return gfExp[gfLog[a] + gfLog[b]];
-      }
-
-      const ecCount = 15;
-      let gen = [1];
-      for (let i = 0; i < ecCount; i++) {
-        const next = new Array(gen.length + 1).fill(0);
-        for (let j = 0; j < gen.length; j++) {
-          next[j] ^= gen[j];
-          next[j + 1] ^= gfMul(gen[j], gfExp[i]);
-        }
-        gen = next;
-      }
-
-      const msg = [...dataCodewords, ...new Array(ecCount).fill(0)];
-      for (let i = 0; i < dataCodewords.length; i++) {
-        const coef = msg[i];
-        if (coef !== 0) {
-          for (let j = 1; j < gen.length; j++) {
-            msg[i + j] ^= gfMul(gen[j], coef);
-          }
-        }
-      }
-      const ecCodewords = msg.slice(dataCodewords.length);
-      const finalBits = [];
-      [...dataCodewords, ...ecCodewords].forEach(cw => {
-        for (let i = 7; i >= 0; i--) finalBits.push((cw >>> i) & 1);
-      });
-
-      let bitIndex = 0;
-      let dir = -1;
-      for (let col = size - 1; col >= 1; col -= 2) {
-        if (col === 6) col--;
-        for (let count = 0; count < size; count++) {
-          const row = dir === -1 ? (size - 1 - count) : count;
-          for (let cOffset = 0; cOffset < 2; cOffset++) {
-            const c = col - cOffset;
-            if (!isFunction[row][c]) {
-              const bitVal = bitIndex < finalBits.length ? finalBits[bitIndex++] : 0;
-              grid[row][c] = bitVal;
-            }
-          }
-        }
-        dir *= -1;
-      }
-
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (!isFunction[r][c] && ((r + c) % 2 === 0)) {
-            grid[r][c] ^= 1;
-          }
-        }
-      }
-
-      /* Error correction L (01), Mask pattern 0 (000) -> BCH + mask 101010000010010 = 111011111000100 */
-      const formatBits = [1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
-      const aroundTopLeftRow = [0,1,2,3,4,5,7,8,8,8,8,8,8,8,8];
-      const aroundTopLeftCol = [8,8,8,8,8,8,8,8,7,5,4,3,2,1,0];
-      for (let i = 0; i < 15; i++) {
-        grid[aroundTopLeftRow[i]][aroundTopLeftCol[i]] = formatBits[i];
-      }
-      for (let i = 0; i < 8; i++) {
-        grid[8][size - 1 - i] = formatBits[i];
-      }
-      for (let i = 7; i < 15; i++) {
-        grid[size - 1 - (14 - i)][8] = formatBits[i];
-      }
-
-      return grid;
+      return "https://berenb-tech.github.io/HangryHelp/";
     }
 
     function getPassportShareURL() {
-      const dietShort = state.diets.join(",");
-      const allergyShort = state.allergies.filter(a => a !== "None").join(",") || "None";
-      return `https://hangryhelp.app/p?d=${encodeURIComponent(dietShort)}&a=${encodeURIComponent(allergyShort)}&s=${encodeURIComponent(state.spice)}`;
+      const baseUrl = getShareableBaseUrl();
+      const dietVal = encodeURIComponent((state.diets || ["No Restrictions"]).join(","));
+      const allergyVal = encodeURIComponent(((state.allergies || []).filter(a => a !== "None").join(",")) || "None");
+      const spiceVal = encodeURIComponent(state.spice || "No Spice");
+      const langVal = encodeURIComponent((document.getElementById("cookLangSelect") && document.getElementById("cookLangSelect").value) || "en-US");
+      return `${baseUrl}#passport?d=${dietVal}&a=${allergyVal}&s=${spiceVal}&l=${langVal}`;
     }
 
     function renderPassportQR() {
       const target = document.getElementById("qrCodeRenderTarget");
+      const urlPreview = document.getElementById("passportShareUrlPreview");
       if (!target) return;
-      const qrData = getPassportShareURL().slice(0, 53);
-      const matrix = buildRealQRMatrix(qrData);
-      const size = matrix.length;
-      const cell = 5;
-      const quietZone = 20;
-      const total = size * cell + quietZone * 2;
 
-      let rects = "";
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (matrix[r][c]) {
-            rects += `<rect x="${quietZone + c * cell}" y="${quietZone + r * cell}" width="${cell}" height="${cell}" fill="#000000"/>`;
-          }
+      const shareUrl = getPassportShareURL();
+      if (urlPreview) urlPreview.textContent = shareUrl;
+
+      target.innerHTML = "";
+
+      const qrHolder = document.createElement("div");
+      target.appendChild(qrHolder);
+
+      if (typeof QRCode !== "undefined") {
+        new QRCode(qrHolder, {
+          text: shareUrl,
+          width: 156,
+          height: 156,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        const img = document.createElement("img");
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=${encodeURIComponent(shareUrl)}`;
+        img.alt = "Scannable Food Passport QR Code";
+        img.width = 160;
+        img.height = 160;
+        img.style.display = "block";
+        qrHolder.appendChild(img);
+      }
+
+      const caption = document.createElement("span");
+      caption.style.cssText = "font-size:0.72rem; font-weight:800; margin-top:6px; color:#0b1528; display:block; text-align:center;";
+      caption.textContent = "Scan to Open Food Passport";
+      target.appendChild(caption);
+    }
+
+    async function copyPassportLink() {
+      const link = getPassportShareURL();
+      const btn = document.getElementById("copyPassportBtn");
+      let copied = false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(link);
+          copied = true;
+        } catch (err) {
+          copied = false;
         }
       }
 
-      target.innerHTML = `
-        <svg width="164" height="164" viewBox="0 0 ${total} ${total}" role="img" aria-label="Scannable QR Code for HangryHelp Food Passport">
-          <rect x="0" y="0" width="${total}" height="${total}" fill="#ffffff"/>
-          ${rects}
-        </svg>
-        <span style="font-size:0.72rem; font-weight:800; margin-top:4px; color:#0b1528;">Scan for Food Passport</span>
-      `;
+      if (!copied) {
+        const tempInput = document.createElement("input");
+        tempInput.value = link;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, tempInput.value.length);
+        try {
+          copied = document.execCommand("copy");
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      if (btn) {
+        const prevText = btn.textContent;
+        btn.textContent = copied ? "Link Copied!" : "Copy Link Below";
+        setTimeout(() => { btn.textContent = prevText; }, 2200);
+      }
+
+      if (!copied) {
+        window.prompt("Copy this Food Passport link:", link);
+      }
+    }
+
+    function applySharedPassportFromHash() {
+      const rawHash = window.location.hash || "";
+      if (!rawHash.startsWith("#passport")) return;
+
+      const queryPart = rawHash.includes("?") ? rawHash.slice(rawHash.indexOf("?") + 1) : "";
+      const params = new URLSearchParams(queryPart);
+
+      const dParam = params.get("d");
+      const aParam = params.get("a");
+      const sParam = params.get("s");
+      const lParam = params.get("l");
+
+      if (dParam) {
+        const parsedDiets = dParam.split(",").map(s => s.trim()).filter(Boolean);
+        if (parsedDiets.length > 0) state.diets = parsedDiets;
+      }
+      if (aParam) {
+        const parsedAllergies = aParam.split(",").map(s => s.trim()).filter(Boolean);
+        state.allergies = parsedAllergies.length > 0 ? parsedAllergies : ["None"];
+      }
+      if (sParam) {
+        state.spice = sParam.trim();
+      }
+
+      saveProgress();
+      openPassport();
+
+      if (lParam) {
+        const langSelect = document.getElementById("cookLangSelect");
+        if (langSelect && PHRASE_BOOK[lParam]) {
+          langSelect.value = lParam;
+          handleLangDropdownChange();
+        }
+      }
     }
 
     function populateLanguageDropdown(filterQuery = "") {
@@ -3748,12 +4039,6 @@
       renderCookCard();
     }
 
-    function copyPassportLink() {
-      const link = getPassportShareURL();
-      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
-      alert("Food Passport link copied:\n" + link);
-    }
-
     function toggleCookCard() { document.getElementById("cookCardContainer").classList.toggle("hidden"); }
 
     function setCookCardBg(bgClass) {
@@ -3766,6 +4051,7 @@
       stopSpeech();
       renderCookCard();
       updateCustomPreview();
+      renderPassportQR();
     }
 
     function translateTermToLang(term, langCode) {
@@ -3777,6 +4063,56 @@
         if (lower.includes(key)) return val;
       }
       return term;
+    }
+
+    function mapLangCodeToTranslatePair(langCode) {
+      const shortCode = (langCode || "en").split("-")[0].toLowerCase();
+      const targetMap = {
+        zh: "zh-CN"
+      };
+      return {
+        source: "en",
+        target: targetMap[shortCode] || shortCode
+      };
+    }
+
+    async function resolveCustomPhraseTranslation(rawText, langCode) {
+      const trimmed = (rawText || "").trim();
+      if (!trimmed) return "";
+
+      const pack = PHRASE_BOOK[langCode] || PHRASE_BOOK["en-US"];
+      const lower = trimmed.toLowerCase();
+
+      if (COMMON_PHRASE_TRANSLATIONS[lower] && COMMON_PHRASE_TRANSLATIONS[lower][langCode]) {
+        return COMMON_PHRASE_TRANSLATIONS[lower][langCode];
+      }
+      if (pack.phrases && pack.phrases[lower]) {
+        return pack.phrases[lower];
+      }
+      for (const [key, val] of Object.entries(pack.phrases || {})) {
+        if (lower.includes(key)) return val;
+      }
+
+      if (langCode.toLowerCase().startsWith("en")) {
+        return trimmed;
+      }
+
+      const { source, target } = mapLangCodeToTranslatePair(langCode);
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed)}&langpair=${source}|${target}`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          const translated = data?.responseData?.translatedText;
+          if (translated && translated.trim()) {
+            return translated.trim();
+          }
+        }
+      } catch (err) {
+        // Fallback to trimmed text and still speak in target langCode
+      }
+
+      return trimmed;
     }
 
     function getTranslatedCardLines(langCode) {
@@ -3806,7 +4142,9 @@
       linesContainer.innerHTML = lines.map(l => `<div class="cook-item">${l}</div>`).join("");
     }
 
+    let customPreviewTimer = null;
     function updateCustomPreview() {
+      clearTimeout(customPreviewTimer);
       const raw = (document.getElementById("customSpeakText").value || "").trim();
       const lang = document.getElementById("cookLangSelect").value || "en-US";
       const preview = document.getElementById("translatedCustomPreview");
@@ -3814,9 +4152,14 @@
         preview.textContent = "";
         return;
       }
-      const translated = translateTermToLang(raw, lang);
+
       const pack = PHRASE_BOOK[lang] || PHRASE_BOOK["en-US"];
-      preview.textContent = translated !== raw ? `${pack.label}: ${translated}` : `${pack.label}: ${raw}`;
+      preview.textContent = `${pack.label}: Translating...`;
+
+      customPreviewTimer = setTimeout(async () => {
+        const translated = await resolveCustomPhraseTranslation(raw, lang);
+        preview.textContent = `${pack.label}: ${translated}`;
+      }, 250);
     }
 
     function pickVoiceForLang(langCode) {
@@ -3900,12 +4243,17 @@
       speakTextInLang(lines.join(" "), lang);
     }
 
-    function speakCustomPhrase() {
+    async function speakCustomPhrase() {
       const raw = (document.getElementById("customSpeakText").value || "").trim();
       if (!raw) return speakCookCard();
       const lang = document.getElementById("cookLangSelect").value || "en-US";
-      const translated = translateTermToLang(raw, lang);
-      updateCustomPreview();
+      const pack = PHRASE_BOOK[lang] || PHRASE_BOOK["en-US"];
+      const preview = document.getElementById("translatedCustomPreview");
+
+      if (preview) preview.textContent = `${pack.label}: Translating...`;
+      const translated = await resolveCustomPhraseTranslation(raw, lang);
+      if (preview) preview.textContent = `${pack.label}: ${translated}`;
+
       speakTextInLang(translated, lang);
     }
 
@@ -4017,7 +4365,10 @@
       updateSelectionVisualBanner();
       renderCookCard();
       renderPassportQR();
+      applySharedPassportFromHash();
     }
+
+    window.addEventListener("hashchange", applySharedPassportFromHash);
 
     Object.assign(window, {
       startChoosingFoodNow, returnHome, goToStep, resetChoices, updateMissingHome, updateCustomDish,
